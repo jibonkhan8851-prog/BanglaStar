@@ -1,58 +1,230 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#160b35"><title>Bangla Star Karaoke</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160b35">
+<title>Bangla Star Karaoke</title>
 <style>
 :root{--bg:#100923;--panel:#21133f;--pink:#f02bbd;--purple:#7b43ff;--text:#fff;--muted:#c7b9e5}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#160b35,#080718);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif}
-header{padding:22px 18px 16px;background:radial-gradient(circle at 80% 10%,#8736c9,#211052 55%,#13082e);border-radius:0 0 25px 25px}
-.brand{font-size:30px;font-weight:900;letter-spacing:.3px}.tag{color:#eadfff;font-size:13px}.wrap{padding:16px;max-width:760px;margin:auto}
-nav{display:flex;gap:8px;overflow:auto;padding:12px 0}nav button{white-space:nowrap}
-button,.btn{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(110deg,var(--pink),var(--purple));color:white;font-weight:750;font-size:14px}
-button.secondary{background:#34245a;border:1px solid #61478d}button:disabled{opacity:.5}
-.card{background:linear-gradient(145deg,#281849,#1a1231);border:1px solid #503778;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 25px #0004}
-h2{font-size:18px;margin:0 0 12px}p,.muted{color:var(--muted);font-size:13px;line-height:1.5}
-input,textarea,select{width:100%;background:#100b20;border:1px solid #5b4381;border-radius:11px;color:white;padding:12px;margin:6px 0 10px;font:inherit}
-textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-audio{width:100%;margin:10px 0}.lyrics{white-space:pre-wrap;line-height:1.9;background:#100b20;border-radius:12px;padding:14px;min-height:80px}
-.status{font-size:13px;color:#f6d8ff;min-height:20px}.small{font-size:11px;color:#bba9d9}
-.tab{display:none}.tab.active{display:block}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#40245f;color:#f7dfff;font-size:11px}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#160b35,#080718);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{padding:22px 18px;background:radial-gradient(circle at 80% 10%,#8736c9,#211052 55%,#13082e);border-radius:0 0 25px 25px}
+.brand{font-size:30px;font-weight:900}.tag{color:#eadfff;font-size:13px}
+.wrap{padding:16px;max-width:760px;margin:auto}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0}
+button{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(110deg,var(--pink),var(--purple));color:white;font-weight:750;font-size:14px}
+button.secondary{background:#34245a;border:1px solid #61478d}
+button:disabled{opacity:.5}
+.card{background:linear-gradient(145deg,#281849,#1a1231);border:1px solid #503778;border-radius:18px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}
+p,.muted{color:var(--muted);font-size:13px;line-height:1.5}
+input,textarea{width:100%;background:#100b20;border:1px solid #5b4381;border-radius:11px;color:white;padding:12px;margin:6px 0 10px;font:inherit}
+textarea{min-height:110px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+audio{width:100%;margin:10px 0}
+.status{font-size:13px;color:#f6d8ff;min-height:24px}
+.tab{display:none}.tab.active{display:block}
+.lyrics{white-space:pre-wrap;line-height:1.9;background:#100b20;border-radius:12px;padding:14px;min-height:60px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#40245f;color:#f7dfff;font-size:11px}
 footer{text-align:center;padding:25px;color:#a997c7;font-size:11px}
-</style></head>
+</style>
+</head>
 <body>
-<header><div class="brand">🎤 Bangla Star</div><div class="tag">Sing • Record • Shine | বাংলা Karaoke Studio</div></header>
+<header>
+<div class="brand">🎤 Bangla Star</div>
+<div class="tag">Sing • Record • Shine | বাংলা Karaoke Studio</div>
+</header>
 <div class="wrap">
 <nav>
-<button onclick="showTab('home')">হোম</button><button class="secondary" onclick="showTab('studio')">গান ও Lyrics</button><button class="secondary" onclick="showTab('record')">রেকর্ডিং</button><button class="secondary" onclick="showTab('library')">আমার গান</button>
+<button onclick="showTab('home')">হোম</button>
+<button class="secondary" onclick="showTab('studio')">গান ও Lyrics</button>
+<button class="secondary" onclick="showTab('record')">রেকর্ডিং</button>
+<button class="secondary" onclick="showTab('library')">আমার গান</button>
 </nav>
+
 <section id="home" class="tab active">
-<div class="card"><span class="pill">আপনার Karaoke Studio</span><h2 style="font-size:24px;margin-top:10px">গান বাছুন, Lyrics দেখুন, নিজের কণ্ঠে গাইুন</h2><p>অডিও ফাইল যোগ করে প্লে করুন, গানের কথা লিখে সংরক্ষণ করুন এবং মাইক্রোফোনে নিজের গাওয়া রেকর্ড করুন।</p><div class="row"><button onclick="showTab('studio')">গান শুরু করুন</button><button class="secondary" onclick="showTab('record')">রেকর্ড করুন</button></div></div>
-<div class="card"><h2>এই সংস্করণে যা কাজ করে</h2><p>✓ MP3/WAV/M4A ফাইল নির্বাচন ও প্লেব্যাক<br>✓ Lyrics লেখা/সম্পাদনা ও লোকালি সংরক্ষণ<br>✓ মাইক্রোফোন রেকর্ডিং (ব্রাউজারের অনুমতি লাগবে)<br>✓ রেকর্ডিং ডাউনলোড</p><p class="small">AI অটো-লিরিক্স, স্বয়ংক্রিয় vocal removal, duet stem separation এবং অনলাইন ইউজার আপলোড এখনো সার্ভার/AI সেবা ছাড়া চালু নয়।</p></div>
-</section>
-<section id="studio" class="tab">
-<div class="card"><h2>১. গান যোগ করুন</h2><input id="audioFile" type="file" accept="audio/*"><audio id="player" controls></audio><div id="audioName" class="status">এখনো কোনো গান নির্বাচন করা হয়নি</div></div>
-<div class="card"><h2>২. গানের Lyrics</h2><textarea id="lyricsInput" placeholder="এখানে গানের কথা লিখুন বা পেস্ট করুন..."></textarea><div class="row"><button onclick="saveLyrics()">Lyrics সংরক্ষণ</button><button class="secondary" onclick="loadLyrics()">সংরক্ষিত Lyrics আনুন</button></div><div id="lyricsView" class="lyrics">সংরক্ষিত গানের কথা এখানে দেখা যাবে।</div><p class="small">নোট: এই ডেমোতে অডিও থেকে AI নিজে Lyrics তৈরি করে না; Lyrics হাতে লিখে/পেস্ট করে সংরক্ষণ করা যায়।</p></div>
-<div class="card"><h2>৩. Karaoke / Vocal options</h2><p>Instrumental তৈরি বা ডুয়েটের নির্দিষ্ট কণ্ঠ আলাদা করতে AI source-separation সার্ভার প্রয়োজন।</p><button class="secondary" onclick="alert('এই ফিচার চালু করতে অনুমোদিত অডিও ও AI separation সার্ভার সংযুক্ত করতে হবে।')">Vocal remover — সেটআপ প্রয়োজন</button></div>
-</section>
-<section id="record" class="tab">
-<div class="card"><h2>নিজের কণ্ঠ রেকর্ড করুন</h2><p>মাইক্রোফোন ব্যবহারের অনুমতি দিন। HTTPS বা localhost-এ ব্রাউজার রেকর্ডিং সমর্থিত।</p><div class="row"><button id="startRec" onclick="startRecording()">● রেকর্ড শুরু</button><button id="stopRec" class="secondary" onclick="stopRecording()" disabled>■ বন্ধ করুন</button></div><div id="recStatus" class="status">রেকর্ডিং শুরু হয়নি</div><audio id="recordedAudio" controls></audio><button id="downloadRec" class="secondary" onclick="downloadRecording()" disabled>রেকর্ডিং ডাউনলোড</button></div>
-</section>
-<section id="library" class="tab">
-<div class="card"><h2>আমার সংরক্ষিত Lyrics</h2><div id="savedList" class="muted">এখনো কিছু সংরক্ষণ করা হয়নি।</div></div>
-<div class="card"><h2>আমার রেকর্ডিং</h2><p>রেকর্ডিং ডাউনলোড করে আপনার ফোনে সংরক্ষণ করতে পারবেন। এই সংস্করণে অনলাইন প্রোফাইলে প্রকাশ করা যায় না।</p></div>
-</section>
-<footer>Bangla Star • প্রাথমিক Android-friendly web app prototype</footer>
+<div class="card">
+<span class="pill">আপনার Karaoke Studio</span>
+<h2 style="font-size:24px">গান বাছুন, Lyrics দেখুন, নিজের কণ্ঠে গাইুন</h2>
+<p>গান চালান, নিজের কণ্ঠ মেশান এবং একসঙ্গে রেকর্ড করুন।</p>
+<div class="row">
+<button onclick="showTab('studio')">গান শুরু করুন</button>
+<button class="secondary" onclick="showTab('record')">রেকর্ড করুন</button>
 </div>
+</div>
+<div class="card">
+<h2>Bangla Star সুবিধা</h2>
+<p>✓ গান নির্বাচন ও প্লে<br>✓ Lyrics লেখা ও সেভ<br>✓ গান ও কণ্ঠ একসঙ্গে রেকর্ড<br>✓ রেকর্ডিং শুনুন ও ডাউনলোড করুন</p>
+</div>
+</section>
+
+<section id="studio" class="tab">
+<div class="card">
+<h2>১. গান যোগ করুন</h2>
+<input id="audioFile" type="file" accept="audio/*">
+<audio id="player" controls playsinline></audio>
+<div id="audioName" class="status">এখনো কোনো গান নির্বাচন করা হয়নি</div>
+</div>
+<div class="card">
+<h2>২. গানের Lyrics</h2>
+<textarea id="lyricsInput" placeholder="গানের কথা লিখুন বা পেস্ট করুন"></textarea>
+<div class="row">
+<button onclick="saveLyrics()">Lyrics সংরক্ষণ</button>
+<button class="secondary" onclick="loadLyrics()">Lyrics আনুন</button>
+</div>
+<div id="lyricsView" class="lyrics">গানের কথা এখানে দেখা যাবে।</div>
+</div>
+</section>
+
+<section id="record" class="tab">
+<div class="card">
+<h2>🎤 গান ও কণ্ঠ একসঙ্গে রেকর্ড</h2>
+<p>আগে গান নির্বাচন করুন। তারপর রেকর্ড শুরু চাপুন। গান বাজবে এবং আপনার কণ্ঠও রেকর্ড হবে।</p>
+<div class="row">
+<button id="startRec" onclick="startRecording()">● রেকর্ড শুরু</button>
+<button id="stopRec" class="secondary" onclick="stopRecording()" disabled>■ বন্ধ করুন</button>
+</div>
+<div id="recStatus" class="status">রেকর্ডিং শুরু হয়নি</div>
+<audio id="recordedAudio" controls playsinline></audio>
+<button id="downloadRec" class="secondary" onclick="downloadRecording()" disabled>রেকর্ডিং ডাউনলোড</button>
+</div>
+</section>
+
+<section id="library" class="tab">
+<div class="card">
+<h2>আমার সংরক্ষিত Lyrics</h2>
+<div id="savedList" class="muted">এখনো কিছু সংরক্ষণ করা হয়নি।</div>
+</div>
+</section>
+<footer>Bangla Star • Karaoke Studio</footer>
+</div>
+
 <script>
-let audioUrl=null, recorder=null, chunks=[], recordingBlob=null;
-function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='library')refreshLibrary()}
-document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);document.getElementById('player').src=audioUrl;document.getElementById('audioName').textContent='নির্বাচিত গান: '+f.name});
-function saveLyrics(){const txt=document.getElementById('lyricsInput').value.trim();if(!txt){alert('আগে Lyrics লিখুন।');return}localStorage.setItem('bs_lyrics',txt);document.getElementById('lyricsView').textContent=txt;alert('Lyrics এই ডিভাইসে সংরক্ষণ হয়েছে।')}
-function loadLyrics(){const t=localStorage.getItem('bs_lyrics')||'';document.getElementById('lyricsInput').value=t;document.getElementById('lyricsView').textContent=t||'কোনো Lyrics সংরক্ষিত নেই।'}
-function refreshLibrary(){const t=localStorage.getItem('bs_lyrics');document.getElementById('savedList').textContent=t||'এখনো কিছু সংরক্ষণ করা হয়নি।'}
-async function startRecording(){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});const u=URL.createObjectURL(recordingBlob);document.getElementById('recordedAudio').src=u;document.getElementById('downloadRec').disabled=false;stream.getTracks().forEach(t=>t.stop());document.getElementById('recStatus').textContent='রেকর্ডিং সম্পন্ন। এখন শুনুন বা ডাউনলোড করুন।'};recorder.start();document.getElementById('startRec').disabled=true;document.getElementById('stopRec').disabled=false;document.getElementById('recStatus').textContent='রেকর্ডিং চলছে…'}catch(e){document.getElementById('recStatus').textContent='মাইক্রোফোন চালু হয়নি। ব্রাউজারের অনুমতি দিন এবং HTTPS ব্যবহার করুন।'}}
-function stopRecording(){if(recorder&&recorder.state!=='inactive'){recorder.stop();document.getElementById('startRec').disabled=false;document.getElementById('stopRec').disabled=true}}
-function downloadRecording(){if(!recordingBlob)return;const a=document.createElement('a');const u=URL.createObjectURL(recordingBlob);a.href=u;a.download='bangla-star-recording.webm';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+let audioUrl=null;
+let recorder=null;
+let chunks=[];
+let recordingBlob=null;
+let audioContext=null;
+let musicSource=null;
+let micStream=null;
+let micSource=null;
+let mixedDestination=null;
+let recordingUrl=null;
+
+function showTab(id){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='library') refreshLibrary();
+}
+
+const player=document.getElementById('player');
+
+document.getElementById('audioFile').addEventListener('change',e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ if(audioUrl)URL.revokeObjectURL(audioUrl);
+ audioUrl=URL.createObjectURL(f);
+ player.src=audioUrl;
+ document.getElementById('audioName').textContent='নির্বাচিত গান: '+f.name;
+});
+
+function saveLyrics(){
+ const txt=document.getElementById('lyricsInput').value.trim();
+ if(!txt){alert('আগে Lyrics লিখুন।');return;}
+ localStorage.setItem('bs_lyrics',txt);
+ document.getElementById('lyricsView').textContent=txt;
+ alert('Lyrics সংরক্ষণ হয়েছে।');
+}
+
+function loadLyrics(){
+ const t=localStorage.getItem('bs_lyrics')||'';
+ document.getElementById('lyricsInput').value=t;
+ document.getElementById('lyricsView').textContent=t||'কোনো Lyrics নেই।';
+}
+
+function refreshLibrary(){
+ document.getElementById('savedList').textContent=
+ localStorage.getItem('bs_lyrics')||'এখনো কিছু সংরক্ষণ করা হয়নি।';
+}
+
+async function startRecording(){
+ try{
+  if(!player.src){
+   alert('আগে গান ও Lyrics পেজে একটি গান নির্বাচন করুন।');
+   showTab('studio');
+   return;
+  }
+
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)throw new Error('AudioContext unavailable');
+
+  if(!audioContext){
+   audioContext=new AudioContextClass();
+   musicSource=audioContext.createMediaElementSource(player);
+   mixedDestination=audioContext.createMediaStreamDestination();
+   musicSource.connect(audioContext.destination);
+   musicSource.connect(mixedDestination);
+  }
+
+  await audioContext.resume();
+
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  micSource=audioContext.createMediaStreamSource(micStream);
+  micSource.connect(mixedDestination);
+
+  chunks=[];
+  recorder=new MediaRecorder(mixedDestination.stream);
+  recorder.ondataavailable=e=>{
+   if(e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onstop=()=>{
+   recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+   if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+   recordingUrl=URL.createObjectURL(recordingBlob);
+   document.getElementById('recordedAudio').src=recordingUrl;
+   document.getElementById('downloadRec').disabled=false;
+   if(micStream)micStream.getTracks().forEach(t=>t.stop());
+   micStream=null;
+   micSource=null;
+   document.getElementById('recStatus').textContent='রেকর্ডিং সম্পন্ন। গান ও কণ্ঠ একসঙ্গে শুনুন।';
+  };
+
+  await player.play();
+  recorder.start();
+  document.getElementById('startRec').disabled=true;
+  document.getElementById('stopRec').disabled=false;
+  document.getElementById('recStatus').textContent='গান ও আপনার কণ্ঠ রেকর্ড হচ্ছে…';
+
+ }catch(e){
+  if(micStream)micStream.getTracks().forEach(t=>t.stop());
+  micStream=null;
+  micSource=null;
+  document.getElementById('recStatus').textContent='রেকর্ডিং শুরু হয়নি। মাইক্রোফোন অনুমতি, গান এবং ব্রাউজার সমর্থন পরীক্ষা করুন।';
+  console.error(e);
+ }
+}
+
+function stopRecording(){
+ if(recorder&&recorder.state!=='inactive'){
+  recorder.stop();
+  player.pause();
+  document.getElementById('startRec').disabled=false;
+  document.getElementById('stopRec').disabled=true;
+ }
+}
+
+function downloadRecording(){
+ if(!recordingBlob)return;
+ const a=document.createElement('a');
+ a.href=recordingUrl;
+ a.download='bangla-star-mix.webm';
+ a.click();
+}
+
 loadLyrics();
-</script></body></html>
+</script>
+</body>
+</html>
