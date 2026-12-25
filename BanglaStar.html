@@ -37,8 +37,8 @@ label{display:block;font-size:13px;color:#e7dcff;margin-top:8px}input[type=range
 <div class="card"><h2>আপনার রেকর্ডিং</h2>
 <label for="recordSource">কী রেকর্ড করবেন?</label><select id="recordSource"><option value="voice">শুধু আমার কণ্ঠ</option><option value="music">গান + আমার কণ্ঠ</option></select>
 <p class="small">গান + কণ্ঠ বাছলে আগে “গান ও Lyrics” পাতায় অডিও যোগ করুন। গানসহ রেকর্ডে ইয়ারফোন ব্যবহার করলে গানের শব্দ মাইকে কম ঢুকবে।</p>
-<label for="voiceLevel">কণ্ঠের ভলিউম</label><input id="voiceLevel" type="range" min="0.5" max="3" step="0.1" value="1.8">
-<label for="musicLevel">গানের ভলিউম</label><input id="musicLevel" type="range" min="0" max="1.5" step="0.05" value="0.65">
+<label for="voiceLevel">কণ্ঠের ভলিউম</label><input id="voiceLevel" type="range" min="0.5" max="5" step="0.1" value="2.8">
+<label for="musicLevel">গানের ভলিউম</label><input id="musicLevel" type="range" min="0" max="1.5" step="0.05" value="0.45">
 <div class="row"><button id="startRec" onclick="startRecording()">● রেকর্ড শুরু</button><button id="stopRec" class="secondary" onclick="stopRecording()" disabled>■ বন্ধ করুন</button></div>
 <div id="recStatus" class="status">রেকর্ডিং শুরু হয়নি</div><audio id="recordedAudio" controls></audio>
 <div class="row"><button id="downloadRec" class="secondary" onclick="downloadRecording()" disabled>রেকর্ডিং ডাউনলোড</button><button id="clearRec" class="secondary" onclick="clearRecording()" disabled>রেকর্ড মুছুন</button></div>
@@ -65,7 +65,7 @@ function setupAudioGraph(){
  if(!musicSource){musicSource=audioContext.createMediaElementSource($('player'));musicGain=audioContext.createGain();musicSource.connect(musicGain);musicGain.connect(audioContext.destination)}
  mixedDestination=audioContext.createMediaStreamDestination();
  micSource=audioContext.createMediaStreamSource(micStream);micGain=audioContext.createGain();micGain.gain.value=Number($('voiceLevel').value);
- micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-20;micCompressor.knee.value=18;micCompressor.ratio.value=2.5;micCompressor.attack.value=0.008;micCompressor.release.value=0.22;
+ micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-28;micCompressor.knee.value=24;micCompressor.ratio.value=4;micCompressor.attack.value=0.004;micCompressor.release.value=0.18;
  micSource.connect(micGain);micGain.connect(micCompressor);micCompressor.connect(mixedDestination);
  musicGain.gain.setValueAtTime(activeMode==='music'?Number($('musicLevel').value):0,audioContext.currentTime);
  if(activeMode==='music')musicGain.connect(mixedDestination);
