@@ -13,14 +13,14 @@
 <section id="studio" class="tab"><div class="card"><h2>১. গান যোগ করুন</h2><input id="audioFile" type="file" accept="audio/*"><div class="small">ফাইল বাছাই করলে এই পেজেই গানটি যুক্ত হবে।</div><audio id="player" controls playsinline preload="metadata"></audio><div id="audioName" class="status">এখনো কোনো গান নির্বাচন করা হয়নি</div><div class="row"><button onclick="saveSong()">আমার গানে যোগ</button><button class="secondary" onclick="showTab('record')">রেকর্ডিং পেজ</button></div></div>
 <div class="card"><h2>২. Lyrics লিখুন ও সেভ করুন</h2><input id="lyricTitle" placeholder="গানের নাম"><textarea id="lyricsInput" placeholder="গানের কথা লিখুন বা পেস্ট করুন"></textarea><div class="row"><button onclick="saveLyrics()">Lyrics সংরক্ষণ</button><button class="secondary" onclick="loadLyrics()">Lyrics আনুন</button></div><div id="lyricsView" class="lyrics">গানের কথা এখানে দেখা যাবে।</div></div>
 <div class="card"><h2>৩. Lyrics সিঙ্ক (ম্যানুয়াল)</h2><p>গানের যে লাইনে পৌঁছেছেন, সেটি লিখে সময় (সেকেন্ড) যোগ করুন। এটি সহজ টাইমড-লিরিক্স ডেমো।</p><div class="row"><input id="lineTime" type="number" min="0" step="0.1" placeholder="সময়, যেমন 12.5"><input id="lineText" placeholder="এই সময়ের লাইন"></div><button onclick="addTimedLine()">লাইন যোগ</button><div id="timedLines" class="muted"></div></div></section>
-<section id="record" class="tab"><div class="card"><h2>🎤 রেকর্ডিং স্টুডিও</h2><label>গাওয়ার ধরন</label><select id="singMode"><option value="solo">Solo — একক গান</option><option value="duet">Duet — ডুয়েট ডেমো</option></select><p>Duet মোড এখানে একই ডিভাইসে রেকর্ডিংয়ের প্রস্তুতি/ডেমো। অন্য ব্যবহারকারীর সঙ্গে অনলাইন ডুয়েটের জন্য সার্ভার ও অ্যাকাউন্ট ব্যবস্থা লাগবে।</p><div class="row"><button id="startRec" onclick="startRecording()">● রেকর্ড শুরু</button><button id="stopRec" class="secondary" onclick="stopRecording()" disabled>■ বন্ধ করুন</button></div><div id="recStatus" class="status">রেকর্ডিং শুরু হয়নি</div><audio id="recordedAudio" controls playsinline></audio><div class="row"><button id="downloadRec" class="secondary" onclick="downloadRecording()" disabled>রেকর্ডিং ডাউনলোড</button><button id="publishRec" onclick="publishRecording()" disabled>আমার গানে প্রকাশ</button></div></div></section>
+<section id="record" class="tab"><div class="card"><h2>🎤 রেকর্ডিং স্টুডিও</h2><label>রেকর্ডিং ধরন</label><select id="recordSource"><option value="voice">শুধু আমার কণ্ঠ — গান ছাড়া</option><option value="music">গান + আমার কণ্ঠ</option></select><label>গাওয়ার ধরন</label><select id="singMode"><option value="solo">Solo — একক গান</option><option value="duet">Duet — ডুয়েট ডেমো</option></select><p>গান + কণ্ঠ মোডে আগে “গান ও Lyrics” পেজে অডিও বাছুন। Duet মোড এখানে একই ডিভাইসের ডেমো; অনলাইন ডুয়েটের জন্য সার্ভার ও অ্যাকাউন্ট ব্যবস্থা লাগবে।</p><label for="voiceLevel">কণ্ঠের আওয়াজ</label><input id="voiceLevel" type="range" min="1" max="3" step="0.1" value="1.8"><div class="small">কণ্ঠ কম শোনা গেলে বাড়ান; শব্দ ফেটে গেলে কমান।</div><label for="musicLevel">গানের আওয়াজ</label><input id="musicLevel" type="range" min="0" max="1.5" step="0.1" value="0.75"><div class="small">গান + কণ্ঠ রেকর্ডিংয়ের সময় ব্যবহার হবে।</div><div class="row"><button id="startRec" onclick="startRecording()">● রেকর্ড শুরু</button><button id="stopRec" class="secondary" onclick="stopRecording()" disabled>■ বন্ধ করুন</button></div><div id="recStatus" class="status">রেকর্ডিং শুরু হয়নি</div><audio id="recordedAudio" controls playsinline></audio><div class="row"><button id="downloadRec" class="secondary" onclick="downloadRecording()" disabled>রেকর্ডিং ডাউনলোড</button><button id="publishRec" onclick="publishRecording()" disabled>আমার গানে প্রকাশ</button></div></div></section>
 <section id="library" class="tab"><div class="card"><h2>আমার গান</h2><div id="mySongs" class="muted">এখনো কোনো গান যোগ করা হয়নি।</div></div><div class="card"><h2>সংরক্ষিত Lyrics</h2><div id="savedList" class="muted">এখনো কিছু সংরক্ষণ করা হয়নি।</div></div></section>
 <section id="feed" class="tab"><div class="card"><h2>কমিউনিটি — স্থানীয় ডেমো</h2><input id="postCaption" placeholder="আপনার গানের পোস্টের কথা"><button onclick="createPost()">পোস্ট তৈরি</button><div id="feedList"></div></div></section>
 <section id="profile" class="tab"><div class="card"><h2>আমার প্রোফাইল</h2><input id="profileName" placeholder="আপনার নাম"><textarea id="profileBio" placeholder="নিজের পরিচিতি"></textarea><button onclick="saveProfile()">প্রোফাইল সেভ</button><div id="profileView" class="status"></div></div></section>
 <section id="admin" class="tab"><div class="card"><h2>অ্যাডমিন ড্যাশবোর্ড — লোকাল ডেমো</h2><p>এখানে এই ডিভাইসের ডেমো পোস্ট ও ব্যবহারকারীর তথ্য দেখা যাবে। নিরাপদ লগইনসহ প্রকৃত অ্যাডমিন প্যানেল অনলাইন সার্ভার ছাড়া তৈরি করা যায় না।</p><div id="adminStats" class="status"></div><button class="secondary" onclick="refreshAdmin()">তথ্য রিফ্রেশ</button></div></section>
 <footer>Bangla Star • আপনার গানের মঞ্চ</footer></div>
 <script>
-const $=id=>document.getElementById(id);let audioUrl=null,selectedFile=null,recorder=null,chunks=[],recordingBlob=null,audioContext=null,musicSource=null,micStream=null,micSource=null,mixedDestination=null,recordingUrl=null,timed=[],recordingHasMusic=false;
+const $=id=>document.getElementById(id);let audioUrl=null,selectedFile=null,recorder=null,chunks=[],recordingBlob=null,audioContext=null,musicSource=null,micStream=null,micSource=null,micGain=null,musicGain=null,micCompressor=null,mixedDestination=null,recordingUrl=null,timed=[],recordingHasMusic=false;
 function get(key,def){try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}}function put(key,val){localStorage.setItem(key,JSON.stringify(val))}
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');if(id==='library')refreshLibrary();if(id==='feed')renderFeed();if(id==='admin')refreshAdmin()}
 const player=$('player');$('audioFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;selectedFile=f;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);player.src=audioUrl;$('audioName').textContent='নির্বাচিত গান: '+f.name;});
@@ -28,49 +28,49 @@ function saveSong(){if(!selectedFile){alert('আগে অডিও ফাইল
 function saveLyrics(){const txt=$('lyricsInput').value.trim();if(!txt){alert('আগে Lyrics লিখুন।');return}put('bs_lyrics',{title:$('lyricTitle').value.trim(),text:txt});$('lyricsView').textContent=txt;alert('Lyrics এই ডিভাইসে সংরক্ষণ হয়েছে।')}
 function loadLyrics(){const d=get('bs_lyrics',{});$('lyricTitle').value=d.title||'';$('lyricsInput').value=d.text||'';$('lyricsView').textContent=d.text||'কোনো Lyrics নেই।'}
 function addTimedLine(){const t=Number($('lineTime').value),line=$('lineText').value.trim();if(!line||!Number.isFinite(t)||t<0){alert('সময় ও Lyrics লাইন দিন।');return}timed.push({t,line});timed.sort((a,b)=>a.t-b.t);$('lineTime').value='';$('lineText').value='';renderTimed();put('bs_timed',timed)}function renderTimed(){$('timedLines').innerHTML=timed.length?timed.map(x=>`<div>${x.t.toFixed(1)}s — ${escapeHtml(x.line)}</div>`).join(''):'এখনো কোনো টাইমড লাইন নেই।'}function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function refreshLibrary(){const songs=get('bs_songs',[]);$('mySongs').innerHTML=songs.length?songs.map(s=>`<div class="song"><strong>${escapeHtml(s.name)}</strong><span class="small">${escapeHtml(s.date||'')}</span></div>`).join(''):'এখনো কোনো গান যোগ করা হয়নি।';const l=get('bs_lyrics',{});$('savedList').textContent=l.text||'এখনো কিছু সংরক্ষণ করা হয়নি।'}
-function renderSongs(){const q=($('songSearch').value||'').toLowerCase();const songs=get('bs_songs',[]).filter(s=>s.name.toLowerCase().includes(q));$('songList').innerHTML=songs.length?songs.map(s=>`<div class="song"><strong>${escapeHtml(s.name)}</strong><span class="small">নিজের ডিভাইসের তালিকা</span></div>`).join(''):'কোনো গান নেই। Studio থেকে অডিও ফাইল যোগ করুন.'}
+function refreshLibrary(){const songs=get('bs_songs',[]);$('mySongs').innerHTML=songs.length?songs.map(s=>`<div class="song"><strong>${escapeHtml(s.name)}</strong><span class="small">${escapeHtml(s.date||'')}</span></div>`).join(''):'এখনো কোনো গান যোগ করা হয়নি।';const l=get('bs_lyrics',{});$('savedList').textContent=l.text||'এখনো কিছু সংরক্ষণ করা হয়নি。'}
+function renderSongs(){const q=($('songSearch').value||'').toLowerCase();const songs=get('bs_songs',[]).filter(s=>s.name.toLowerCase().includes(q));$('songList').innerHTML=songs.length?songs.map(s=>`<div class="song"><strong>${escapeHtml(s.name)}</strong><span class="small">নিজের ডিভাইসের তালিকা</span></div>`).join(''):'কোনো গান নেই। Studio থেকে অডিও ফাইল যোগ করুন।'}
 async function startRecording(){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC||!window.MediaRecorder)throw new Error('এই ব্রাউজারে রেকর্ডিং সমর্থিত নয়।');
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('মাইক্রোফোনের জন্য HTTPS পেজে খুলুন এবং Microphone অনুমতি দিন।');
-  recordingHasMusic=!!(player.src&&player.readyState>0);
-  if(!audioContext){audioContext=new AC();mixedDestination=audioContext.createMediaStreamDestination();}
-  await audioContext.resume();
-  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  micSource=audioContext.createMediaStreamSource(micStream);
-  micSource.connect(mixedDestination);
-  if(recordingHasMusic){
-   if(!musicSource){musicSource=audioContext.createMediaElementSource(player);musicSource.connect(audioContext.destination);musicSource.connect(mixedDestination);}
-   player.currentTime=0;
+  const wantsMusic=$('recordSource').value==='music';
+  try{
+    if(!window.isSecureContext)throw new Error('মাইক্রোফোন চালাতে HTTPS ওয়েবসাইট খুলুন; ফোনে ডাউনলোড করা HTML ফাইল থেকে হবে না।');
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC||!window.MediaRecorder)throw new Error('এই ব্রাউজারে অডিও রেকর্ডিং সমর্থিত নয়। Chrome-এ HTTPS সাইট খুলুন।');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('মাইক্রোফোন সুবিধা পাওয়া যাচ্ছে না। Chrome-এর সাইট সেটিংসে Microphone Allow করুন।');
+    if(wantsMusic&&!player.src)throw new Error('গান + কণ্ঠ রেকর্ড করতে আগে “গান ও Lyrics” পেজে একটি অডিও বাছুন।');
+    $('startRec').disabled=true;$('recStatus').textContent='মাইক্রোফোন চালু হচ্ছে…';
+    if(!audioContext){audioContext=new AC();mixedDestination=audioContext.createMediaStreamDestination();}
+    await audioContext.resume();
+    if(wantsMusic&&!musicSource){musicSource=audioContext.createMediaElementSource(player);musicGain=audioContext.createGain();musicGain.gain.value=Number($('musicLevel').value);musicSource.connect(musicGain);musicGain.connect(audioContext.destination);musicGain.connect(mixedDestination);}
+    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+    micSource=audioContext.createMediaStreamSource(micStream);micGain=audioContext.createGain();micGain.gain.value=Number($('voiceLevel').value);micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-20;micCompressor.knee.value=18;micCompressor.ratio.value=3;micCompressor.attack.value=0.005;micCompressor.release.value=0.18;micSource.connect(micGain);micGain.connect(micCompressor);micCompressor.connect(mixedDestination);
+    chunks=[];recordingHasMusic=wantsMusic;
+    const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
+    recorder=mime?new MediaRecorder(mixedDestination.stream,{mimeType:mime}):new MediaRecorder(mixedDestination.stream);
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    recorder.onerror=e=>{$('recStatus').textContent='রেকর্ডিং সমস্যা: '+(e.error?.message||'আবার চেষ্টা করুন।')};
+    recorder.onstop=()=>{
+      recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+      if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+      recordingUrl=URL.createObjectURL(recordingBlob);$('recordedAudio').src=recordingUrl;
+      $('downloadRec').disabled=false;$('publishRec').disabled=false;
+      micStream?.getTracks().forEach(t=>t.stop());micStream=null;micSource=null;micGain=null;micCompressor=null;
+      $('recStatus').textContent='রেকর্ডিং সম্পন্ন। শুনে নিন বা ডাউনলোড করুন।';
+    };
+    if(wantsMusic){player.currentTime=0;await player.play();}
+    recorder.start(250);$('stopRec').disabled=false;
+    $('recStatus').textContent=wantsMusic?'গান ও আপনার কণ্ঠ রেকর্ড হচ্ছে…':'শুধু আপনার কণ্ঠ রেকর্ড হচ্ছে…';
+  }catch(e){
+    micStream?.getTracks().forEach(t=>t.stop());micStream=null;micSource=null;micGain=null;micCompressor=null;
+    $('startRec').disabled=false;$('stopRec').disabled=true;
+    $('recStatus').textContent='রেকর্ডিং শুরু হয়নি: '+(e.message||'মাইক্রোফোন ও ব্রাউজার সেটিংস পরীক্ষা করুন।');
+    console.error(e);
   }
-  chunks=[];
-  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
-  recorder=mime?new MediaRecorder(mixedDestination.stream,{mimeType:mime}):new MediaRecorder(mixedDestination.stream);
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  recorder.onerror=e=>{$('recStatus').textContent='রেকর্ডিং সমস্যা: '+(e.error?.message||'আবার চেষ্টা করুন।')};
-  recorder.onstop=()=>{
-   recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-   if(recordingUrl)URL.revokeObjectURL(recordingUrl);
-   recordingUrl=URL.createObjectURL(recordingBlob);
-   $('recordedAudio').src=recordingUrl;$('downloadRec').disabled=false;$('publishRec').disabled=false;
-   if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;micSource=null;
-   $('startRec').disabled=false;$('stopRec').disabled=true;
-   $('recStatus').textContent='রেকর্ডিং সম্পন্ন। শুনে নিন বা ডাউনলোড করুন।';
-  };
-  recorder.start(250);
-  if(recordingHasMusic){await player.play();$('recStatus').textContent='গান ও আপনার কণ্ঠ রেকর্ড হচ্ছে…';}
-  else{$('recStatus').textContent='শুধু আপনার কণ্ঠ রেকর্ড হচ্ছে…';}
-  $('startRec').disabled=true;$('stopRec').disabled=false;
- }catch(e){
-  if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;micSource=null;
-  $('startRec').disabled=false;$('stopRec').disabled=true;
-  $('recStatus').textContent='রেকর্ডিং ব্যর্থ: '+(e.message||'মাইক্রোফোন অনুমতি পরীক্ষা করুন।');
-  console.error(e);
- }
 }
-function stopRecording(){if(recorder&&recorder.state!=='inactive'){recorder.stop();if(recordingHasMusic)player.pause();}}
+
+$('voiceLevel').addEventListener('input',()=>{if(micGain)micGain.gain.setTargetAtTime(Number($('voiceLevel').value),audioContext.currentTime,0.03)});
+$('musicLevel').addEventListener('input',()=>{if(musicGain)musicGain.gain.setTargetAtTime(Number($('musicLevel').value),audioContext.currentTime,0.03)});
+function stopRecording(){if(recorder&&recorder.state!=='inactive'){recorder.stop();if(recordingHasMusic)player.pause();$('startRec').disabled=false;$('stopRec').disabled=true}else{$('startRec').disabled=false;$('stopRec').disabled=true}}
 function downloadRecording(){if(!recordingBlob)return;const a=document.createElement('a');a.href=recordingUrl;a.download='bangla-star-'+Date.now()+'.webm';document.body.appendChild(a);a.click();a.remove()}
 function publishRecording(){if(!recordingBlob)return;let posts=get('bs_posts',[]);posts.unshift({caption:'আমার নতুন '+$('singMode').value+' রেকর্ডিং',date:new Date().toLocaleString('bn-BD'),likes:0,comments:[]});put('bs_posts',posts);alert('এই ডিভাইসের কমিউনিটি ডেমোতে পোস্ট যোগ হয়েছে। অন্যরা অনলাইনে দেখতে পাবে না।');showTab('feed')}
 function createPost(){const caption=$('postCaption').value.trim();if(!caption){alert('পোস্টের কথা লিখুন।');return}let posts=get('bs_posts',[]);posts.unshift({caption,date:new Date().toLocaleString('bn-BD'),likes:0,comments:[]});put('bs_posts',posts);$('postCaption').value='';renderFeed()}
