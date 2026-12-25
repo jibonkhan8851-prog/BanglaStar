@@ -37,8 +37,8 @@ label{display:block;font-size:13px;color:#e7dcff;margin-top:8px}input[type=range
 <div class="card"><h2>আপনার রেকর্ডিং</h2>
 <label for="recordSource">কী রেকর্ড করবেন?</label><select id="recordSource"><option value="voice">শুধু আমার কণ্ঠ</option><option value="music">গান + আমার কণ্ঠ</option></select>
 <p class="small">গান + কণ্ঠ বাছলে আগে “গান ও Lyrics” পাতায় অডিও যোগ করুন। গানসহ রেকর্ডে ইয়ারফোন ব্যবহার করলে গানের শব্দ মাইকে কম ঢুকবে।</p>
-<label for="voiceLevel">কণ্ঠের ভলিউম</label><input id="voiceLevel" type="range" min="0.5" max="5" step="0.1" value="2.8">
-<label for="musicLevel">গানের ভলিউম</label><input id="musicLevel" type="range" min="0" max="1.5" step="0.05" value="0.45">
+<label for="voiceLevel">কণ্ঠের ভলিউম</label><input id="voiceLevel" type="range" min="0.5" max="6" step="0.1" value="3.2">
+<label for="musicLevel">গানের ভলিউম</label><input id="musicLevel" type="range" min="0" max="1" step="0.05" value="0.25">
 <div class="row"><button id="startRec" onclick="startRecording()">● রেকর্ড শুরু</button><button id="stopRec" class="secondary" onclick="stopRecording()" disabled>■ বন্ধ করুন</button></div>
 <div id="recStatus" class="status">রেকর্ডিং শুরু হয়নি</div><audio id="recordedAudio" controls></audio>
 <div class="row"><button id="downloadRec" class="secondary" onclick="downloadRecording()" disabled>রেকর্ডিং ডাউনলোড</button><button id="clearRec" class="secondary" onclick="clearRecording()" disabled>রেকর্ড মুছুন</button></div>
@@ -51,22 +51,23 @@ label{display:block;font-size:13px;color:#e7dcff;margin-top:8px}input[type=range
 'use strict';
 const $=id=>document.getElementById(id);
 let audioUrl=null, recorder=null, chunks=[], recordingBlob=null, recordingUrl=null;
-let micStream=null, audioContext=null, musicSource=null, musicGain=null, micSource=null, micGain=null, micCompressor=null, mixedDestination=null, activeMode='voice';
+let micStream=null, audioContext=null, musicSource=null, musicGain=null, micSource=null, micGain=null, micCompressor=null, micOutputGain=null, mixedDestination=null, activeMode='voice';
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');if(id==='library')refreshLibrary()}
 $('audioFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);$('player').src=audioUrl;$('player').load();$('audioName').textContent='নির্বাচিত গান: '+f.name;$('recStatus').textContent='গান প্রস্তুত। এখন রেকর্ড করতে পারবেন।'});
 function saveLyrics(){const txt=$('lyricsInput').value.trim();if(!txt){alert('আগে Lyrics লিখুন।');return}try{localStorage.setItem('bs_lyrics',txt);$('lyricsView').textContent=txt;alert('Lyrics এই ফোনে সংরক্ষণ হয়েছে।')}catch(e){alert('ফোনে জায়গা বা storage অনুমতি পরীক্ষা করুন।')}}
 function loadLyrics(){const t=localStorage.getItem('bs_lyrics')||'';$('lyricsInput').value=t;$('lyricsView').textContent=t||'কোনো Lyrics সংরক্ষিত নেই।'}
 function refreshLibrary(){const t=localStorage.getItem('bs_lyrics');$('savedList').textContent=t||'এখনো কিছু সংরক্ষণ করা হয়নি।'}
 function supportedMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';return ['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(x=>MediaRecorder.isTypeSupported(x))||''}
-async function getMic(){if(!window.isSecureContext)throw new Error('অ্যাপের HTTPS ওয়েব ঠিকানা Chrome-এ খুলুন।');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('এই পেজে মাইক্রোফোন সুবিধা নেই। Chrome-এ সাইটের Microphone Allow করুন।');try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(first){return await navigator.mediaDevices.getUserMedia({audio:true})}}
+async function getMic(){if(!window.isSecureContext)throw new Error('অ্যাপের HTTPS ওয়েব ঠিকানা Chrome-এ খুলুন।');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('এই পেজে মাইক্রোফোন সুবিধা নেই। Chrome-এ সাইটের Microphone Allow করুন।');try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true,channelCount:1}})}catch(first){return await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:true}})}}
 function setupAudioGraph(){
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('এই ব্রাউজারে অডিও রেকর্ডিং সমর্থিত নয়।');
  if(!audioContext)audioContext=new AC();
  if(!musicSource){musicSource=audioContext.createMediaElementSource($('player'));musicGain=audioContext.createGain();musicSource.connect(musicGain);musicGain.connect(audioContext.destination)}
  mixedDestination=audioContext.createMediaStreamDestination();
  micSource=audioContext.createMediaStreamSource(micStream);micGain=audioContext.createGain();micGain.gain.value=Number($('voiceLevel').value);
- micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-28;micCompressor.knee.value=24;micCompressor.ratio.value=4;micCompressor.attack.value=0.004;micCompressor.release.value=0.18;
- micSource.connect(micGain);micGain.connect(micCompressor);micCompressor.connect(mixedDestination);
+ micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-34;micCompressor.knee.value=28;micCompressor.ratio.value=5;micCompressor.attack.value=0.003;micCompressor.release.value=0.22;
+ micOutputGain=audioContext.createGain();micOutputGain.gain.value=1.35;
+ micSource.connect(micGain);micGain.connect(micCompressor);micCompressor.connect(micOutputGain);micOutputGain.connect(mixedDestination);
  musicGain.gain.setValueAtTime(activeMode==='music'?Number($('musicLevel').value):0,audioContext.currentTime);
  if(activeMode==='music')musicGain.connect(mixedDestination);
  return mixedDestination.stream;
@@ -93,8 +94,9 @@ function cleanupMic(){
  try{if(micSource)micSource.disconnect()}catch(e){}
  try{if(micGain)micGain.disconnect()}catch(e){}
  try{if(micCompressor)micCompressor.disconnect()}catch(e){}
+ try{if(micOutputGain)micOutputGain.disconnect()}catch(e){}
  try{if(mixedDestination&&musicGain)musicGain.disconnect(mixedDestination)}catch(e){}
- micSource=null;micGain=null;micCompressor=null;mixedDestination=null;
+ micSource=null;micGain=null;micCompressor=null;micOutputGain=null;mixedDestination=null;
 }
 function stopRecording(){if(recorder&&recorder.state==='recording'){recorder.stop();if(activeMode==='music')$('player').pause();$('recStatus').textContent='রেকর্ডিং সংরক্ষণ হচ্ছে…'}else{$('startRec').disabled=false;$('stopRec').disabled=true}}
 $('voiceLevel').addEventListener('input',()=>{if(micGain&&audioContext)micGain.gain.setTargetAtTime(Number($('voiceLevel').value),audioContext.currentTime,0.04)});
