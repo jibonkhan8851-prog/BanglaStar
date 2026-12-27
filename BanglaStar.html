@@ -37,13 +37,126 @@ async function uploadObject(file,path){const {error}=await db.storage.from('song
 $('publishBtn').onclick=async()=>{try{const {data:authData,error:authError}=await db.auth.getUser();if(authError)throw authError;currentUser=authData?.user||null;if(!currentUser)throw Error('আগে অ্যাকাউন্টে লগইন করুন।');const title=$('songTitle').value.trim(),lyrics=$('lyrics').value.trim(),audio=$('audioFile').files[0],cover=$('coverFile').files[0],artistPhoto=$('artistPhotoFile').files[0],timedLyrics=parseTimedLyrics($('timedLyrics').value);if(!title||!lyrics||!audio)throw Error('গানের নাম, অডিও ও Lyrics পূরণ করুন।');if(audio.size>50*1024*1024)throw Error('অডিও ফাইল ৫০ MB-এর বেশি।');if((cover&&cover.size>5*1024*1024)||(artistPhoto&&artistPhoto.size>5*1024*1024))throw Error('ছবি ৫ MB-এর বেশি।');$('publishBtn').disabled=true;status('uploadStatus','অডিও আপলোড হচ্ছে…');const uid=currentUser.id,base=uid+'/'+Date.now(),safe=n=>n.replace(/[^\w.-]/g,'_');const audioPath=base+'_'+safe(audio.name),audioUrl=await uploadObject(audio,audioPath);let coverUrl=null,artistPhotoUrl=null;if(cover){status('uploadStatus','কভার ছবি আপলোড হচ্ছে…');coverUrl=await uploadObject(cover,base+'_cover_'+safe(cover.name))}if(artistPhoto){status('uploadStatus','শিল্পীর ছবি আপলোড হচ্ছে…');artistPhotoUrl=await uploadObject(artistPhoto,base+'_artist_'+safe(artistPhoto.name))}status('uploadStatus','গানের তথ্য সংরক্ষণ হচ্ছে…');const {error}=await db.from('songs').insert({user_id:uid,created_by:uid,title,artist:$('artist').value.trim()||null,lyrics,audio_url:audioUrl,audio_path:audioPath,cover_url:coverUrl,artist_photo_url:artistPhotoUrl,timed_lyrics:timedLyrics});if(error)throw error;status('uploadStatus','গান সফলভাবে অনলাইনে প্রকাশ হয়েছে।','ok');['songTitle','artist','lyrics','timedLyrics','audioFile','coverFile','artistPhotoFile'].forEach(id=>$(id).value='');await loadSongs()}catch(e){status('uploadStatus','সমস্যা: '+(e.message||String(e)),'danger')}finally{$('publishBtn').disabled=false}};
 function parseTimedLyrics(raw){return raw.split(/\r?\n/).map(line=>{const m=line.trim().match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s*\|\s*(.+)$/);if(!m)return null;const minutes=Number(m[1]||0)*60+Number(m[2]),seconds=Number(m[3]);return {time:minutes*60+seconds, text:m[4].trim()}}).filter(Boolean).map(x=>({time:x.time,text:x.text})).sort((a,b)=>a.time-b.time)}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function loadSongs(){status('songList','গান লোড হচ্ছে…');const {data,error}=await db.from('songs').select('id,title,artist,lyrics,timed_lyrics,audio_url,cover_url,artist_photo_url,created_at').order('created_at',{ascending:false}).limit(100);if(error)return status('songList','গান লোড হয়নি: '+error.message,'danger');const q=$('searchSongs').value.trim().toLowerCase(),rows=(data||[]).filter(s=>(s.title+' '+(s.artist||'')).toLowerCase().includes(q));if(!rows.length)return status('songList','এখনো কোনো গান পাওয়া যায়নি।');$('songList').innerHTML=rows.map((s,i)=>`<article class="song"><img src="${escapeHtml(s.cover_url||s.artist_photo_url||'')}" alt="গানের ছবি" onerror="this.style.visibility='hidden'"><div><h3>${escapeHtml(s.title)}</h3><div class="profileline"><img class="artistpic" src="${escapeHtml(s.artist_photo_url||'')}" alt="শিল্পী" onerror="this.style.display='none'"><div><b>${escapeHtml(s.artist||'শিল্পীর নাম দেওয়া হয়নি')}</b><div class="small">শিল্পী</div></div></div><button class="btn" data-artist="${escapeHtml(s.artist||'')}" data-photo="${escapeHtml(s.artist_photo_url||'')}">শিল্পীর প্রোফাইল</button> <button class="btn primary" data-song="${i}">এই গান গাই</button></div></article>`).join('');$('songList').querySelectorAll('[data-song]').forEach(btn=>btn.onclick=()=>chooseSong(rows[Number(btn.dataset.song)]));$('songList').querySelectorAll('[data-artist]').forEach(btn=>btn.onclick=()=>openArtist(btn.dataset.artist,btn.dataset.photo||''))}
+async function loadSongs(){status('songList','গান লোড হচ্ছে…');const {data,error}=await db.from('songs').select('id,user_id,title,artist,lyrics,timed_lyrics,audio_url,audio_path,cover_url,artist_photo_url,created_at').order('created_at',{ascending:false}).limit(100);if(error)return status('songList','গান লোড হয়নি: '+error.message,'danger');const q=$('searchSongs').value.trim().toLowerCase(),rows=(data||[]).filter(s=>(s.title+' '+(s.artist||'')).toLowerCase().includes(q));if(!rows.length)return status('songList','এখনো কোনো গান পাওয়া যায়নি।');$('songList').innerHTML=rows.map((s,i)=>`<article class="song"><img src="${escapeHtml(s.cover_url||s.artist_photo_url||'')}" alt="গানের ছবি" onerror="this.style.visibility='hidden'"><div><h3>${escapeHtml(s.title)}</h3><div class="profileline"><img class="artistpic" src="${escapeHtml(s.artist_photo_url||'')}" alt="শিল্পী" onerror="this.style.display='none'"><div><b>${escapeHtml(s.artist||'শিল্পীর নাম দেওয়া হয়নি')}</b><div class="small">শিল্পী</div></div></div><button class="btn" data-artist="${escapeHtml(s.artist||'')}" data-photo="${escapeHtml(s.artist_photo_url||'')}">শিল্পীর প্রোফাইল</button> <button class="btn primary" data-song="${i}">এই গান গাই</button> ${currentUser?.id===s.user_id?`<button class="btn" data-delete-song="${i}">আমার গান মুছুন</button>`:''}</div></article>`).join('');$('songList').querySelectorAll('[data-delete-song]').forEach(btn=>btn.onclick=()=>deleteOwnSong(rows[Number(btn.dataset.deleteSong)]));$('songList').querySelectorAll('[data-song]').forEach(btn=>btn.onclick=()=>chooseSong(rows[Number(btn.dataset.song)]));$('songList').querySelectorAll('[data-artist]').forEach(btn=>btn.onclick=()=>openArtist(btn.dataset.artist,btn.dataset.photo||''))}
+async function deleteOwnSong(song){
+ if(!currentUser||song.user_id!==currentUser.id){alert('শুধু নিজের প্রকাশিত গান মুছতে পারবেন।');return;}
+ if(!confirm('এই গানটি এবং এর অডিও ফাইল মুছে ফেলবেন?'))return;
+ try{
+  status('songList','গান মুছে ফেলা হচ্ছে…');
+  if(song.audio_path){const {error:storageError}=await db.storage.from('songs').remove([song.audio_path]);if(storageError)throw storageError;}
+  const {error}=await db.from('songs').delete().eq('id',song.id).eq('user_id',currentUser.id);
+  if(error)throw error;
+  if(selectedSong?.id===song.id){selectedSong=null;$('player').pause();$('player').removeAttribute('src');$('playingTitle').textContent='গান বাছাই করুন';$('playingLyrics').textContent='লাইব্রেরি থেকে গান বাছাই করুন।';}
+  status('songList','আপনার গান মুছে ফেলা হয়েছে।','ok');await loadSongs();
+ }catch(e){status('songList','গান মুছতে সমস্যা: '+(e.message||String(e)),'danger');}
+}
 async function openArtist(name,photo){if(!name){showTab('artistProfile');return status('artistProfileContent','এই গানে শিল্পীর নাম দেওয়া নেই।')}showTab('artistProfile');status('artistProfileContent','শিল্পীর গান খোঁজা হচ্ছে…');const {data,error}=await db.from('songs').select('id,title,artist,lyrics,timed_lyrics,audio_url,cover_url,artist_photo_url').eq('artist',name).order('created_at',{ascending:false}).limit(100);if(error)return status('artistProfileContent','প্রোফাইল লোড হয়নি: '+error.message,'danger');const songs=data||[];$('artistProfileContent').innerHTML=`<div class="profileline">${photo?`<img class="artistpic" src="${escapeHtml(photo)}" alt="শিল্পী">`:''}<div><h3>${escapeHtml(name)}</h3><div class="muted">প্রকাশিত গান: ${songs.length}টি</div></div></div>${songs.map((song,i)=>`<div class="song"><img src="${escapeHtml(song.cover_url||photo||'')}" alt="কভার" onerror="this.style.visibility='hidden'"><div><b>${escapeHtml(song.title)}</b><br><button class="btn primary" data-artist-song="${i}">এই গান গাই</button></div></div>`).join('')||'<p>এই শিল্পীর কোনো প্রকাশিত গান নেই।</p>'}`;$('artistProfileContent').querySelectorAll('[data-artist-song]').forEach(btn=>btn.onclick=()=>chooseSong(songs[Number(btn.dataset.artistSong)]))}
 function chooseSong(s){selectedSong=s;$('playingTitle').textContent=s.title;$('player').crossOrigin='anonymous';$('player').src=s.audio_url;$('playingLyrics').textContent=s.lyrics||'Lyrics দেওয়া হয়নি।';$('playingArtist').innerHTML=s.artist_photo_url?`<img src="${escapeHtml(s.artist_photo_url)}" alt="শিল্পী"><span>${escapeHtml(s.artist||'শিল্পী')}</span>`:`<span>${escapeHtml(s.artist||'শিল্পীর নাম দেওয়া হয়নি')}</span>`;showTab('sing')}
 $('player').ontimeupdate=()=>{if(!selectedSong?.timed_lyrics?.length)return;const t=$('player').currentTime,lines=selectedSong.timed_lyrics;let active=null;for(const line of lines){if(Number(line.time)<=t)active=line;else break}$('playingLyrics').textContent=active?active.text:(selectedSong.lyrics||'Lyrics দেওয়া হয়নি।')};
 $('refreshBtn').onclick=loadSongs;$('searchSongs').oninput=loadSongs;
-async function setupMix(){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('এই ব্রাউজারে রেকর্ডিং সমর্থিত নয়। Chrome-এ HTTPS লিংক খুলুন।');if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('এই ফোনের ব্রাউজারে AudioContext নেই।');audioContext=new AC();musicSource=audioContext.createMediaElementSource($('player'));mixDestination=audioContext.createMediaStreamDestination();musicSource.connect(audioContext.destination);musicSource.connect(mixDestination)}await audioContext.resume();recordStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});micSource=audioContext.createMediaStreamSource(recordStream);micSource.connect(mixDestination);const mixed=new MediaStream([...mixDestination.stream.getAudioTracks()]);const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(mixed,mime?{mimeType:mime}:undefined);recordChunks=[];recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob);$('recordedAudio').src=url;$('saveRecording').href=url;$('saveRecording').hidden=false;recordStream?.getTracks().forEach(t=>t.stop());micSource?.disconnect();micSource=null;status('recordStatus','রেকর্ড তৈরি হয়েছে। শুনে দেখুন, তারপর ডাউনলোড করুন।','ok')};recorder.start();$('recordBtn').disabled=true;$('stopBtn').disabled=false;status('recordStatus',$('player').src&&!$('player').paused?'মিউজিক ও কণ্ঠ রেকর্ড হচ্ছে…':'কণ্ঠ রেকর্ড হচ্ছে। গান চালালে মিউজিকও রেকর্ড হবে।','ok')}
+async function setupMix(){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('এই ব্রাউজারে রেকর্ডিং সমর্থিত নয়। Chrome-এ HTTPS লিংক খুলুন।');if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('এই ফোনের ব্রাউজারে AudioContext নেই।');audioContext=new AC();musicSource=audioContext.createMediaElementSource($('player'));mixDestination=audioContext.createMediaStreamDestination();musicSource.connect(audioContext.destination);musicSource.connect(mixDestination)}await audioContext.resume();recordStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});micSource=audioContext.createMediaStreamSource(recordStream);micSource.connect(mixDestination);const mixed=new MediaStream([...mixDestination.stream.getAudioTracks()]);const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(mixed,mime?{mimeType:mime}:undefined);recordChunks=[];recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob);$('recordedAudio').src=url;$('saveRecording').href=url;$('saveRecording').hidden=false;$('publishPerformanceBtn').disabled=false;recordStream?.getTracks().forEach(t=>t.stop());micSource?.disconnect();micSource=null;status('recordStatus','রেকর্ড তৈরি হয়েছে। শুনে দেখুন, তারপর প্রকাশ বা ডাউনলোড করুন।','ok')};recorder.start();$('recordBtn').disabled=true;$('stopBtn').disabled=false;status('recordStatus',$('player').src&&!$('player').paused?'মিউজিক ও কণ্ঠ রেকর্ড হচ্ছে…':'কণ্ঠ রেকর্ড হচ্ছে। গান চালালে মিউজিকও রেকর্ড হবে।','ok')}
 $('recordBtn').onclick=async()=>{try{await setupMix()}catch(e){status('recordStatus','রেকর্ড সমস্যা: '+(e.message||String(e)),'danger');recordStream?.getTracks().forEach(t=>t.stop());$('recordBtn').disabled=false;$('stopBtn').disabled=true}};$('stopBtn').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('recordBtn').disabled=false;$('stopBtn').disabled=true};
+
+/* Bangla Star: প্রকাশিত পারফরম্যান্স — সম্পূর্ণ কোডে যুক্ত করা হয়েছে */
+const performanceNav=document.createElement('button');
+performanceNav.type='button';
+performanceNav.dataset.tab='performances';
+performanceNav.textContent='সবার পারফরম্যান্স';
+document.querySelector('.tabs').appendChild(performanceNav);
+
+const performancePanel=document.createElement('section');
+performancePanel.id='performances';
+performancePanel.className='panel';
+performancePanel.innerHTML='<h2>🎤 সবার পারফরম্যান্স</h2><p class="muted">সবার প্রকাশিত গাওয়া গান শুনুন।</p><div id="performanceList" class="status">লোড হচ্ছে…</div>';
+document.querySelector('main').appendChild(performancePanel);
+
+performanceNav.addEventListener('click',()=>{showTab('performances');loadPerformances()});
+
+const captionLabel=document.createElement('label');
+captionLabel.textContent='গান প্রকাশের ক্যাপশন (ঐচ্ছিক)';
+const captionInput=document.createElement('input');
+captionInput.id='performanceCaption';
+captionInput.maxLength=240;
+captionInput.placeholder='আপনার গানের সম্পর্কে লিখুন';
+const publishPerformanceBtn=document.createElement('button');
+publishPerformanceBtn.id='publishPerformanceBtn';
+publishPerformanceBtn.className='btn alt wide';
+publishPerformanceBtn.textContent='রেকর্ড করা গান প্রকাশ করুন';
+publishPerformanceBtn.disabled=true;
+const publishPerformanceStatus=document.createElement('div');
+publishPerformanceStatus.id='performancePublishStatus';
+publishPerformanceStatus.className='status';
+publishPerformanceStatus.textContent='আগে একটি রেকর্ড তৈরি করুন।';
+$('saveRecording').insertAdjacentElement('afterend',captionLabel);
+captionLabel.insertAdjacentElement('afterend',captionInput);
+captionInput.insertAdjacentElement('afterend',publishPerformanceBtn);
+publishPerformanceBtn.insertAdjacentElement('afterend',publishPerformanceStatus);
+
+publishPerformanceBtn.onclick=async()=>{
+  try{
+    const {data:authData,error:authError}=await db.auth.getUser();
+    if(authError)throw authError;
+    const user=authData?.user;
+    if(!user)throw Error('প্রকাশ করতে আগে লগইন করুন।');
+    const audioSrc=$('recordedAudio').src;
+    if(!audioSrc||!audioSrc.startsWith('blob:'))throw Error('আগে গান রেকর্ড করুন।');
+    publishPerformanceBtn.disabled=true;
+    publishPerformanceStatus.textContent='রেকর্ড আপলোড হচ্ছে…';
+    const response=await fetch(audioSrc);
+    const blob=await response.blob();
+    if(!blob.size)throw Error('রেকর্ডিং ফাইল খালি। আবার রেকর্ড করুন।');
+    if(blob.size>50*1024*1024)throw Error('রেকর্ডিং ৫০ MB-এর বেশি।');
+    const ext=blob.type.includes('mp4')?'m4a':'webm';
+    const path=user.id+'/performance_'+Date.now()+'.'+ext;
+    const {error:storageError}=await db.storage.from('songs').upload(path,blob,{upsert:false,contentType:blob.type||'audio/webm'});
+    if(storageError)throw storageError;
+    const recordingUrl=db.storage.from('songs').getPublicUrl(path).data.publicUrl;
+    const {error:insertError}=await db.from('performances').insert({
+      user_id:user.id,
+      song_id:selectedSong?.id||null,
+      song_title:selectedSong?.title||'নিজস্ব কণ্ঠ রেকর্ডিং',
+      artist:selectedSong?.artist||null,
+      caption:$('performanceCaption').value.trim()||null,
+      recording_url:recordingUrl,
+      storage_path:path,
+      is_public:true
+    });
+    if(insertError)throw insertError;
+    publishPerformanceStatus.textContent='আপনার পারফরম্যান্স প্রকাশ হয়েছে।';
+    publishPerformanceStatus.className='status ok';
+    loadPerformances();
+  }catch(e){
+    publishPerformanceStatus.textContent='প্রকাশ করা যায়নি: '+(e.message||String(e));
+    publishPerformanceStatus.className='status danger';
+  }finally{publishPerformanceBtn.disabled=false}
+};
+
+async function loadPerformances(){
+  const target=$('performanceList');
+  if(!target)return;
+  target.textContent='পারফরম্যান্স লোড হচ্ছে…';
+  const {data,error}=await db.from('performances').select('id,user_id,song_title,artist,caption,recording_url,storage_path,created_at').eq('is_public',true).order('created_at',{ascending:false}).limit(50);
+  if(error){target.textContent='লোড হয়নি: '+error.message;return}
+  if(!data?.length){target.textContent='এখনো কেউ পারফরম্যান্স প্রকাশ করেননি।';return}
+  target.innerHTML=data.map(item=>'<article class="song" style="display:block"><b>'+escapeHtml(item.song_title||'গান')+'</b><div class="muted">'+escapeHtml(item.artist||'শিল্পীর নাম নেই')+'</div>'+(item.caption?'<p>'+escapeHtml(item.caption)+'</p>':'')+'<audio controls preload="none" src="'+escapeHtml(item.recording_url)+'"></audio><div class="small">'+(item.created_at?new Date(item.created_at).toLocaleString('bn-BD'):'')+'</div>'+(currentUser?.id===item.user_id?'<button class="btn" data-delete-performance="'+escapeHtml(item.id)+'">আমার রেকর্ডিং মুছুন</button>':'')+'</article>').join('');target.querySelectorAll('[data-delete-performance]').forEach(btn=>btn.onclick=()=>deleteOwnPerformance(btn.dataset.deletePerformance));
+}
+
+
+async function deleteOwnPerformance(id){
+ if(!currentUser){alert('আগে লগইন করুন।');return;}
+ if(!confirm('আপনার এই রেকর্ডিংটি স্থায়ীভাবে মুছে ফেলবেন?'))return;
+ try{
+  const {data:item,error:readError}=await db.from('performances').select('id,user_id,storage_path').eq('id',id).eq('user_id',currentUser.id).single();
+  if(readError)throw readError;
+  if(item.storage_path){const {error:storageError}=await db.storage.from('songs').remove([item.storage_path]);if(storageError)throw storageError;}
+  const {error}=await db.from('performances').delete().eq('id',id).eq('user_id',currentUser.id);
+  if(error)throw error;
+  await loadPerformances();
+ }catch(e){status('performancePublishStatus','রেকর্ডিং মুছতে সমস্যা: '+(e.message||String(e)),'danger');}
+}
+
 refreshUser();loadSongs();
 </script>
-</body></html>
+</body>
+</html>
+
