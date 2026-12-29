@@ -1,1 +1,276 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangla Star Karaoke</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101020;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#21143c}
+h1{color:#ffcc55;margin:5px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:#211f38;padding:16px;border-radius:15px;margin:14px 0}
+label{display:block;margin:12px 0 6px;color:#ffdc8a}
+input,textarea,select,button{width:100%;padding:12px;border:0;border-radius:9px;margin:5px 0;font-size:16px}
+input,textarea,select{background:#fff;color:#222}
+textarea{min-height:110px}
+button{background:#ffbd45;color:#21143c;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45}
+.secondary{background:#51436f;color:white}
+#artistPhoto{width:85px;height:85px;object-fit:cover;border-radius:50%;display:none;margin:10px auto}
+#tagDisplay{font-size:22px;text-align:center;color:#ffce64;padding:12px}
+#status{text-align:center;color:#9fe6b0}
+audio{width:100%;margin:10px 0}
+.small{font-size:13px;color:#c9c4dc}
+</style>
+</head>
+<body>
+<header>
+<h1>🎤 Bangla Star Karaoke</h1>
+<p>Sing • Record • Shine</p>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="bn">বাংলা</option>
+</select>
+</header>
+
+<main>
+<section class="card">
+<h2 id="songHeading">Create Your Song</h2>
+
+<label id="titleLabel">Song Name</label>
+<input id="songTitle" placeholder="Enter song name">
+
+<label id="artistLabel">Artist Name</label>
+<input id="artistName" placeholder="Enter artist name">
+
+<label id="photoLabel">Artist Photo</label>
+<input id="photoInput" type="file" accept="image/*">
+<img id="artistPhoto" alt="Artist photo">
+
+<label id="lyricsLabel">Your Lyrics</label>
+<textarea id="lyrics" placeholder="Write your song lyrics here..."></textarea>
+
+<label id="musicLabel">Upload Music / Audio</label>
+<input id="musicFile" type="file" accept="audio/*">
+<audio id="player" controls></audio>
+<p class="small" id="musicHint">Select an audio file to begin.</p>
+</section>
+
+<section class="card">
+<h2 id="tagHeading">Personal Voice Tag</h2>
+<label id="tagLabel">Name to announce during the song</label>
+<input id="tagName" placeholder="Enter the name">
+<div id="tagDisplay">Your name will appear here</div>
+<label id="intervalLabel">Voice tag interval</label>
+<select id="tagInterval">
+<option value="30">Every 30 seconds</option>
+<option value="45" selected>Every 45 seconds</option>
+<option value="60">Every 60 seconds</option>
+</select>
+<p class="small">The name is announced while the music is playing. It stops when the song ends.</p>
+</section>
+
+<section class="card">
+<h2 id="recordHeading">Recording Studio</h2>
+<button id="startBtn" onclick="startRecording()">▶ Start Song & Recording</button>
+<button id="stopBtn" class="secondary" onclick="stopRecording()" disabled>Stop Recording</button>
+<p id="status">Ready</p>
+<audio id="recordedAudio" controls></audio>
+<button id="downloadBtn" class="secondary" onclick="downloadRecording()" disabled>Download Recording</button>
+</section>
+
+<section class="card">
+<h2 id="saveHeading">Save Song Details</h2>
+<button onclick="saveDetails()" id="saveBtn">Save Song Details</button>
+<p class="small" id="saveMessage">Details are saved in this browser only.</p>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let audioContext, musicSource, micStream, recorder;
+let chunks = [], recordedBlob = null;
+let tagTimer = null, tagStarted = false;
+
+const translations = {
+en:{
+songHeading:"Create Your Song",titleLabel:"Song Name",
+artistLabel:"Artist Name",photoLabel:"Artist Photo",
+lyricsLabel:"Your Lyrics",musicLabel:"Upload Music / Audio",
+tagHeading:"Personal Voice Tag",tagLabel:"Name to announce during the song",
+intervalLabel:"Voice tag interval",recordHeading:"Recording Studio",
+startBtn:"▶ Start Song & Recording",stopBtn:"Stop Recording",
+saveHeading:"Save Song Details",saveBtn:"Save Song Details",
+ready:"Ready",permission:"Allow microphone permission to record.",
+ended:"Song finished. Recording stopped automatically.",
+saved:"Song details saved on this device."
+},
+bn:{
+songHeading:"আপনার গান তৈরি করুন",titleLabel:"গানের নাম",
+artistLabel:"শিল্পীর নাম",photoLabel:"শিল্পীর ছবি",
+lyricsLabel:"আপনার Lyrics",musicLabel:"গান / অডিও আপলোড",
+tagHeading:"নিজস্ব Voice Tag",tagLabel:"গানের মাঝে যে নাম বলা হবে",
+intervalLabel:"কতক্ষণ পরপর নাম বলা হবে",recordHeading:"রেকর্ডিং স্টুডিও",
+startBtn:"▶ গান ও রেকর্ডিং শুরু",stopBtn:"রেকর্ডিং বন্ধ",
+saveHeading:"গানের তথ্য সংরক্ষণ",saveBtn:"গানের তথ্য সেভ করুন",
+ready:"প্রস্তুত",permission:"রেকর্ড করতে Microphone অনুমতি দিন।",
+ended:"গান শেষ। রেকর্ডিং স্বয়ংক্রিয়ভাবে বন্ধ হয়েছে।",
+saved:"গানের তথ্য এই ডিভাইসে সেভ হয়েছে।"
+}
+};
+
+function changeLanguage(){
+ const t=translations[$("language").value];
+ Object.keys(t).forEach(k=>{
+  if($(k)) $(k).textContent=t[k];
+ });
+}
+
+$("photoInput").addEventListener("change",e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ $("artistPhoto").src=URL.createObjectURL(f);
+ $("artistPhoto").style.display="block";
+});
+
+$("musicFile").addEventListener("change",e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ $("player").src=URL.createObjectURL(f);
+ $("musicHint").textContent=f.name;
+ $("status").textContent="Audio ready";
+});
+
+$("tagName").addEventListener("input",()=>{
+ $("tagDisplay").textContent=$("tagName").value || "Your name will appear here";
+});
+
+function speakTag(){
+ const name=$("tagName").value.trim();
+ if(!name || !("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(name);
+ utterance.lang=$("language").value==="bn"?"bn-BD":"en-US";
+ utterance.rate=0.9;
+ speechSynthesis.speak(utterance);
+}
+
+function startTagTimer(){
+ clearInterval(tagTimer);
+ tagStarted=true;
+ speakTag();
+ tagTimer=setInterval(()=>{
+  if(!$("player").paused && !$("player").ended) speakTag();
+ },Number($("tagInterval").value)*1000);
+}
+
+function stopTagTimer(){
+ clearInterval(tagTimer);
+ tagTimer=null;
+ tagStarted=false;
+ if("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+async function startRecording(){
+ const player=$("player");
+ if(!player.src){
+  alert("Please upload a music file first.");
+  return;
+ }
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+  alert("Recording is not supported here. Open this page in Chrome using HTTPS.");
+  return;
+ }
+ try{
+  $("startBtn").disabled=true;
+  $("status").textContent="Requesting microphone...";
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{
+   echoCancellation:true,noiseSuppression:true,autoGainControl:true
+  }});
+
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  await audioContext.resume();
+
+  if(!musicSource){
+   musicSource=audioContext.createMediaElementSource(player);
+  }
+
+  const micSource=audioContext.createMediaStreamSource(micStream);
+  const destination=audioContext.createMediaStreamDestination();
+
+  musicSource.connect(audioContext.destination);
+  musicSource.connect(destination);
+  micSource.connect(destination);
+
+  chunks=[];
+  recordedBlob=null;
+  recorder=new MediaRecorder(destination.stream);
+
+  recorder.ondataavailable=e=>{
+   if(e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onstop=()=>{
+   recordedBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+   $("recordedAudio").src=URL.createObjectURL(recordedBlob);
+   $("downloadBtn").disabled=false;
+   if(micStream)micStream.getTracks().forEach(t=>t.stop());
+   $("status").textContent=translations[$("language").value].ended;
+   $("startBtn").disabled=false;
+  };
+
+  player.currentTime=0;
+  recorder.start();
+  await player.play();
+  startTagTimer();
+  $("stopBtn").disabled=false;
+  $("status").textContent="Recording...";
+ }catch(err){
+  $("startBtn").disabled=false;
+  $("stopBtn").disabled=true;
+  if(micStream)micStream.getTracks().forEach(t=>t.stop());
+  $("status").textContent="Microphone error: "+err.message;
+ }
+}
+
+function stopRecording(){
+ stopTagTimer();
+ $("player").pause();
+ if(recorder && recorder.state!=="inactive")recorder.stop();
+ $("stopBtn").disabled=true;
+}
+
+$("player").addEventListener("ended",()=>{
+ stopTagTimer();
+ if(recorder && recorder.state!=="inactive")recorder.stop();
+ $("stopBtn").disabled=true;
+});
+
+function downloadRecording(){
+ if(!recordedBlob)return;
+ const url=URL.createObjectURL(recordedBlob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=($("songTitle").value.trim()||"Bangla-Star-Song")+".webm";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+function saveDetails(){
+ const details={
+  title:$("songTitle").value,
+  artist:$("artistName").value,
+  lyrics:$("lyrics").value,
+  tagName:$("tagName").value,
+  language:$("language").value
+ };
+ localStorage.setItem("banglaStarSongDetails",JSON.stringify(details));
+ $("saveMessage").textContent=translations[$("language").value].saved;
+}
+</script>
+</body>
+</html>
