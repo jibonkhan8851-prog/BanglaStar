@@ -235,6 +235,58 @@ textarea.editor-fullscreen{
  padding:12px 18px!important;border-radius:14px!important;
 }
 
+/* Full-screen karaoke stage inspired by the supplied reference video */
+#singView:not(.hidden){
+ position:fixed!important;inset:0!important;z-index:9000!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:18px 14px 12px!important;
+ border:0!important;border-radius:0!important;
+ display:flex!important;flex-direction:column!important;
+ overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 48%,#58433f 0%,#332b35 52%,#171923 100%)!important;
+}
+#singView:not(.hidden)>h2,#singView:not(.hidden)>p,#singEmpty{display:none!important}
+#singPanel:not(.hidden){
+ display:flex!important;flex:1!important;min-height:0!important;
+ flex-direction:column!important;gap:8px!important;
+}
+#singPanel #singTitle{font-size:18px!important;text-align:center!important;margin:2px 36px 0!important}
+#singPanel #singArtist{font-size:12px!important;text-align:center!important;margin:0!important;opacity:.8}
+#singAudio{display:none!important}
+#singLyrics{
+ flex:1!important;min-height:0!important;max-height:none!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:stretch!important;
+ gap:5px!important;padding:12px 5px!important;margin:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ scroll-behavior:smooth!important;
+}
+#singLyrics .lyricline{
+ min-height:42px!important;padding:5px 4px!important;
+ font-size:16px!important;line-height:1.35!important;
+ opacity:.55!important;transform:scale(.96);
+ transition:opacity .5s ease,transform .5s ease,font-size .5s ease!important;
+}
+#singLyrics .lyricline.current{
+ min-height:58px!important;font-size:25px!important;
+ opacity:1!important;transform:scale(1)!important;
+}
+#singPanel #playAndRecord,#singPanel #stopRecordBtn,
+#singPanel .row button,#singPanel #downloadRecord,#singPanel #deleteRecord{
+ align-self:center!important;margin:3px!important;padding:9px 13px!important;
+ font-size:12px!important;border-radius:22px!important;
+}
+#singPanel .muted{font-size:11px!important;text-align:center!important;margin:2px!important}
+#singPanel #reviewHeading{font-size:15px!important;text-align:center!important}
+#singPanel #recordedPlayback{width:100%!important;max-height:42px!important}
+#singPanel .status{font-size:11px!important;text-align:center!important}
+@media(min-width:700px){
+ #singView:not(.hidden){padding:24px 8vw!important}
+ #singLyrics .lyricline{font-size:20px!important}
+ #singLyrics .lyricline.current{font-size:32px!important}
+}
+
 </style>
 </head>
 <body>
