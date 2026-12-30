@@ -70,11 +70,21 @@ input::placeholder,textarea::placeholder{color:#bdb1d8!important}
 input:focus,textarea:focus{outline:2px solid #38bdf8!important;border-color:#ffd166!important}
 label{color:#f4edff!important}
 .lyrics{background:#141b31!important;color:#fff0c7!important;border:1px solid #7651ad}
+.lyricline{
+ text-align:center!important;
+ width:100%;
+}
 .lyricline.current{
- background:linear-gradient(90deg,#ff3d9a,#ffd166,#38bdf8,#8b5cf6,#ff3d9a)!important;
- background-size:300% 100%!important;
- animation:titleGradientFlow 12s linear infinite;
- color:#fff!important
+ background:linear-gradient(90deg,#ff3d9a 0%,#b65be8 50%,#38bdf8 100%)!important;
+ background-size:200% 100%!important;
+ background-position:0% 50%;
+ animation:lyricColorFlow 16s linear infinite;
+ color:#fff!important;
+ font-weight:800
+}
+@keyframes lyricColorFlow{
+ from{background-position:0% 50%}
+ to{background-position:100% 50%}
 }
 .song{border-top:1px solid #7651ad}
 .songmeta,.muted{color:#d4c9ef!important}
