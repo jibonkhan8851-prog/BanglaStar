@@ -145,14 +145,15 @@ label{color:#f4edff!important}
 .lyricline{
  text-align:center!important;
  width:100%;
+ margin:0 auto;
 }
 .lyricline.current{
- background:linear-gradient(90deg,#ff3d9a 0%,#b65be8 50%,#38bdf8 100%)!important;
- background-size:200% 100%!important;
+ background:linear-gradient(90deg,#ff2f92 0%,#a855f7 32%,#5865f2 66%,#22d3ee 100%)!important;
+ background-size:300% 100%!important;
  background-position:0% 50%;
- animation:lyricColorFlow 16s linear infinite;
+ animation:lyricColorFlow 24s linear infinite!important;
  color:#fff!important;
- font-weight:800
+ font-weight:800;
 }
 @keyframes lyricColorFlow{
  from{background-position:0% 50%}
@@ -185,7 +186,7 @@ a{color:#65d9ff!important}
   <p class="muted">If email confirmation is enabled, confirm your email before logging in.</p><div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
-  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="upload">Upload & Release</button><button data-view="sing">Solo Karaoke</button></nav>
+  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="sing">Solo Karaoke</button><button data-view="upload">Upload & Release</button></nav>
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Listen to songs published by Bangla Star members.</p><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="uploadView" class="card hidden">
    <h2>Upload & Release your song</h2>
