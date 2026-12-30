@@ -187,6 +187,29 @@ body{
  animation:gentleNameShimmer 18s ease-in-out infinite!important;
 }
 
+
+/* Rainbow shimmer button labels, while preserving each button's colored fill */
+button{
+ --button-fill:linear-gradient(110deg,#a21ca8,#5730b8,#087db0);
+ background-image:linear-gradient(100deg,
+ #ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,
+ #22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%),var(--button-fill)!important;
+ background-size:300% 100%,100% 100%!important;
+ background-position:0% 50%,center!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text,padding-box!important;
+ background-clip:text,padding-box!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+}
+button.primary{--button-fill:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5)}
+button.secondary{--button-fill:linear-gradient(110deg,#b72db1,#6650d6,#287bd5)}
+button.pink{--button-fill:linear-gradient(110deg,#ed6ca5,#b72db1,#6650d6)}
+button.danger{--button-fill:linear-gradient(110deg,#9c394b,#7138b9,#3150a9)}
+.nav button{--button-fill:linear-gradient(115deg,#7138b9,#3150a9)}
+.nav button.active{--button-fill:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)}
+
 </style>
 </head>
 <body>
