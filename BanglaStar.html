@@ -19,9 +19,9 @@
  padding:9px 8px;
  border-radius:7px;
  background:transparent!important;
- background-image:linear-gradient(90deg,#ff70b7 0%,#ff9a72 30%,#ffd166 58%,#8bd6bd 82%,#8b9cff 100%)!important;
- background-size:100% 100%!important;
- background-position:center!important;
+ background-image:linear-gradient(90deg,#ffffff 0%,#ffffff 22%,#ff70b7 38%,#ff9a72 54%,#ffd166 68%,#8bd6bd 82%,#8b9cff 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
  background-repeat:no-repeat!important;
  -webkit-background-clip:text!important;
  background-clip:text!important;
@@ -29,13 +29,17 @@
  -webkit-text-fill-color:transparent!important;
  box-shadow:none!important;
  font-weight:800;
+ animation:lyricColorFlow 16s linear infinite;
 }
 .lyricline.current{
- background-color:transparent!important;
  font-weight:900;
 }
-#singTitle{
- background:linear-gradient(90deg,#f06bb0 0%,#ff9a72 48%,#ffd166 100%);
+@keyframes lyricColorFlow{
+ 0%{background-position:0% 50%}
+ 100%{background-position:100% 50%}
+}
+#singTitle,.card h2,.card h3,.songtitle{
+ background:linear-gradient(90deg,#ff70b7 0%,#ff9a72 30%,#ffd166 58%,#8bd6bd 82%,#8b9cff 100%);
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
