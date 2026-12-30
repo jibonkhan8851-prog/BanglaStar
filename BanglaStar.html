@@ -130,6 +130,19 @@ header .creator-name{
  animation:none!important;
 }
 
+
+/* Soft, slowly blending page background */
+body{
+ background:linear-gradient(-45deg,#25143f 0%,#35204f 24%,#263653 50%,#40234e 74%,#253b50 100%)!important;
+ background-size:400% 400%!important;
+ animation:softBackgroundFlow 38s ease-in-out infinite!important;
+}
+@keyframes softBackgroundFlow{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
 </style>
 </head>
 <body>
