@@ -25,17 +25,19 @@
  font-size:19px!important;
  line-height:1.5;
  font-weight:800;
+ transition:color .45s ease;
 }
 .lyricline.current{
- background:none!important;
- color:#ffffff!important;
- -webkit-text-fill-color:#ffffff!important;
+ background-image:linear-gradient(90deg,#ff4fa3 0%,#ff784f 18%,#ffc247 36%,#b5df42 54%,#25c9c3 72%,#4388ff 88%,#a45bff 100%)!important;
+ background-size:260% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
  font-weight:900;
- animation:none!important;
-}
-@keyframes lyricColorFlow{
- 0%{background-position:0% 50%}
- 100%{background-position:100% 50%}
+ animation:lyricColorFlow 5s linear infinite!important;
 }
 #singTitle,#singArtist,.creator-name,header h1,header p,.card h2,.card h3,.songtitle,.songmeta,.userline,.foot{
  background-image:linear-gradient(100deg,#ff4fa3 0%,#ff784f 18%,#ffc247 36%,#b5df42 54%,#25c9c3 72%,#4388ff 88%,#a45bff 100%)!important;
