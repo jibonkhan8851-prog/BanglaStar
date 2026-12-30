@@ -143,6 +143,30 @@ body{
  100%{background-position:0% 50%}
 }
 
+
+/* Gentle shimmer on every name and heading; no rapid flashing */
+#singTitle,#singArtist,.creator-name,header h1,header p,
+.card h2,.card h3,.songtitle,.songmeta,.userline,.foot,
+.card .song strong,.song strong,.artist-name,.section-title{
+ background-image:linear-gradient(100deg,
+ #ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,
+ #22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,125,210,.22)!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+}
+@keyframes gentleNameShimmer{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
 </style>
 </head>
 <body>
