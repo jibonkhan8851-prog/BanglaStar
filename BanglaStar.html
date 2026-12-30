@@ -70,6 +70,78 @@ input::placeholder,textarea::placeholder{color:#bdb1d8!important}
 input:focus,textarea:focus{outline:2px solid #38bdf8!important;border-color:#ffd166!important}
 label{color:#f4edff!important}
 .lyrics{background:#141b31!important;color:#fff0c7!important;border:1px solid #7651ad}
+.lyrics{text-align:center!important}
+ .lyricline{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;width:100%;min-height:54px;padding:9px 12px;
+  background:linear-gradient(90deg,#ff3d9a 0%,#ff9a72 35%,#ffd166 68%,#8bd6bd 100%)!important;
+  background-size:300% 100%!important;background-position:100% 50%;
+  animation:lyricColorFlow 18s linear infinite;color:#fff!important;font-weight:800
+ }
+ .lyricline.current{font-weight:900;box-shadow:inset 0 0 0 1px #ffffff35}
+ @keyframes lyricColorFlow{from{background-position:100% 50%}to{background-position:0% 50%}}
+ .song{border-top:1px solid #465174;padding:13px 0}.songhead{display:flex;gap:11px;align-items:center}.cover{width:55px;height:55px;object-fit:cover;border-radius:10px;background:#343e60}.songtitle{font-weight:bold}.songmeta{font-size:12px;color:var(--muted);margin-top:4px}.song audio{width:100%;margin-top:10px}.lyrics{white-space:pre-wrap;line-height:1.8;background:#141b31;padding:13px;border-radius:10px;color:#f4e9c8;max-height:260px;overflow:auto}.lyricline{padding:7px 5px;border-radius:7px}.lyricline.current{background:#674c91;color:white;font-weight:bold}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.empty{text-align:center;color:var(--muted);padding:20px 5px}.smallbtn{font-size:12px;padding:8px 10px}.foot{text-align:center;color:#8290b3;font-size:11px;padding:20px}
+
+/* BANGLA STAR - COLORFUL DESIGN UPDATE */
+:root{
+ --pink:#ff3d9a;--purple:#8b5cf6;--blue:#38bdf8;--gold:#ffd166;
+ --white:#fff;--bg:#10102c;--panel:#211b45;--line:#7651ad;--muted:#d4c9ef;
+}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(circle at 8% 0%,#572080 0%,transparent 38%),
+ radial-gradient(circle at 95% 95%,#123d78 0%,transparent 42%),
+ linear-gradient(135deg,#100d2b,#211044 55%,#101b3c)!important;
+ color:#fff!important;min-height:100vh
+}
+header{
+ background:linear-gradient(120deg,#8b1b9e,#4932a8,#087eaa)!important;
+ border-bottom:2px solid var(--gold);border-radius:0 0 22px 22px;
+ box-shadow:0 5px 25px #0007
+}
+header h1{
+ background:linear-gradient(90deg,#ff70b7,#ffd166,#58d7ff,#ff70b7);
+ background-size:300% 100%;
+ animation:titleGradientFlow 12s linear infinite;
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+ font-weight:800
+}
+@keyframes titleGradientFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+header p{color:#fff!important}.creator-name{margin:5px 0 7px!important;text-align:center;font-size:15px!important;font-weight:700;letter-spacing:.3px;color:#ffd166!important}
+.card{
+ background:linear-gradient(145deg,#302052,#19264b)!important;
+ border:1px solid #7651ad!important;border-radius:18px!important;
+ box-shadow:0 7px 22px #0005
+}
+.card h2,.card h3{
+ background:linear-gradient(90deg,#ff70b7,#ffd166,#58d7ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+ font-weight:800
+}
+.nav{background:#21163f;border:1px solid #7651ad;border-radius:15px;padding:8px}
+.nav button{
+ background:linear-gradient(135deg,#7135b8,#3446a5)!important;
+ color:#fff!important;border:1px solid #b78aff!important;
+ border-radius:12px!important;font-weight:bold
+}
+.nav button.active{
+ background:linear-gradient(135deg,#ff3d9a,#8b5cf6)!important;
+ color:#fff!important;border-color:#ffd166!important
+}
+button{
+ background:linear-gradient(120deg,#ff3d9a,#8b5cf6,#258de0)!important;
+ color:#fff!important;border:1px solid #e9c4ff!important;
+ border-radius:13px!important;box-shadow:0 4px 13px #0004
+}
+button:active{transform:scale(.97)}
+input,textarea{
+ background:#171a39!important;color:#fff!important;
+ border:1px solid #9b75e8!important;border-radius:11px!important
+}
+input::placeholder,textarea::placeholder{color:#bdb1d8!important}
+input:focus,textarea:focus{outline:2px solid #38bdf8!important;border-color:#ffd166!important}
+label{color:#f4edff!important}
+.lyrics{background:#141b31!important;color:#fff0c7!important;border:1px solid #7651ad}
 .lyricline{
  text-align:center!important;
  width:100%;
@@ -136,7 +208,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_eH7CHykaJ5kjnn-lnnuM7A_j1mXHiyM";
 const BUCKET = "songs";
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
-let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, musicRecordDelay=null, micHighPass=null, micCompressor=null;
+let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showView(view){["discover","upload","sing"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs()}
@@ -153,10 +225,10 @@ $("refreshBtn").onclick=loadSongs;
 function chooseSong(s){selectedSong=s;$("singEmpty").classList.add("hidden");$("singPanel").classList.remove("hidden");$("singTitle").textContent=s.title;$("singArtist").textContent="Artist: "+(s.artist||"Unknown");$("singAudio").pause();$("singAudio").crossOrigin="anonymous";$("singAudio").src=s.audio_url;$("recordedPlayback").classList.add("hidden");$("downloadRecord").classList.add("hidden");renderLyrics(s);showView("sing")}
 function renderLyrics(s){const area=$("singLyrics");area.innerHTML="";const timed=Array.isArray(s.timed_lyrics)?s.timed_lyrics:[];if(timed.length){timed.forEach((l,i)=>{const d=document.createElement("div");d.className="lyricline";d.textContent=l.text||"";d.dataset.time=Number(l.time)||0;d.dataset.index=i;area.appendChild(d)});$("singAudio").ontimeupdate=()=>{const t=$("singAudio").currentTime;let active=-1;area.querySelectorAll(".lyricline").forEach((d,i)=>{if(t>=Number(d.dataset.time))active=i;d.classList.toggle("current",i===active)});if(active>=0){const d=area.querySelectorAll(".lyricline")[active];d.scrollIntoView({block:"nearest",behavior:"smooth"})}}}else{area.textContent=s.lyrics||"No lyrics provided.";$("singAudio").ontimeupdate=null}}
 let previewUrl=null,recordingBusy=false,recordingStopping=false,recordDestination=null;
-function releaseRecordingResources(){micStream?.getTracks().forEach(t=>t.stop());micStream=null;if(micSource){try{micSource.disconnect()}catch{}micSource=null}if(micRecordGain){try{micRecordGain.disconnect()}catch{}micRecordGain=null}if(recordDestination){try{musicGain?.disconnect(recordDestination)}catch{}try{musicRecordDelay?.disconnect()}catch{}try{micHighPass?.disconnect()}catch{}try{micCompressor?.disconnect()}catch{}try{micRecordGain?.disconnect()}catch{}try{micRecordDelay?.disconnect()}catch{}micHighPass=null;micCompressor=null;micRecordDelay=null;musicRecordDelay=null;recordDestination=null}recordingBusy=false;recordingStopping=false;$("playAndRecord").disabled=false;$("stopRecordBtn").classList.add("hidden")}
+function releaseRecordingResources(){micStream?.getTracks().forEach(t=>t.stop());micStream=null;if(micSource){try{micSource.disconnect()}catch{}micSource=null}if(micRecordGain){try{micRecordGain.disconnect()}catch{}micRecordGain=null}if(recordDestination){try{musicGain?.disconnect(recordDestination)}catch{}try{micHighPass?.disconnect()}catch{}try{micCompressor?.disconnect()}catch{}try{micRecordGain?.disconnect()}catch{}try{micRecordDelay?.disconnect()}catch{}micHighPass=null;micCompressor=null;micRecordDelay=null;recordDestination=null}recordingBusy=false;recordingStopping=false;$("playAndRecord").disabled=false;$("stopRecordBtn").classList.add("hidden")}
 function showRecording(blob){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);$("recordedPlayback").src=previewUrl;$("recordedPlayback").classList.remove("hidden");$("reviewHeading").classList.remove("hidden");$("downloadRecord").classList.remove("hidden");$("deleteRecord").classList.remove("hidden");const mime=blob.type||"audio/webm",ext=mime.includes("mp4")?"m4a":mime.includes("ogg")?"ogg":"webm";$("downloadRecord").onclick=()=>{const a=document.createElement("a");a.href=previewUrl;a.download="Bangla-Star-test-recording."+ext;a.click()};say("recordStatus","Test recording ready. Listen carefully before deciding what to do next.");}
 async function stopAutomaticRecording(message){if(recordingStopping)return;recordingStopping=true;const active=mediaRecorder;if(active&&active.state!=="inactive"){await new Promise(resolve=>{active.addEventListener("stop",resolve,{once:true});try{active.stop()}catch{resolve()}})}releaseRecordingResources();if(message)say("recordStatus",message)}
-$("playAndRecord").onclick=async()=>{try{if(recordingBusy)return;if(!selectedSong)throw Error("Choose a song first.");const audio=$("singAudio");if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("Microphone recording is not supported here. Open the HTTPS app in Chrome.");$("playAndRecord").disabled=true;say("recordStatus","Please allow microphone access to begin.");micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,latency:0}});const micTrack=micStream.getAudioTracks()[0];if(!micTrack||!micTrack.enabled||micTrack.readyState!=="live")throw Error("Microphone opened, but no active microphone audio track was found. Check the phone microphone and Chrome permission.");audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});if(!musicSource){musicSource=audioContext.createMediaElementSource(audio);musicGain=audioContext.createGain();musicGain.gain.value=1.0;musicSource.connect(musicGain);musicGain.connect(audioContext.destination)}await audioContext.resume();recordDestination=audioContext.createMediaStreamDestination();musicRecordDelay=audioContext.createDelay(4);musicRecordDelay.delayTime.value=2.5;musicGain.connect(musicRecordDelay);musicRecordDelay.connect(recordDestination);micSource=audioContext.createMediaStreamSource(micStream);micHighPass=audioContext.createBiquadFilter();micHighPass.type="highpass";micHighPass.frequency.value=90;micHighPass.Q.value=0.707;micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-20;micCompressor.knee.value=12;micCompressor.ratio.value=3;micCompressor.attack.value=0.008;micCompressor.release.value=0.22;micRecordGain=audioContext.createGain();micRecordGain.gain.value=1.25;micRecordDelay=audioContext.createDelay(1.1);micRecordDelay.delayTime.value=0;micSource.connect(micHighPass);micHighPass.connect(micCompressor);micCompressor.connect(micRecordGain);micRecordGain.connect(micRecordDelay);micRecordDelay.connect(recordDestination);mixedStream=recordDestination.stream;recordedChunks=[];const supported=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));mediaRecorder=new MediaRecorder(mixedStream,supported?{mimeType:supported}:undefined);const recorder=mediaRecorder;recorder.ondataavailable=e=>{if(e.data?.size)recordedChunks.push(e.data)};recorder.onerror=()=>{say("recordStatus","Recording error. Please try again.");releaseRecordingResources()};recorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:recorder.mimeType||"audio/webm"});if(blob.size)showRecording(blob);else say("recordStatus","No audio was captured. Check microphone permission and try again.")};recordingBusy=true;recorder.start(250);$("stopRecordBtn").classList.remove("hidden");await audio.play();say("recordStatus","Recording your voice and music together. Press Stop whenever you want.");}catch(e){if(mediaRecorder&&mediaRecorder.state!=="inactive"){try{mediaRecorder.stop()}catch{}}releaseRecordingResources();say("recordStatus",e.name==="NotAllowedError"?"Microphone access was blocked. Allow Microphone for Chrome, then try again.":(e.message||"Could not start recording."));}};
+$("playAndRecord").onclick=async()=>{try{if(recordingBusy)return;if(!selectedSong)throw Error("Choose a song first.");const audio=$("singAudio");if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("Microphone recording is not supported here. Open the HTTPS app in Chrome.");$("playAndRecord").disabled=true;say("recordStatus","Please allow microphone access to begin.");micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,latency:0}});const micTrack=micStream.getAudioTracks()[0];if(!micTrack||!micTrack.enabled||micTrack.readyState!=="live")throw Error("Microphone opened, but no active microphone audio track was found. Check the phone microphone and Chrome permission.");audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});if(!musicSource){musicSource=audioContext.createMediaElementSource(audio);musicGain=audioContext.createGain();musicGain.gain.value=1.0;musicSource.connect(musicGain);musicGain.connect(audioContext.destination)}await audioContext.resume();recordDestination=audioContext.createMediaStreamDestination();musicGain.connect(recordDestination);micSource=audioContext.createMediaStreamSource(micStream);micHighPass=audioContext.createBiquadFilter();micHighPass.type="highpass";micHighPass.frequency.value=90;micHighPass.Q.value=0.707;micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-20;micCompressor.knee.value=12;micCompressor.ratio.value=3;micCompressor.attack.value=0.008;micCompressor.release.value=0.22;micRecordGain=audioContext.createGain();micRecordGain.gain.value=1.25;micRecordDelay=audioContext.createDelay(1.1);micRecordDelay.delayTime.value=0;micSource.connect(micHighPass);micHighPass.connect(micCompressor);micCompressor.connect(micRecordGain);micRecordGain.connect(micRecordDelay);micRecordDelay.connect(recordDestination);mixedStream=recordDestination.stream;recordedChunks=[];const supported=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));mediaRecorder=new MediaRecorder(mixedStream,supported?{mimeType:supported}:undefined);const recorder=mediaRecorder;recorder.ondataavailable=e=>{if(e.data?.size)recordedChunks.push(e.data)};recorder.onerror=()=>{say("recordStatus","Recording error. Please try again.");releaseRecordingResources()};recorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:recorder.mimeType||"audio/webm"});if(blob.size)showRecording(blob);else say("recordStatus","No audio was captured. Check microphone permission and try again.")};recordingBusy=true;recorder.start(250);$("stopRecordBtn").classList.remove("hidden");await audio.play();say("recordStatus","Recording your voice and music together. Press Stop whenever you want.");}catch(e){if(mediaRecorder&&mediaRecorder.state!=="inactive"){try{mediaRecorder.stop()}catch{}}releaseRecordingResources();say("recordStatus",e.name==="NotAllowedError"?"Microphone access was blocked. Allow Microphone for Chrome, then try again.":(e.message||"Could not start recording."));}};
 $("stopRecordBtn").onclick=async()=>{const audio=$("singAudio");audio.pause();await stopAutomaticRecording("Recording stopped by you. Your test recording is ready to review.");};
 $("singAudio").addEventListener("ended",()=>{stopAutomaticRecording("Song finished. Your test recording is ready to review.");});
 $("singAudio").addEventListener("pause",()=>{if(recordingBusy&&$("singAudio").currentTime>0&&!$("singAudio").ended)stopAutomaticRecording("Playback paused. Your test recording is ready to review.");});
