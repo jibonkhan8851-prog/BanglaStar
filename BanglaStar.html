@@ -263,14 +263,15 @@ textarea.editor-fullscreen{
  scroll-behavior:smooth!important;
 }
 #singLyrics .lyricline{
- min-height:42px!important;padding:5px 4px!important;
- font-size:16px!important;line-height:1.35!important;
- opacity:.55!important;transform:scale(.96);
- transition:opacity .5s ease,transform .5s ease,font-size .5s ease!important;
+ min-height:0!important;height:auto!important;padding:3px 5px!important;
+ font-size:16px!important;line-height:1.45!important;
+ opacity:.62!important;transform:none!important;
+ transition:opacity .45s ease,filter .45s ease!important;
 }
 #singLyrics .lyricline.current{
- min-height:58px!important;font-size:25px!important;
- opacity:1!important;transform:scale(1)!important;
+ min-height:0!important;font-size:18px!important;line-height:1.5!important;
+ opacity:1!important;transform:none!important;
+ filter:drop-shadow(0 0 5px rgba(255,160,220,.28))!important;
 }
 #singPanel #playAndRecord,#singPanel #stopRecordBtn,
 #singPanel .row button,#singPanel #downloadRecord,#singPanel #deleteRecord{
@@ -283,8 +284,8 @@ textarea.editor-fullscreen{
 #singPanel .status{font-size:11px!important;text-align:center!important}
 @media(min-width:700px){
  #singView:not(.hidden){padding:24px 8vw!important}
- #singLyrics .lyricline{font-size:20px!important}
- #singLyrics .lyricline.current{font-size:32px!important}
+ #singLyrics .lyricline{font-size:18px!important}
+ #singLyrics .lyricline.current{font-size:21px!important}
 }
 
 </style>
