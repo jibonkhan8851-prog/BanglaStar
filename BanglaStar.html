@@ -25,7 +25,6 @@
  font-size:19px!important;
  line-height:1.5;
  font-weight:800;
- transition:color .45s ease;
 }
 .lyricline.current{
  background-image:linear-gradient(90deg,#ff4fa3 0%,#ff784f 18%,#ffc247 36%,#b5df42 54%,#25c9c3 72%,#4388ff 88%,#a45bff 100%)!important;
@@ -39,9 +38,13 @@
  font-weight:900;
  animation:lyricColorFlow 5s linear infinite!important;
 }
+@keyframes lyricColorFlow{
+ 0%{background-position:0% 50%}
+ 100%{background-position:100% 50%}
+}
 #singTitle,#singArtist,.creator-name,header h1,header p,.card h2,.card h3,.songtitle,.songmeta,.userline,.foot{
- background-image:linear-gradient(100deg,#e99acb 0%,#efb28e 17%,#ead58b 34%,#acd2a1 51%,#8ccbd0 68%,#91aee2 84%,#b29bd9 100%)!important;
- background-size:260% 100%!important;
+ background-image:linear-gradient(90deg,#f06bb0 0%,#ff9a72 28%,#ffd166 55%,#a8df9a 78%,#7ed5e8 100%)!important;
+ background-size:300% 100%!important;
  background-position:0% 50%;
  background-repeat:no-repeat!important;
  -webkit-background-clip:text!important;
@@ -49,7 +52,7 @@
  color:transparent!important;
  -webkit-text-fill-color:transparent!important;
  font-weight:900;
- animation:lyricColorFlow 18s linear infinite;
+ animation:lyricColorFlow 16s linear infinite;
 }
 
 .song{border-top:1px solid #7651ad}
@@ -66,31 +69,6 @@ a{color:#65d9ff!important}
  .card{padding:13px}
  button{max-width:100%}
 }
-
-/* Restore the original vivid purple-and-pink Bangla Star theme */
-body{background:linear-gradient(160deg,#160b35,#080718)!important;color:#fff}
-header{background:radial-gradient(circle at 80% 10%,#8736c9,#211052 55%,#13082e)!important;border-radius:0 0 25px 25px}
-header h1,.creator-name,header p,.card h2,.card h3,.songtitle,.songmeta,.userline,.foot{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important}
-header h1{color:#fff!important}
-header p{color:#eadfff!important}
-.creator-name{color:#f7dfff!important}
-.nav{background:rgba(33,19,63,.8)!important;border-color:#61478d!important}
-.nav button,.primary{background:linear-gradient(110deg,#f02bbd,#7b43ff)!important;border:0!important;color:#fff!important}
-.nav button.active{background:linear-gradient(110deg,#ff35b5,#8b42ff)!important;border:1px solid #e7a6ff!important}
-.secondary{background:#34245a!important;border:1px solid #61478d!important;color:#fff!important}
-.card{background:linear-gradient(145deg,#281849,#1a1231)!important;border:1px solid #503778!important;border-radius:18px}
-.card h2,.card h3{color:#fff!important}
-label{color:#eadfff!important}
-input,textarea,select{background:#100b20!important;border:1px solid #5b4381!important;color:#fff!important}
-.muted,.songmeta,.userline{color:#c7b9e5!important}
-.song{border-color:#503778!important}
-.cover{border-color:#9b75e8!important}
-.status{color:#f6d8ff!important}
-.foot{color:#a997c7!important}
-.lyrics{background:#000!important;color:#fff!important}
-.lyricline{color:#fff!important;-webkit-text-fill-color:#fff!important}
-.lyricline.current{background-image:linear-gradient(90deg,#ff4fa3 0%,#ff784f 18%,#ffc247 36%,#b5df42 54%,#25c9c3 72%,#4388ff 88%,#a45bff 100%)!important;background-size:260% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:lyricColorFlow 5s linear infinite!important}
-button{border-radius:12px}
 
 </style>
 </head>
