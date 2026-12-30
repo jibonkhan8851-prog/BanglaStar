@@ -18,9 +18,16 @@
  margin:0 auto;
  padding:11px 8px;
  border-radius:7px;
- background:transparent!important;
- color:#ffffff!important;
- -webkit-text-fill-color:#ffffff!important;
+ background-image:linear-gradient(100deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,125,210,.22)!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
  box-shadow:none!important;
  font-size:19px!important;
  line-height:1.5;
@@ -210,6 +217,9 @@ button.danger{--button-fill:linear-gradient(110deg,#9c394b,#7138b9,#3150a9)}
 .nav button{--button-fill:linear-gradient(115deg,#7138b9,#3150a9)}
 .nav button.active{--button-fill:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)}
 
+.photo-preview{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px;border:1px solid #7651ad;border-radius:12px;background:rgba(30,19,61,.45);color:#d4c9ef}
+.photo-preview img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #ff9bc9}
+
 </style>
 </head>
 <body>
@@ -229,7 +239,7 @@ button.danger{--button-fill:linear-gradient(110deg,#9c394b,#7138b9,#3150a9)}
    <h2>Upload & Release your song</h2>
    <label>Song title</label><input id="upTitle" placeholder="Enter song title">
    <label>Artist name</label><input id="upArtist" placeholder="Artist name">
-   <label>Artist photo (optional)</label><input id="artistPhoto" type="file" accept="image/*">
+   <label>Artist photo (optional)</label><input id="artistPhoto" type="file" accept="image/*"><div id="artistPhotoPreview" class="photo-preview hidden"><img id="artistPhotoPreviewImg" alt="Artist photo preview"><span>Artist photo selected</span></div>
    <label>Music / audio file</label><input id="audioFile" type="file" accept="audio/*">
    <label>Lyrics</label><textarea id="lyrics" placeholder="Paste your song lyrics here"></textarea>
    <label>Timed lyrics (optional)</label><textarea id="timedLyrics" placeholder="One line per row: 00:05|First lyric line&#10;00:12|Second lyric line"></textarea>
@@ -256,6 +266,7 @@ $("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup"
 async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed)loadSongs()}
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
 if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+$("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!f.type.startsWith("image/")){say("uploadStatus","Choose an image file for the artist photo.");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
 async function uploadAsset(file,path){const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;const {data}=db.storage.from(BUCKET).getPublicUrl(path);return data.publicUrl}
 $("publishBtn").onclick=async()=>{if(!currentUser)return;say("uploadStatus","Uploading… please wait.");const title=$("upTitle").value.trim(),artist=$("upArtist").value.trim(),audio=$("audioFile").files[0],photo=$("artistPhoto").files[0],lyrics=$("lyrics").value.trim();if(!title||!artist||!audio||!lyrics){say("uploadStatus","Please enter title, artist, choose audio, and add lyrics.");return}if(!audio.type.startsWith("audio/")){say("uploadStatus","Choose a valid audio file.");return}if(!$("rights").checked){say("uploadStatus","Please confirm you have permission to publish this audio.");return}try{const base=currentUser.id+"/"+Date.now();const audioUrl=await uploadAsset(audio,base+"-"+audio.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let artistPhotoUrl=null;if(photo)artistPhotoUrl=await uploadAsset(photo,base+"-artist-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let timed=[];$("timedLyrics").value.split(/\r?\n/).forEach(line=>{const p=line.split("|");if(p.length>1){const m=p[0].trim().match(/^(\d{1,2}):(\d{2})$/);if(m)timed.push({time:Number(m[1])*60+Number(m[2]),text:p.slice(1).join("|").trim()})}});const row={user_id:currentUser.id,created_by:currentUser.id,title,artist,lyrics,audio_url:audioUrl,audio_path:base,timed_lyrics:timed.length?timed:null,artist_photo_url:artistPhotoUrl};const {error}=await db.from("songs").insert(row);if(error)throw error;say("uploadStatus","Song released successfully! It should now appear in Discover.");$("upTitle").value="";$("upArtist").value="";$("audioFile").value="";$("artistPhoto").value="";$("lyrics").value="";$("timedLyrics").value="";$("rights").checked=false;loadSongs()}catch(e){say("uploadStatus","Release failed: "+(e.message||"Unknown error")+". Check that the public 'songs' Storage bucket exists and your Supabase policies allow upload and reading.")}};
 async function loadSongs(){if(!db||!currentUser)return;const box=$("songList");box.innerHTML='<div class="empty">Loading songs…</div>';try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No released songs yet. Be the first to publish one.</div>';return}box.innerHTML="";data.forEach(s=>{const el=document.createElement("div");el.className="song";const photo=s.artist_photo_url?`<img class="cover" src="${escapeHtml(s.artist_photo_url)}" alt="">`:"<div class='cover'></div>";el.innerHTML=`<div class="songhead">${photo}<div><div class="songtitle">${escapeHtml(s.title)}</div><div class="songmeta">Artist: ${escapeHtml(s.artist||"Unknown")}</div></div></div><audio controls preload="none" src="${escapeHtml(s.audio_url)}"></audio><div><button class="primary smallbtn" data-sing="${escapeHtml(s.id)}">Sing this song</button></div>`;el.querySelector("button").onclick=()=>chooseSong(s);box.appendChild(el)})}catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check Supabase access")+'</div>'}}
