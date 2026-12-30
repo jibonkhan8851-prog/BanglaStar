@@ -87,21 +87,27 @@ a{color:#65d9ff!important}
 }
 
 
-/* New premium header lettering colors only */
-header h1{
- background-image:linear-gradient(90deg,#fff0a6 0%,#ffb1cf 48%,#ffffff 100%)!important;
- background-size:220% 100%!important;
- background-clip:text!important;-webkit-background-clip:text!important;
- color:transparent!important;-webkit-text-fill-color:transparent!important;
- animation:lyricColorFlow 10s linear infinite!important;
+
+/* Vivid, sparkling rainbow lettering across all names and headings */
+#singTitle,#singArtist,.creator-name,header h1,header p,.card h2,.card h3,
+.songtitle,.songmeta,.userline,.foot,.artist-name,.section-title,
+.card .song strong,.song strong{
+ background-image:linear-gradient(90deg,
+ #ff35a8 0%,#ff713d 13%,#ffe34f 26%,#72f05c 39%,
+ #22e6d2 52%,#39a2ff 65%,#a45cff 78%,#ff4fc3 90%,#ff35a8 100%)!important;
+ background-size:400% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ font-weight:900!important;
+ text-shadow:0 0 8px rgba(255,95,210,.18);
+ animation:lyricColorFlow 7s linear infinite!important;
 }
-header .creator-name{
- background-image:linear-gradient(90deg,#7cecff 0%,#c5b4ff 50%,#ffffff 100%)!important;
- background-size:220% 100%!important;
- background-clip:text!important;-webkit-background-clip:text!important;
- color:transparent!important;-webkit-text-fill-color:transparent!important;
- animation:lyricColorFlow 12s linear infinite!important;
-}
+header h1{font-size:22px!important}
+header .creator-name{font-size:21px!important}
 
 </style>
 </head>
