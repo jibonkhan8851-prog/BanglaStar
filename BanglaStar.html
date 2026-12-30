@@ -7,8 +7,8 @@
 <title>Bangla Star Karaoke</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#101321;--panel:#202744;--panel2:#171e35;--line:#394466;--gold:#ffca68;--pink:#ed6ca5;--purple:#9b83ff;--muted:#bbc5df;--green:#79d9b0}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#291044 0%,#21143f 55%,#171a3b 100%);color:#fff;font:15px Arial,sans-serif}header{padding:20px 16px 14px;text-align:center;background:linear-gradient(110deg,#a21ca8 0%,#5730b8 52%,#087db0 100%)}header h1{margin:0;color:var(--gold);font-size:25px}header p{margin:7px 0;color:#d4d9ec;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 13px 90px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.userline{font-size:13px;color:var(--muted)}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.nav button{margin:0;padding:12px 5px;background:linear-gradient(115deg,#7138b9,#3150a9);color:#fff;border:1px solid #b18aff}.nav button.active{background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42);color:#fff;border:1px solid #ff9bc9}.card{background:linear-gradient(135deg,#30204f 0%,#24234d 100%);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.card h2{font-size:19px;margin:0 0 13px}.card h3{font-size:16px;margin:0 0 8px}label{display:block;margin:12px 0 6px;color:#dce2f5;font-size:13px}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #596486;background:#11182c;color:white;font-size:15px}textarea{min-height:110px;resize:vertical}input[type=file]{padding:9px}button{border:0;border-radius:9px;padding:11px 14px;font-size:14px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}.primary{background:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5);color:#fff;border:1px solid #e7a6ff}.secondary{background:linear-gradient(110deg,#b72db1,#6650d6,#287bd5);color:white;border:1px solid #c8a5ff}.pink{background:var(--pink);color:#231526}.danger{background:#9c394b;color:white}.muted{color:var(--muted);font-size:13px}.status{color:var(--gold);font-size:13px;white-space:pre-wrap;margin-top:10px}.hidden{display:none!important}.song{border-top:1px solid #465174;padding:13px 0}.songhead{display:flex;gap:11px;align-items:center}.cover{width:55px;height:55px;object-fit:cover;border-radius:10px;background:#343e60}.songtitle{font-weight:bold}.songmeta{font-size:12px;color:var(--muted);margin-top:4px}.song audio{width:100%;margin-top:10px}.lyrics{white-space:pre-wrap;line-height:1.8;background:#141b31;padding:13px;border-radius:10px;color:#f4e9c8;max-height:260px;overflow:auto}.lyricline{
+:root{--bg:#101321;--panel:#29234f;--panel2:#171e35;--line:#394466;--gold:#ffca68;--pink:#ed6ca5;--purple:#9b83ff;--muted:#bbc5df;--green:#79d9b0}
+*{box-sizing:border-box}body{margin:0;background:#291044;color:#fff;font:15px Arial,sans-serif}header{padding:20px 16px 14px;text-align:center;background:linear-gradient(110deg,#a21ca8 0%,#5730b8 52%,#087db0 100%)}header h1{margin:0;color:var(--gold);font-size:25px}header p{margin:7px 0;color:#d4d9ec;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 13px 90px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.userline{font-size:13px;color:var(--muted)}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0;padding:14px;border:1px solid #7651ad;border-radius:24px;background:rgba(30,19,61,.45)}.nav button{margin:0;padding:12px 5px;background:linear-gradient(115deg,#7138b9,#3150a9);color:#fff;border:1px solid #b18aff}.nav button.active{background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42);color:#fff;border:1px solid #ff9bc9}.card{background:#29234f;border:1px solid #7651ad;border-radius:16px;padding:16px;margin:12px 0}.card h2{font-size:19px;margin:0 0 13px}.card h3{font-size:16px;margin:0 0 8px}label{display:block;margin:12px 0 6px;color:#dce2f5;font-size:13px}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #596486;background:#11182c;color:white;font-size:15px}textarea{min-height:110px;resize:vertical}input[type=file]{padding:9px}button{border:0;border-radius:9px;padding:11px 14px;font-size:14px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}.primary{background:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5);color:#fff;border:1px solid #e7a6ff}.secondary{background:linear-gradient(110deg,#b72db1,#6650d6,#287bd5);color:white;border:1px solid #c8a5ff}.pink{background:var(--pink);color:#231526}.danger{background:#9c394b;color:white}.muted{color:var(--muted);font-size:13px}.status{color:var(--gold);font-size:13px;white-space:pre-wrap;margin-top:10px}.hidden{display:none!important}.song{border-top:1px solid #465174;padding:13px 0}.songhead{display:flex;gap:11px;align-items:center}.cover{width:55px;height:55px;object-fit:cover;border-radius:10px;background:#343e60}.songtitle{font-weight:bold}.songmeta{font-size:12px;color:var(--muted);margin-top:4px}.song audio{width:100%;margin-top:10px}.lyrics{white-space:pre-wrap;line-height:1.8;background:#141b31;padding:13px;border-radius:10px;color:#f4e9c8;max-height:260px;overflow:auto}.lyricline{
  display:flex!important;
  align-items:center!important;
  justify-content:center!important;
@@ -20,20 +20,14 @@
  border-radius:7px;
  background:transparent!important;
  color:#f4e9c8!important;
- -webkit-text-fill-color:#fff!important;
+ -webkit-text-fill-color:#f4e9c8!important;
  box-shadow:none!important;
  font-weight:800;
 }
 .lyricline.current{
- background-color:transparent!important;
- background-image:linear-gradient(100deg,#f02e9a 0%,#a444d5 55%,#5b49c9 100%)!important;
- background-size:100% 100%!important;
- background-position:center!important;
- background-repeat:no-repeat!important;
- -webkit-background-clip:text!important;
- background-clip:text!important;
- color:transparent!important;
- -webkit-text-fill-color:transparent!important;
+ background:linear-gradient(100deg,#f02e9a 0%,#a444d5 55%,#5b49c9 100%)!important;
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
  font-weight:900;
 }
 
