@@ -308,15 +308,15 @@ textarea.editor-fullscreen{
    <label>Song title</label><input id="upTitle" placeholder="Enter song title">
    <label>Artist / Release name</label><input id="upArtist" placeholder="Your artist name (editable)"><p class="muted">Your account name is filled in automatically. You can change the name before releasing the song.</p>
    <label>Artist photo (optional)</label><input id="artistPhoto" type="file" accept="image/*"><div id="artistPhotoPreview" class="photo-preview hidden"><img id="artistPhotoPreviewImg" alt="Artist photo preview"><span>Artist photo selected</span></div>
-   <label>Music / audio file</label><input id="audioFile" type="file" accept="audio/*">
+   <label>Music / audio file</label><input id="audioFile" type="file" accept="audio/*"><div id="audioPreviewBox" class="hidden"><p class="muted">Preview your selected music before uploading:</p><audio id="uploadAudioPreview" controls style="width:100%"></audio></div>
    <label>Lyrics</label><button type="button" class="secondary smallbtn expand-editor" data-editor="lyrics">⛶ Open lyrics full screen</button><textarea id="lyrics" placeholder="Paste your song lyrics here"></textarea>
    <label>Timed lyrics — match each line to the song time</label><button type="button" class="secondary smallbtn expand-editor" data-editor="timedLyrics">⛶ Open timing editor full screen</button><textarea id="timedLyrics" placeholder="One line per row: 00:05|First lyric line&#10;00:12|Second lyric line"></textarea><p class="muted">Enter the exact time for each lyric line (minutes:seconds), for example 00:05|First lyric line. The karaoke screen will highlight each line at that time.</p>
    <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> I own this audio or have permission to publish it.</label>
    <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div>
   </section>
-  <section id="singView" class="card hidden"><h2>Solo Karaoke</h2><p class="muted">Choose a released song from Discover, then sing along with its music and lyrics.</p><div id="singEmpty" class="empty">Choose a song from Discover first.</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
+  <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>Solo Karaoke</h2><p class="muted">Choose a released song from Discover, then sing along with its music and lyrics.</p><div id="singEmpty" class="empty">Choose a song from Discover first.</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
  </div>
- <div class="foot">Bangla Star Karaoke • Your voice, your stage</div>
+ <div class="foot">Bangla Star Karaoke • Owned & Created by Jibon Khan</div>
 </div>
 <script>
 const SUPABASE_URL = "https://wziljjpoztbdjryxksjc.supabase.co";
@@ -331,14 +331,64 @@ function showView(view){["discover","upload","sing"].forEach(v=>$(v+"View").clas
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 async function auth(action){if(!db){say("authStatus","Supabase library could not load. Check internet and reload.");return}const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){say("authStatus","Enter a valid email and password (minimum 6 characters).");return}say("authStatus","Please wait…");try{let result=action==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(action==="signup"&&!result.data.session){say("authStatus","Account created. Check your email to confirm, then log in.");return}await refreshAuth()}catch(e){say("authStatus",e.message||"Account action failed")}}
 $("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup");
-function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}\nasync function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed){if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadSongs()}}
+function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
+async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed){if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadSongs()}}
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
 if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 $("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!f.type.startsWith("image/")){say("uploadStatus","Choose an image file for the artist photo.");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
 
 document.querySelectorAll(".expand-editor").forEach(btn=>btn.addEventListener("click",()=>{const area=$(btn.dataset.editor);area.classList.add("editor-fullscreen");const close=document.createElement("button");close.type="button";close.className="primary editor-exit";close.textContent="✓ Done";close.addEventListener("click",()=>{area.classList.remove("editor-fullscreen");close.remove()});document.body.appendChild(close);area.focus()}));
 async function uploadAsset(file,path){const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;const {data}=db.storage.from(BUCKET).getPublicUrl(path);return data.publicUrl}
-$("publishBtn").onclick=async()=>{if(!currentUser)return;say("uploadStatus","Uploading… please wait.");const title=$("upTitle").value.trim(),artist=$("upArtist").value.trim(),audio=$("audioFile").files[0],photo=$("artistPhoto").files[0],lyrics=$("lyrics").value.trim();if(!title||!artist||!audio||!lyrics){say("uploadStatus","Please enter title, artist, choose audio, and add lyrics.");return}if(!audio.type.startsWith("audio/")){say("uploadStatus","Choose a valid audio file.");return}if(!$("rights").checked){say("uploadStatus","Please confirm you have permission to publish this audio.");return}try{const base=currentUser.id+"/"+Date.now();const audioUrl=await uploadAsset(audio,base+"-"+audio.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let artistPhotoUrl=null;if(photo)artistPhotoUrl=await uploadAsset(photo,base+"-artist-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let timed=[];$("timedLyrics").value.split(/\r?\n/).forEach(line=>{const p=line.split("|");if(p.length>1){const m=p[0].trim().match(/^(\d{1,2}):(\d{2})$/);if(m)timed.push({time:Number(m[1])*60+Number(m[2]),text:p.slice(1).join("|").trim()})}});const row={user_id:currentUser.id,created_by:currentUser.id,title,artist,lyrics,audio_url:audioUrl,audio_path:base,timed_lyrics:timed.length?timed:null,artist_photo_url:artistPhotoUrl};const {error}=await db.from("songs").insert(row);if(error)throw error;say("uploadStatus","Song released successfully! It should now appear in Discover.");$("upTitle").value="";$("upArtist").value="";$("audioFile").value="";$("artistPhoto").value="";$("lyrics").value="";$("timedLyrics").value="";$("rights").checked=false;loadSongs()}catch(e){say("uploadStatus","Release failed: "+(e.message||"Unknown error")+". Check that the public 'songs' Storage bucket exists and your Supabase policies allow upload and reading.")}};
+function parseTimedLyrics(raw){
+ const rows=[];const lines=String(raw||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ for(let i=0;i<lines.length;i++){
+  const p=lines[i].split("|"),m=(p[0]||"").trim().match(/^(\d{1,2}):(\d{2})$/),text=p.slice(1).join("|").trim();
+  if(p.length<2||!m||Number(m[2])>59||!text)throw Error("Timed lyrics line "+(i+1)+" is invalid. Use 00:05|Your lyric line.");
+  rows.push({time:Number(m[1])*60+Number(m[2]),text});
+ }
+ for(let i=1;i<rows.length;i++){if(rows[i].time<=rows[i-1].time)throw Error("Timed lyrics must be in increasing time order.");}
+ return rows;
+}
+let uploadAudioUrl=null;
+$("audioFile").addEventListener("change",()=>{
+ const f=$("audioFile").files[0],box=$("audioPreviewBox"),player=$("uploadAudioPreview");
+ if(uploadAudioUrl){URL.revokeObjectURL(uploadAudioUrl);uploadAudioUrl=null}
+ if(!f){box.classList.add("hidden");player.removeAttribute("src");return}
+ if(!f.type.startsWith("audio/")){say("uploadStatus","Please choose a valid audio file.");$("audioFile").value="";box.classList.add("hidden");return}
+ uploadAudioUrl=URL.createObjectURL(f);player.src=uploadAudioUrl;box.classList.remove("hidden");say("uploadStatus","Music selected. Play the preview and check it before publishing.");
+});
+$("publishBtn").onclick=async()=>{
+ if(!currentUser){say("uploadStatus","Please log in before publishing.");return}
+ if($("publishBtn").disabled)return;
+ const title=$("upTitle").value.trim(),artist=$("upArtist").value.trim(),audio=$("audioFile").files[0],photo=$("artistPhoto").files[0],lyrics=$("lyrics").value.trim();
+ if(!title||!artist||!audio||!lyrics){say("uploadStatus","Please enter the song title and artist name, choose music, and add lyrics.");return}
+ if(!audio.type.startsWith("audio/")){say("uploadStatus","Choose a valid audio file.");return}
+ if(photo&&!photo.type.startsWith("image/")){say("uploadStatus","Choose a valid artist photo.");return}
+ if(!$("rights").checked){say("uploadStatus","Please confirm you own this audio or have permission to publish it.");return}
+ let uploadedPaths=[];
+ try{parseTimedLyrics($("timedLyrics").value)}catch(e){say("uploadStatus",e.message);return}
+ $("publishBtn").disabled=true;
+ try{
+  say("uploadStatus","Step 1 of 3: Uploading your music…");
+  const base=currentUser.id+"/"+Date.now();
+  const audioPath=base+"-"+audio.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const audioUrl=await uploadAsset(audio,audioPath);uploadedPaths.push(audioPath);
+  let artistPhotoUrl=null;
+  if(photo){say("uploadStatus","Step 2 of 3: Uploading artist photo…");const photoPath=base+"-artist-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");artistPhotoUrl=await uploadAsset(photo,photoPath);uploadedPaths.push(photoPath)}
+  say("uploadStatus","Step 3 of 3: Saving your song details…");
+  const timed=parseTimedLyrics($("timedLyrics").value);
+  const row={user_id:currentUser.id,created_by:currentUser.id,title,artist,lyrics,audio_url:audioUrl,audio_path:audioPath,timed_lyrics:timed.length?timed:null,artist_photo_url:artistPhotoUrl};
+  const {error}=await db.from("songs").insert(row);if(error)throw error;
+  say("uploadStatus","Song released successfully! It is now saved and will appear in Discover if your database read policies allow it.");
+  $("upTitle").value="";$("upArtist").value=suggestedArtistName(currentUser);$("audioFile").value="";$("artistPhoto").value="";$("lyrics").value="";$("timedLyrics").value="";$("rights").checked=false;
+  if(uploadAudioUrl){URL.revokeObjectURL(uploadAudioUrl);uploadAudioUrl=null}
+  $("uploadAudioPreview").pause();$("uploadAudioPreview").removeAttribute("src");$("audioPreviewBox").classList.add("hidden");$("artistPhotoPreview").classList.add("hidden");$("artistPhotoPreviewImg").removeAttribute("src");
+  await loadSongs();
+ }catch(e){
+  if(uploadedPaths.length){try{await db.storage.from(BUCKET).remove(uploadedPaths)}catch{}}
+  say("uploadStatus","Release failed: "+(e.message||"Unknown error")+". Your song was not published. Check Supabase songs table, Storage bucket and access policies.");
+ }finally{$("publishBtn").disabled=false}
+}
 async function loadSongs(){if(!db||!currentUser)return;const box=$("songList");box.innerHTML='<div class="empty">Loading songs…</div>';try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No released songs yet. Be the first to publish one.</div>';return}box.innerHTML="";data.forEach(s=>{const el=document.createElement("div");el.className="song";const photo=s.artist_photo_url?`<img class="cover" src="${escapeHtml(s.artist_photo_url)}" alt="">`:"<div class='cover'></div>";el.innerHTML=`<div class="songhead">${photo}<div><div class="songtitle">${escapeHtml(s.title)}</div><div class="songmeta">Artist: ${escapeHtml(s.artist||"Unknown")}</div></div></div><audio controls preload="none" src="${escapeHtml(s.audio_url)}"></audio><div><button class="primary smallbtn" data-sing="${escapeHtml(s.id)}">Sing this song</button></div>`;el.querySelector("button").onclick=()=>chooseSong(s);box.appendChild(el)})}catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check Supabase access")+'</div>'}}
 $("refreshBtn").onclick=loadSongs;
 function chooseSong(s){selectedSong=s;$("singEmpty").classList.add("hidden");$("singPanel").classList.remove("hidden");$("singTitle").textContent=s.title;$("singArtist").textContent="Artist: "+(s.artist||"Unknown");$("singAudio").pause();$("singAudio").crossOrigin="anonymous";$("singAudio").src=s.audio_url;$("recordedPlayback").classList.add("hidden");$("downloadRecord").classList.add("hidden");renderLyrics(s);showView("sing")}
