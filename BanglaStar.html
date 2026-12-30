@@ -1,225 +1,69 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101321">
 <title>Bangla Star Karaoke</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101321;color:#fff;font-family:Arial,sans-serif}
-header{background:#202744;padding:22px 16px;text-align:center}
-header h1{margin:0;color:#ffca68}
-header p{margin:8px 0 0;color:#cbd2e8}
-main{max-width:650px;margin:20px auto;padding:0 14px}
-.card{background:#202744;border:1px solid #394466;border-radius:16px;padding:18px;margin-bottom:16px}
-h2{font-size:20px;margin:0 0 16px}
-label{display:block;margin:13px 0 7px;color:#dce2f5}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #596486;background:#11182c;color:white;font-size:16px}
-button{border:0;border-radius:9px;padding:12px 16px;font-size:15px;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
-.primary{background:#ffca68;color:#202033}
-.secondary{background:#46547c;color:white}
-.danger{background:#9c394b;color:white}
-audio{width:100%;margin-top:14px}
-.track{border-top:1px solid #465174;padding:14px 0}
-.small{color:#bbc5df;font-size:13px}
-#status{color:#ffcf78;margin-top:12px}
+:root{--bg:#101321;--panel:#202744;--panel2:#171e35;--line:#394466;--gold:#ffca68;--pink:#ed6ca5;--purple:#9b83ff;--muted:#bbc5df;--green:#79d9b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial,sans-serif}header{padding:20px 16px 14px;text-align:center;background:linear-gradient(130deg,#252d50,#39234e)}header h1{margin:0;color:var(--gold);font-size:25px}header p{margin:7px 0;color:#d4d9ec;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 13px 90px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.userline{font-size:13px;color:var(--muted)}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.nav button{margin:0;padding:12px 5px;background:#303b61;color:#fff}.nav button.active{background:var(--gold);color:#1d2030}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.card h2{font-size:19px;margin:0 0 13px}.card h3{font-size:16px;margin:0 0 8px}label{display:block;margin:12px 0 6px;color:#dce2f5;font-size:13px}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #596486;background:#11182c;color:white;font-size:15px}textarea{min-height:110px;resize:vertical}input[type=file]{padding:9px}button{border:0;border-radius:9px;padding:11px 14px;font-size:14px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}.primary{background:var(--gold);color:#202033}.secondary{background:#46547c;color:white}.pink{background:var(--pink);color:#231526}.danger{background:#9c394b;color:white}.muted{color:var(--muted);font-size:13px}.status{color:var(--gold);font-size:13px;white-space:pre-wrap;margin-top:10px}.hidden{display:none!important}.song{border-top:1px solid #465174;padding:13px 0}.songhead{display:flex;gap:11px;align-items:center}.cover{width:55px;height:55px;object-fit:cover;border-radius:10px;background:#343e60}.songtitle{font-weight:bold}.songmeta{font-size:12px;color:var(--muted);margin-top:4px}.song audio{width:100%;margin-top:10px}.lyrics{white-space:pre-wrap;line-height:1.8;background:#141b31;padding:13px;border-radius:10px;color:#f4e9c8;max-height:260px;overflow:auto}.lyricline{padding:7px 5px;border-radius:7px}.lyricline.current{background:#674c91;color:white;font-weight:bold}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.empty{text-align:center;color:var(--muted);padding:20px 5px}.smallbtn{font-size:12px;padding:8px 10px}.foot{text-align:center;color:#8290b3;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<header>
-<h1>🎤 Bangla Star Karaoke</h1>
-<p>Music Upload • Play • Save</p>
-</header>
-
-<main>
-<section class="card">
-<h2>Upload Your Music</h2>
-
-<label for="songName">Song Name</label>
-<input id="songName" placeholder="Enter song name">
-
-<label for="artistName">Artist Name</label>
-<input id="artistName" placeholder="Enter artist name">
-
-<label for="musicFile">Choose Music / Audio</label>
-<input id="musicFile" type="file" accept="audio/*">
-
-<audio id="preview" controls hidden></audio>
-
-<button class="primary" id="saveButton">Save Music</button>
-<p id="status">Select an audio file to begin.</p>
-<p class="small">Supported formats depend on your phone and browser.</p>
-</section>
-
-<section class="card">
-<h2>My Saved Music</h2>
-<div id="savedList">Your saved songs will appear here.</div>
-</section>
-</main>
-
+<header><h1>🎤 Bangla Star Karaoke</h1><p>Upload • Release • Discover • Sing</p></header>
+<div class="wrap">
+ <div class="topline"><div class="userline" id="userLine">Not signed in</div><button class="secondary smallbtn hidden" id="logoutBtn">Log out</button></div>
+ <section class="card" id="authCard">
+  <h2>Welcome to Bangla Star</h2>
+  <div class="row"><div><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="Your email"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div></div>
+  <button class="primary" id="loginBtn">Log in</button><button class="secondary" id="signupBtn">Create account</button>
+  <p class="muted">If email confirmation is enabled, confirm your email before logging in.</p><div class="status" id="authStatus"></div>
+ </section>
+ <div id="appArea" class="hidden">
+  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="upload">Upload & Release</button><button data-view="sing">Solo Karaoke</button></nav>
+  <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Listen to songs published by Bangla Star members.</p><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button><div id="songList"><div class="empty">Loading songs…</div></div></section>
+  <section id="uploadView" class="card hidden">
+   <h2>Upload & Release your song</h2>
+   <label>Song title</label><input id="upTitle" placeholder="Enter song title">
+   <label>Artist name</label><input id="upArtist" placeholder="Artist name">
+   <label>Artist photo (optional)</label><input id="artistPhoto" type="file" accept="image/*">
+   <label>Music / audio file</label><input id="audioFile" type="file" accept="audio/*">
+   <label>Lyrics</label><textarea id="lyrics" placeholder="Paste your song lyrics here"></textarea>
+   <label>Timed lyrics (optional)</label><textarea id="timedLyrics" placeholder="One line per row: 00:05|First lyric line&#10;00:12|Second lyric line"></textarea>
+   <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> I own this audio or have permission to publish it.</label>
+   <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div>
+  </section>
+  <section id="singView" class="card hidden"><h2>Solo Karaoke</h2><p class="muted">Choose a released song from Discover, then sing along with its music and lyrics.</p><div id="singEmpty" class="empty">Choose a song from Discover first.</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" controls></audio><div class="lyrics" id="singLyrics"></div><div class="row"><button class="primary" id="startRecord">Record voice + music</button><button class="secondary" id="stopRecord" disabled>Stop recording</button></div><audio id="recordedPlayback" controls class="hidden"></audio><button class="secondary hidden" id="downloadRecord">Download recording</button><div class="status" id="recordStatus"></div></div></section>
+ </div>
+ <div class="foot">Bangla Star Karaoke • Your voice, your stage</div>
+</div>
 <script>
-const dbName = "BanglaStarMusicDB";
-let db;
-let selectedFile = null;
-let previewURL = null;
-
-const songName = document.getElementById("songName");
-const artistName = document.getElementById("artistName");
-const musicFile = document.getElementById("musicFile");
-const preview = document.getElementById("preview");
-const statusText = document.getElementById("status");
-const savedList = document.getElementById("savedList");
-
-const request = indexedDB.open(dbName, 1);
-
-request.onupgradeneeded = event => {
-  const database = event.target.result;
-  if (!database.objectStoreNames.contains("songs")) {
-    database.createObjectStore("songs", {
-      keyPath: "id",
-      autoIncrement: true
-    });
-  }
-};
-
-request.onsuccess = event => {
-  db = event.target.result;
-  showSavedSongs();
-};
-
-request.onerror = () => {
-  statusText.textContent = "Storage could not be opened. Please try another browser.";
-};
-
-musicFile.addEventListener("change", () => {
-  selectedFile = musicFile.files[0] || null;
-
-  if (previewURL) URL.revokeObjectURL(previewURL);
-
-  if (!selectedFile) {
-    preview.hidden = true;
-    statusText.textContent = "Select an audio file to begin.";
-    return;
-  }
-
-  if (!selectedFile.type.startsWith("audio/")) {
-    selectedFile = null;
-    musicFile.value = "";
-    statusText.textContent = "Please choose an audio file.";
-    return;
-  }
-
-  previewURL = URL.createObjectURL(selectedFile);
-  preview.src = previewURL;
-  preview.hidden = false;
-  statusText.textContent = "Music selected. Press play to listen.";
-});
-
-document.getElementById("saveButton").addEventListener("click", () => {
-  if (!db) {
-    statusText.textContent = "Storage is still loading. Please wait.";
-    return;
-  }
-
-  if (!songName.value.trim()) {
-    statusText.textContent = "Please enter the song name.";
-    return;
-  }
-
-  if (!artistName.value.trim()) {
-    statusText.textContent = "Please enter the artist name.";
-    return;
-  }
-
-  if (!selectedFile) {
-    statusText.textContent = "Please choose a music file.";
-    return;
-  }
-
-  const song = {
-    name: songName.value.trim(),
-    artist: artistName.value.trim(),
-    fileName: selectedFile.name,
-    audio: selectedFile,
-    savedAt: Date.now()
-  };
-
-  const transaction = db.transaction(["songs"], "readwrite");
-  transaction.objectStore("songs").add(song);
-
-  transaction.oncomplete = () => {
-    statusText.textContent = "Music saved successfully on this device!";
-    songName.value = "";
-    artistName.value = "";
-    musicFile.value = "";
-    preview.pause();
-    preview.removeAttribute("src");
-    preview.hidden = true;
-    if (previewURL) URL.revokeObjectURL(previewURL);
-    previewURL = null;
-    selectedFile = null;
-    showSavedSongs();
-  };
-
-  transaction.onerror = () => {
-    statusText.textContent = "Could not save. Your storage may be full.";
-  };
-});
-
-function showSavedSongs() {
-  if (!db) return;
-
-  const transaction = db.transaction(["songs"], "readonly");
-  const request = transaction.objectStore("songs").getAll();
-
-  request.onsuccess = () => {
-    const songs = request.result;
-    savedList.innerHTML = "";
-
-    if (!songs.length) {
-      savedList.textContent = "No music saved yet.";
-      return;
-    }
-
-    songs.reverse().forEach(song => {
-      const item = document.createElement("div");
-      item.className = "track";
-
-      const title = document.createElement("strong");
-      title.textContent = song.name;
-
-      const artist = document.createElement("p");
-      artist.textContent = "Artist: " + song.artist;
-
-      const filename = document.createElement("p");
-      filename.className = "small";
-      filename.textContent = song.fileName;
-
-      const player = document.createElement("audio");
-      player.controls = true;
-      player.src = URL.createObjectURL(song.audio);
-
-      const remove = document.createElement("button");
-      remove.className = "danger";
-      remove.textContent = "Delete";
-      remove.addEventListener("click", () => deleteSong(song.id));
-
-      item.append(title, artist, filename, player, remove);
-      savedList.appendChild(item);
-    });
-  };
-}
-
-function deleteSong(id) {
-  const transaction = db.transaction(["songs"], "readwrite");
-  transaction.objectStore("songs").delete(id);
-
-  transaction.oncomplete = () => {
-    statusText.textContent = "Song deleted.";
-    showSavedSongs();
-  };
-}
+const SUPABASE_URL = "https://wziljjpoztbdjryxksjc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eH7CHykaJ5kjnn-lnnuM7A_j1mXHiyM";
+const BUCKET = "songs";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null;
+function say(id,msg){$(id).textContent=msg}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showView(view){["discover","upload","sing"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+async function auth(action){if(!db){say("authStatus","Supabase library could not load. Check internet and reload.");return}const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){say("authStatus","Enter a valid email and password (minimum 6 characters).");return}say("authStatus","Please wait…");try{let result=action==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(action==="signup"&&!result.data.session){say("authStatus","Account created. Check your email to confirm, then log in.");return}await refreshAuth()}catch(e){say("authStatus",e.message||"Account action failed")}}
+$("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup");
+async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed)loadSongs()}
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
+if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+async function uploadAsset(file,path){const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;const {data}=db.storage.from(BUCKET).getPublicUrl(path);return data.publicUrl}
+$("publishBtn").onclick=async()=>{if(!currentUser)return;say("uploadStatus","Uploading… please wait.");const title=$("upTitle").value.trim(),artist=$("upArtist").value.trim(),audio=$("audioFile").files[0],photo=$("artistPhoto").files[0],lyrics=$("lyrics").value.trim();if(!title||!artist||!audio||!lyrics){say("uploadStatus","Please enter title, artist, choose audio, and add lyrics.");return}if(!audio.type.startsWith("audio/")){say("uploadStatus","Choose a valid audio file.");return}if(!$("rights").checked){say("uploadStatus","Please confirm you have permission to publish this audio.");return}try{const base=currentUser.id+"/"+Date.now();const audioUrl=await uploadAsset(audio,base+"-"+audio.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let artistPhotoUrl=null;if(photo)artistPhotoUrl=await uploadAsset(photo,base+"-artist-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let timed=[];$("timedLyrics").value.split(/\r?\n/).forEach(line=>{const p=line.split("|");if(p.length>1){const m=p[0].trim().match(/^(\d{1,2}):(\d{2})$/);if(m)timed.push({time:Number(m[1])*60+Number(m[2]),text:p.slice(1).join("|").trim()})}});const row={user_id:currentUser.id,created_by:currentUser.id,title,artist,lyrics,audio_url:audioUrl,audio_path:base,timed_lyrics:timed.length?timed:null,artist_photo_url:artistPhotoUrl};const {error}=await db.from("songs").insert(row);if(error)throw error;say("uploadStatus","Song released successfully! It should now appear in Discover.");$("upTitle").value="";$("upArtist").value="";$("audioFile").value="";$("artistPhoto").value="";$("lyrics").value="";$("timedLyrics").value="";$("rights").checked=false;loadSongs()}catch(e){say("uploadStatus","Release failed: "+(e.message||"Unknown error")+". Check that the public 'songs' Storage bucket exists and your Supabase policies allow upload and reading.")}};
+async function loadSongs(){if(!db||!currentUser)return;const box=$("songList");box.innerHTML='<div class="empty">Loading songs…</div>';try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No released songs yet. Be the first to publish one.</div>';return}box.innerHTML="";data.forEach(s=>{const el=document.createElement("div");el.className="song";const photo=s.artist_photo_url?`<img class="cover" src="${escapeHtml(s.artist_photo_url)}" alt="">`:"<div class='cover'></div>";el.innerHTML=`<div class="songhead">${photo}<div><div class="songtitle">${escapeHtml(s.title)}</div><div class="songmeta">Artist: ${escapeHtml(s.artist||"Unknown")}</div></div></div><audio controls preload="none" src="${escapeHtml(s.audio_url)}"></audio><div><button class="primary smallbtn" data-sing="${escapeHtml(s.id)}">Sing this song</button></div>`;el.querySelector("button").onclick=()=>chooseSong(s);box.appendChild(el)})}catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check Supabase access")+'</div>'}}
+$("refreshBtn").onclick=loadSongs;
+function chooseSong(s){selectedSong=s;$("singEmpty").classList.add("hidden");$("singPanel").classList.remove("hidden");$("singTitle").textContent=s.title;$("singArtist").textContent="Artist: "+(s.artist||"Unknown");$("singAudio").src=s.audio_url;$("recordedPlayback").classList.add("hidden");$("downloadRecord").classList.add("hidden");renderLyrics(s);showView("sing")}
+function renderLyrics(s){const area=$("singLyrics");area.innerHTML="";const timed=Array.isArray(s.timed_lyrics)?s.timed_lyrics:[];if(timed.length){timed.forEach((l,i)=>{const d=document.createElement("div");d.className="lyricline";d.textContent=l.text||"";d.dataset.time=Number(l.time)||0;d.dataset.index=i;area.appendChild(d)});$("singAudio").ontimeupdate=()=>{const t=$("singAudio").currentTime;let active=-1;area.querySelectorAll(".lyricline").forEach((d,i)=>{if(t>=Number(d.dataset.time))active=i;d.classList.toggle("current",i===active)});if(active>=0){const d=area.querySelectorAll(".lyricline")[active];d.scrollIntoView({block:"nearest",behavior:"smooth"})}}}else{area.textContent=s.lyrics||"No lyrics provided.";$("singAudio").ontimeupdate=null}}
+$("startRecord").onclick=async()=>{try{if(!selectedSong)throw Error("Choose a song first.");const audio=$("singAudio");if(audio.paused)throw Error("Press Play on the song first, then start recording.");if(!navigator.mediaDevices?.getUserMedia)throw Error("Microphone recording is not supported in this browser. Open the HTTPS app in Chrome.");micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(!audioContext){audioContext=new (window.AudioContext||window.webkitAudioContext)();musicSource=audioContext.createMediaElementSource(audio);musicSource.connect(audioContext.destination)}await audioContext.resume();micSource=audioContext.createMediaStreamSource(micStream);const dest=audioContext.createMediaStreamDestination();musicSource.connect(dest);micSource.connect(dest);mixedStream=dest.stream;recordedChunks=[];const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));mediaRecorder=new MediaRecorder(mixedStream,mime?{mimeType:mime}:undefined);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};mediaRecorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/webm"});const url=URL.createObjectURL(blob);$("recordedPlayback").src=url;$("recordedPlayback").classList.remove("hidden");$("downloadRecord").classList.remove("hidden");$("downloadRecord").onclick=()=>{const a=document.createElement("a");a.href=url;a.download="Bangla-Star-recording.webm";a.click()};say("recordStatus","Recording ready. Listen or download it.")};mediaRecorder.start();$("startRecord").disabled=true;$("stopRecord").disabled=false;say("recordStatus","Recording voice and music… sing now.")}catch(e){say("recordStatus",e.message||"Could not start recording.")}};
+$("stopRecord").onclick=()=>{if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop();micStream?.getTracks().forEach(t=>t.stop());if(micSource){micSource.disconnect();micSource=null}if(audioContext)audioContext.resume();$("startRecord").disabled=false;$("stopRecord").disabled=true};
+refreshAuth();
 </script>
 </body>
 </html>
