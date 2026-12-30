@@ -38,13 +38,17 @@
  0%{background-position:0% 50%}
  100%{background-position:100% 50%}
 }
-#singTitle,.card h2,.card h3,.songtitle{
- background:linear-gradient(90deg,#ff70b7 0%,#ff9a72 30%,#ffd166 58%,#8bd6bd 82%,#8b9cff 100%);
+#singTitle,#singArtist,header h1,.card h2,.card h3,.songtitle,.songmeta{
+ background-image:linear-gradient(90deg,#ff70b7 0%,#ff9a72 25%,#ffd166 50%,#8bd6bd 75%,#8b9cff 100%);
+ background-size:300% 100%;
+ background-position:0% 50%;
+ background-repeat:no-repeat;
  -webkit-background-clip:text;
  background-clip:text;
- color:transparent;
- -webkit-text-fill-color:transparent;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
  font-weight:900;
+ animation:lyricColorFlow 16s linear infinite;
 }
 
 .song{border-top:1px solid #7651ad}
