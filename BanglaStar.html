@@ -167,6 +167,26 @@ body{
  100%{background-position:0% 50%}
 }
 
+
+/* One consistent colorful treatment for every displayed name */
+.creator-name,header h1,.userline,
+.songtitle,.songmeta,#singTitle,#singArtist,
+.artist-name,.profile-name,.username,.display-name,
+.name-label,.member-name,.song-name{
+ background-image:linear-gradient(100deg,
+ #ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,
+ #22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,125,210,.22)!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+}
+
 </style>
 </head>
 <body>
