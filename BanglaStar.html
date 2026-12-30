@@ -120,7 +120,7 @@ function renderLyrics(s){
  const area=$("singLyrics");area.innerHTML="";
  const timed=Array.isArray(s.timed_lyrics)?s.timed_lyrics:[];
  const lines=timed.length?timed.map(l=>({text:l.text||"",time:Number(l.time)||0})):
-  String(s.lyrics||"").split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).map((text,i)=>({text,time:null}));
+  String(s.lyrics||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map((text,i)=>({text,time:null}));
  lines.forEach((l,i)=>{const d=document.createElement("div");d.className="lyricline";d.textContent=l.text;d.dataset.time=l.time===null?"":String(l.time);d.dataset.index=i;area.appendChild(d)});
  let lastActive=-1;
  $("singAudio").ontimeupdate=()=>{
