@@ -385,6 +385,43 @@ header p:not(.creator-name){
  text-shadow:0 0 7px rgba(255,175,110,.18)!important;
 }
 
+
+/* Final home header: visibly flowing rainbow text */
+@keyframes banglaStarGradientFlow{
+  0%{background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+header h1,
+header .creator-name,
+header > p:not(.creator-name){
+  background-image:linear-gradient(100deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+  background-size:300% 100%!important;
+  background-position:0% 50%!important;
+  background-repeat:repeat!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 0 8px rgba(255,125,210,.22)!important;
+  animation:banglaStarGradientFlow 7s ease-in-out infinite alternate!important;
+}
+header .creator-name{
+  position:relative!important;
+  top:-7px!important;
+  margin:0 0 0!important;
+}
+header > p:not(.creator-name){
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:-2px auto 0!important;
+  padding:0 2px!important;
+  text-align:center!important;
+  font-size:clamp(15px,4vw,19px)!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+}
+
 </style>
 </head>
 <body>
@@ -656,44 +693,3 @@ refreshAuth();
 </script>
 </body>
 </html>
-
-
-/* Final precise home-header spacing and feature tagline gradient */
-header .creator-name{
- position:relative!important;
- top:-7px!important;
- margin:0 0 0!important;
-}
-header > p:not(.creator-name){
- display:block!important;
- width:max-content!important;
- max-width:100%!important;
- margin:-2px auto 0!important;
- padding:0 2px!important;
- text-align:center!important;
- font-size:clamp(15px,4vw,19px)!important;
- font-weight:800!important;
- line-height:1.2!important;
- background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
- background-size:100% 100%!important;
- background-position:center!important;
- background-clip:text!important;
- -webkit-background-clip:text!important;
- color:transparent!important;
- -webkit-text-fill-color:transparent!important;
- text-shadow:0 0 7px rgba(255,175,110,.18)!important;
- animation:none!important;
-}
-
-
-/* Slow, smooth side-to-side movement of the home header gradient */
-@keyframes banglaStarGradientFlow{
- 0%{background-position:0% 50%}
- 100%{background-position:100% 50%}
-}
-header h1,
-header .creator-name,
-header > p:not(.creator-name){
- background-size:250% 100%!important;
- animation:banglaStarGradientFlow 9s ease-in-out infinite alternate!important;
-}
