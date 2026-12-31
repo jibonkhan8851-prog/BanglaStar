@@ -11,6 +11,31 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+-- Compatibility repair for an older profiles table.
+-- CREATE TABLE IF NOT EXISTS does not add missing columns to an existing table.
+alter table public.profiles add column if not exists user_id uuid;
+alter table public.profiles add column if not exists display_name text not null default 'Bangla Star Singer';
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists bio text not null default '';
+alter table public.profiles add column if not exists created_at timestamptz not null default now();
+alter table public.profiles add column if not exists updated_at timestamptz not null default now();
+
+do $
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.profiles'::regclass
+      and conname = 'profiles_user_id_fkey'
+  ) then
+    alter table public.profiles
+      add constraint profiles_user_id_fkey
+      foreign key (user_id) references auth.users(id) on delete cascade;
+  end if;
+end $;
+
+create unique index if not exists profiles_user_id_unique_idx
+  on public.profiles(user_id) where user_id is not null;
+
 create table if not exists public.app_roles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role text not null check (role in ('owner','moderator')),
