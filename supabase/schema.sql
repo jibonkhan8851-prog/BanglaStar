@@ -20,7 +20,7 @@ alter table public.profiles add column if not exists bio text not null default '
 alter table public.profiles add column if not exists created_at timestamptz not null default now();
 alter table public.profiles add column if not exists updated_at timestamptz not null default now();
 
-do $
+do $$
 begin
   if not exists (
     select 1 from pg_constraint
@@ -31,7 +31,7 @@ begin
       add constraint profiles_user_id_fkey
       foreign key (user_id) references auth.users(id) on delete cascade;
   end if;
-end $;
+end $$;;
 
 create unique index if not exists profiles_user_id_unique_idx
   on public.profiles(user_id);
