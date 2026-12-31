@@ -329,7 +329,27 @@ function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showView(view){["discover","upload","sing"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-async function auth(action){if(!db){say("authStatus","Supabase library could not load. Check internet and reload.");return}const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){say("authStatus","Enter a valid email and password (minimum 6 characters).");return}say("authStatus","Please wait…");try{let result=action==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(action==="signup"&&!result.data.session){say("authStatus","Account created. Check your email to confirm, then log in.");return}await refreshAuth()}catch(e){say("authStatus",e.message||"Account action failed")}}
+async function auth(action){
+ const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
+ if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say("authStatus","Enter your complete Gmail/email address.");return}
+ if(password.length<6){say("authStatus","Password must contain at least 6 characters.");return}
+ login.disabled=true;signup.disabled=true;login.textContent="Please wait…";say("authStatus",action==="signup"?"Creating your account…":"Connecting securely…");
+ try{
+  const result=action==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(action==="signup"&&!result.data.session){say("authStatus","Account created. Check your email and confirm it, then return here and press Log in.");return}
+  if(action==="login"&&!result.data.session){say("authStatus","Login was not completed. Confirm your email address, then try again.");return}
+  await refreshAuth();
+  if(currentUser)say("authStatus","Login successful. Welcome to Bangla Star!");
+  else say("authStatus","Your login was accepted, but the app could not open your account area. Reload and try again.");
+ }catch(e){
+  const raw=String(e?.message||e||"");
+  const msg=/invalid login credentials/i.test(raw)?"Email or password is incorrect. If you have not created an account, press Create account first.":/email not confirmed/i.test(raw)?"Please confirm your email using the link sent to your inbox, then log in.":/network|fetch|timeout/i.test(raw)?"Internet connection problem. Check your connection and try again.":raw||"Login failed. Please try again.";
+  say("authStatus",msg);
+ }finally{login.disabled=false;signup.disabled=false;login.textContent="Log in";}
+}
 $("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup");
 function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
 async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed){if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadSongs()}}
