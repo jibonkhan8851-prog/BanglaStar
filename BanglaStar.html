@@ -459,7 +459,7 @@ async function saveProfile(showMessage=true){
  profileSaving=true;
  if(showMessage)say("profileStatus","Saving profile…");
  try{
-  const {error}=await db.from("profiles").upsert({user_id:currentUser.id,display_name,bio,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,updated_at:new Date().toISOString()},{onConflict:"id"});
   if(error)throw error;
   try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name,bio}))}catch(e){}
   if(showMessage)say("profileStatus","Profile saved to your account.");
