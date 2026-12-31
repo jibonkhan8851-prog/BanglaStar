@@ -428,6 +428,13 @@ header > p:not(.creator-name){
 #singView > .foot{text-align:center!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;align-self:center!important}
 #singLyrics{text-align:center!important;align-items:center!important;width:100%!important}
 #singLyrics .lyricline{display:flex!important;width:100%!important;max-width:100%!important;justify-content:center!important;align-items:center!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important;padding-left:12px!important;padding-right:12px!important}
+
+/* Keep typed lyrics and karaoke lines compact so they follow the song naturally */
+#lyrics{line-height:1.35!important}
+#lyrics.editor-fullscreen{line-height:1.35!important}
+#singLyrics{gap:1px!important}
+#singLyrics .lyricline{padding-top:1px!important;padding-bottom:1px!important;line-height:1.2!important}
+#singLyrics .lyricline.current{line-height:1.2!important}
 </style>
 </head>
 <body>
