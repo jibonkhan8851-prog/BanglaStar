@@ -288,6 +288,18 @@ textarea.editor-fullscreen{
  #singLyrics .lyricline.current{font-size:21px!important}
 }
 
+
+.profile-page{padding:0!important;overflow:hidden}
+.profile-hero{text-align:center;padding:25px 16px 20px;background:linear-gradient(145deg,rgba(170,48,166,.22),rgba(37,113,178,.2))}
+.profile-avatar{display:block;width:184px;height:184px;max-width:58vw;max-height:58vw;margin:4px auto 15px;border-radius:50%;object-fit:contain;object-position:center;background:#17182b;border:4px solid #ff8fc8;box-shadow:0 0 0 5px rgba(155,131,255,.22),0 8px 30px rgba(0,0,0,.35)}
+.profile-hero h2{margin:8px 0!important;font-size:23px!important}
+.profile-id{margin:5px 0;color:#e6d9ff;font-size:13px}
+.profile-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:15px 0;font-weight:700;color:#ffe0a2}
+.profile-bio{max-width:520px;margin:10px auto 0;color:#eee3ff;line-height:1.6;white-space:pre-wrap}
+.profile-edit,.profile-releases{padding:16px;border-top:1px solid #7651ad}
+.profile-edit h3,.profile-releases h3{margin:0 0 10px}
+.profile-releases .song:first-child{border-top:0}
+
 </style>
 </head>
 <body>
@@ -321,14 +333,24 @@ textarea.editor-fullscreen{
    <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> I own this audio or have permission to publish it.</label>
    <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div>
   </section>
-  <section id="profileView" class="card hidden">
-   <h2>My Singer Profile</h2>
-   <p class="muted">Your public singer name and bio. Your sign-in password is never shown here.</p>
-   <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
-   <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
-   <button class="primary" id="saveProfileBtn">Save profile</button>
-   <div class="status" id="profileStatus"></div>
-   <div class="card"><h3>My Bangla Star ID</h3><p id="profileId" class="muted">Loading account ID…</p><p id="profileStats" class="muted">Followers: —</p></div>
+  <section id="profileView" class="card hidden profile-page">
+   <div class="profile-hero">
+    <img id="profileAvatar" class="profile-avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233b285e'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%23c6b6e8'/%3E%3Cpath d='M25 200c4-48 32-75 75-75s71 27 75 75' fill='%23c6b6e8'/%3E%3C/svg%3E">
+    <h2 id="profileDisplayName">My Singer Profile</h2>
+    <p id="profileId" class="profile-id">Bangla Star ID</p>
+    <div class="profile-stats"><span id="profileStats">Followers: —</span><span id="profileSongCount">Songs: —</span></div>
+    <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
+   </div>
+   <div class="profile-edit">
+    <h3>Edit profile</h3>
+    <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
+    <p class="muted">Choose a clear photo. It will appear as a large round profile picture.</p>
+    <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
+    <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
+    <button class="primary" id="saveProfileBtn">Save profile</button>
+    <div class="status" id="profileStatus"></div>
+   </div>
+   <div class="profile-releases"><h3>My released songs</h3><div id="mySongList"><p class="muted">Your released songs appear here in order.</p></div></div>
   </section>
   <section id="trainingView" class="card hidden">
    <h2>Bangla Star Help & Training</h2>
@@ -452,15 +474,18 @@ function keepProfileDraft(){
 }
 async function saveProfile(showMessage=true){
  if(!currentUser||!db)return false;
- const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim();
+ const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim(),photo=$("profilePhoto")?.files?.[0];
  if(!display_name){if(showMessage)say("profileStatus","Enter your singer name.");return false}
  keepProfileDraft();
  if(profileSaving)return false;
  profileSaving=true;
  if(showMessage)say("profileStatus","Saving profile…");
  try{
-  const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,updated_at:new Date().toISOString()},{onConflict:"id"});
+  let avatar_url=$("profileAvatar").dataset.url||null;
+  if(photo){if(!photo.type.startsWith("image/"))throw Error("Choose a valid image file.");const path=currentUser.id+"/profile-"+Date.now()+"-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");avatar_url=await uploadAsset(photo,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url}
+  const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:"id"});
   if(error)throw error;
+  $("profileDisplayName").textContent=display_name;$("profileBioText").textContent=bio||"Your music, your identity.";
   try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name,bio}))}catch(e){}
   if(showMessage)say("profileStatus","Profile saved to your account.");
   return true;
@@ -476,12 +501,13 @@ async function loadProfile(){
  $("profileBio").value="";
  let serverLoaded=false;
  try{
-  const {data,error}=await db.from("profiles").select("display_name,bio").eq("user_id",currentUser.id).maybeSingle();
+  const {data,error}=await db.from("profiles").select("display_name,bio,avatar_url").eq("user_id",currentUser.id).maybeSingle();
   if(error)throw error;
-  if(data){$("profileName").value=data.display_name||suggestedArtistName(currentUser);$("profileBio").value=data.bio||"";serverLoaded=true}
+  if(data){$("profileName").value=data.display_name||suggestedArtistName(currentUser);$("profileBio").value=data.bio||"";$("profileDisplayName").textContent=data.display_name||suggestedArtistName(currentUser);$("profileBioText").textContent=data.bio||"Your music, your identity.";if(data.avatar_url){$("profileAvatar").src=data.avatar_url;$("profileAvatar").dataset.url=data.avatar_url}serverLoaded=true}
   const {count,error:countError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",currentUser.id);
   if(countError)throw countError;
   $("profileStats").textContent="Followers: "+(count||0);
+  const {count:songCount}=await db.from("songs").select("*",{count:"exact",head:true}).eq("user_id",currentUser.id);$("profileSongCount").textContent="Songs: "+(songCount||0);loadMySongs();
  }catch(e){say("profileStatus","Could not load account profile: "+(e.message||""))}
  try{
   const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"null");
@@ -497,6 +523,8 @@ async function loadProfile(){
  });
 });
 $("saveProfileBtn").onclick=()=>saveProfile(true);
+$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!f.type.startsWith("image/")){say("profileStatus","Choose an image file.");$("profilePhoto").value="";return}const u=URL.createObjectURL(f);$("profileAvatar").src=u;});
+async function loadMySongs(){const box=$("mySongList");if(!box||!currentUser)return;try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:true}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<p class="muted">No released songs yet.</p>';return}box.innerHTML="";data.forEach((song,i)=>{const row=document.createElement("div");row.className="song";row.innerHTML='<div class="songhead"><div class="cover" style="display:grid;place-items:center;font-weight:bold">'+(i+1)+'</div><div><div class="songtitle">'+escapeHtml(song.title)+'</div><div class="songmeta">'+escapeHtml(song.artist||"Artist")+'</div></div></div><audio controls preload="none" src="'+escapeHtml(song.audio_url)+'"></audio>';box.appendChild(row)})}catch(e){box.innerHTML='<p class="muted">Could not load your songs: '+escapeHtml(e.message||"")+'</p>'}}
 async function followSinger(userId,button){
  if(!currentUser||!userId||userId===currentUser.id)return;
  button.disabled=true;
