@@ -302,7 +302,7 @@ textarea.editor-fullscreen{
   <p class="muted">Google sign-in must be enabled for Bangla Star in its secure sign-in service.</p><div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
-  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="sing">Solo Karaoke</button><button data-view="upload">Upload & Release</button></nav>
+  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="sing">Solo Karaoke</button><button data-view="upload">Upload & Release</button><button data-view="training">Help & Training</button></nav>
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Listen to songs published by Bangla Star members.</p><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="uploadView" class="card hidden">
    <h2>Upload & Release your song</h2>
@@ -314,6 +314,19 @@ textarea.editor-fullscreen{
    <label>Timed lyrics — match each line to the song time</label><button type="button" class="secondary smallbtn expand-editor" data-editor="timedLyrics">⛶ Open timing editor full screen</button><textarea id="timedLyrics" placeholder="One line per row: 00:05|First lyric line&#10;00:12|Second lyric line"></textarea><p class="muted">Enter the exact time for each lyric line (minutes:seconds), for example 00:05|First lyric line. The karaoke screen will highlight each line at that time.</p>
    <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> I own this audio or have permission to publish it.</label>
    <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div>
+  </section>
+  <section id="trainingView" class="card hidden">
+   <h2>Bangla Star Help & Training</h2>
+   <p class="muted">Simple step-by-step guides to help every singer use Bangla Star.</p>
+   <details class="song" open><summary><strong>1. Create an account and sign in</strong></summary><p>Choose Continue with Google to use your Gmail/Google account, or use Log in with email if you already created an email-and-password account. Google sign-in works only after its secure provider is enabled for Bangla Star.</p></details>
+   <details class="song"><summary><strong>2. Find and listen to songs</strong></summary><p>Open Discover. Browse released songs and press Play on a song to listen. Press Sing this song to open the karaoke screen.</p></details>
+   <details class="song"><summary><strong>3. Upload and release your own song</strong></summary><p>Open Upload & Release. Enter the song title and artist name, choose your music file, add lyrics, and optionally add an artist photo. Preview your music, confirm you own it or have permission to publish it, then press Publish / Release song.</p></details>
+   <details class="song"><summary><strong>4. Add timed lyrics</strong></summary><p>Enter one line per row using minutes:seconds, a vertical bar, then the lyric. Example: 00:05|First lyric line. Times must increase from top to bottom.</p></details>
+   <details class="song"><summary><strong>5. Record and review your singing</strong></summary><p>Open a song and press Play. Allow microphone access when Chrome asks. Sing with the music, then press Stop. Listen to the test recording and download it if you like. The current test recording is not automatically published.</p></details>
+   <details class="song"><summary><strong>6. If the microphone does not work</strong></summary><p>Open Android Settings → Apps → Chrome → Permissions → Microphone → Allow. Return to the Bangla Star page in Chrome, reload it, and try again. If using Bluetooth, test once with wired or phone speakers to compare.</p></details>
+   <details class="song"><summary><strong>7. Owner control and secure administration</strong></summary><p>Owner-only actions such as managing members, approving or removing releases, handling reports, changing app settings, and viewing statistics must be protected by server-side admin permissions. These controls are not yet activated; this page does not pretend that a public browser button is secure administration.</p></details>
+   <details class="song"><summary><strong>8. Features still being built</strong></summary><p>Separate Solo and Duet collaboration, singer IDs and Follow, full profiles, notifications, rewards, language settings, and the secure Owner Control Center still need implementation and backend setup. Do not assume these are available until they appear and are tested in the app.</p></details>
+   <div class="card"><h3>Bangla Star Karaoke • Jibon Khan</h3><p class="muted">Need help? First note the screen name and the exact error message. Never share your password, verification code, or private login link with anyone.</p></div>
   </section>
   <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>Solo Karaoke</h2><p class="muted">Choose a released song from Discover, then sing along with its music and lyrics.</p><div id="singEmpty" class="empty">Choose a song from Discover first.</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
  </div>
@@ -328,7 +341,7 @@ const $ = id => document.getElementById(id);
 let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(view){["discover","upload","sing"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs()}
+function showView(view){["discover","upload","sing","training"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
