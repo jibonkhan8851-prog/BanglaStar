@@ -490,6 +490,103 @@ header > p:not(.creator-name){
   margin:14px auto 0!important;
 }
 
+
+/* Discover: centered, polished song cards for mobile and desktop */
+#discoverView{
+  width:100%!important;
+  max-width:700px!important;
+  margin:12px auto!important;
+  text-align:center!important;
+}
+#discoverView>h2,#discoverView>p{
+  text-align:center!important;
+}
+#discoverView #songSearch{
+  display:block!important;
+  width:100%!important;
+  max-width:520px!important;
+  margin:14px auto 8px!important;
+  text-align:center!important;
+}
+#discoverView #searchSongsBtn,#discoverView #refreshBtn{
+  margin:5px 4px 12px!important;
+}
+#discoverView #songList{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  margin:10px auto 0!important;
+}
+#discoverView #songList>.song{
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
+  padding:18px 14px!important;
+  border:1px solid #7651ad!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(76,43,112,.72),rgba(28,39,83,.92))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+  text-align:center!important;
+}
+#discoverView #songList .songhead{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  text-align:center!important;
+}
+#discoverView #songList .cover{
+  display:block!important;
+  width:clamp(112px,34vw,156px)!important;
+  height:clamp(112px,34vw,156px)!important;
+  max-width:100%!important;
+  border-radius:16px!important;
+  object-fit:cover!important;
+  margin:0 auto!important;
+  background:linear-gradient(135deg,#7138b9,#e34c9b,#287bd5)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.25)!important;
+}
+#discoverView #songList .songhead>div:not(.cover){
+  width:100%!important;
+  text-align:center!important;
+}
+#discoverView #songList .songtitle{
+  text-align:center!important;
+  font-size:18px!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere!important;
+}
+#discoverView #songList .songmeta{
+  text-align:center!important;
+  margin-top:6px!important;
+}
+#discoverView #songList audio{
+  display:block!important;
+  width:100%!important;
+  max-width:440px!important;
+  margin:14px auto 10px!important;
+}
+#discoverView #songList .song>div:last-child{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  width:100%!important;
+}
+#discoverView #songList .song>div:last-child button{
+  margin:3px!important;
+}
+#discoverView #songList .empty{
+  width:100%!important;
+  text-align:center!important;
+  padding:22px 10px!important;
+}
+
 </style>
 </head>
 <body>
