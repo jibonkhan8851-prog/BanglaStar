@@ -302,7 +302,7 @@ textarea.editor-fullscreen{
   <p class="muted">Google sign-in must be enabled for Bangla Star in its secure sign-in service.</p><div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
-  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="sing">Solo Karaoke</button><button data-view="upload">Upload & Release</button><button data-view="training">Help & Training</button></nav>
+  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="sing">Solo Karaoke</button><button data-view="upload">Upload & Release</button><button data-view="profile">My Profile</button><button data-view="training">Help & Training</button></nav>
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Listen to songs published by Bangla Star members.</p><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="uploadView" class="card hidden">
    <h2>Upload & Release your song</h2>
@@ -314,6 +314,15 @@ textarea.editor-fullscreen{
    <label>Timed lyrics — match each line to the song time</label><button type="button" class="secondary smallbtn expand-editor" data-editor="timedLyrics">⛶ Open timing editor full screen</button><textarea id="timedLyrics" placeholder="One line per row: 00:05|First lyric line&#10;00:12|Second lyric line"></textarea><p class="muted">Enter the exact time for each lyric line (minutes:seconds), for example 00:05|First lyric line. The karaoke screen will highlight each line at that time.</p>
    <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> I own this audio or have permission to publish it.</label>
    <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div>
+  </section>
+  <section id="profileView" class="card hidden">
+   <h2>My Singer Profile</h2>
+   <p class="muted">Your public singer name and bio. Your sign-in password is never shown here.</p>
+   <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
+   <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
+   <button class="primary" id="saveProfileBtn">Save profile</button>
+   <div class="status" id="profileStatus"></div>
+   <div class="card"><h3>My Bangla Star ID</h3><p id="profileId" class="muted">Loading account ID…</p><p id="profileStats" class="muted">Followers: —</p></div>
   </section>
   <section id="trainingView" class="card hidden">
    <h2>Bangla Star Help & Training</h2>
@@ -341,7 +350,7 @@ const $ = id => document.getElementById(id);
 let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(view){["discover","upload","sing","training"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs()}
+function showView(view){["discover","upload","sing","profile","training"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
@@ -367,7 +376,7 @@ async function auth(action){
 $("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup");
 $("googleLoginBtn").onclick=async()=>{const btn=$("googleLoginBtn");if(!db){say("authStatus","Sign-in service did not load. Check internet and reload.");return}btn.disabled=true;btn.textContent="Opening Google…";say("authStatus","Connecting to Google securely…");try{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.href,queryParams:{prompt:"select_account"}}});if(error)throw error;}catch(e){say("authStatus",e?.message||"Google sign-in could not start. Please try again.");btn.disabled=false;btn.textContent="Continue with Google";}};
 function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
-async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed){if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadSongs()}}
+async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed){if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadSongs();loadProfile()}}
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
 if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 $("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!f.type.startsWith("image/")){say("uploadStatus","Choose an image file for the artist photo.");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
@@ -424,8 +433,37 @@ $("publishBtn").onclick=async()=>{
   say("uploadStatus","Release failed: "+(e.message||"Unknown error")+". Your song was not published. Check Supabase songs table, Storage bucket and access policies.");
  }finally{$("publishBtn").disabled=false}
 }
-async function loadSongs(){if(!db||!currentUser)return;const box=$("songList");box.innerHTML='<div class="empty">Loading songs…</div>';try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No released songs yet. Be the first to publish one.</div>';return}box.innerHTML="";data.forEach(s=>{const el=document.createElement("div");el.className="song";const photo=s.artist_photo_url?`<img class="cover" src="${escapeHtml(s.artist_photo_url)}" alt="">`:"<div class='cover'></div>";el.innerHTML=`<div class="songhead">${photo}<div><div class="songtitle">${escapeHtml(s.title)}</div><div class="songmeta">Artist: ${escapeHtml(s.artist||"Unknown")}</div></div></div><audio controls preload="none" src="${escapeHtml(s.audio_url)}"></audio><div><button class="primary smallbtn" data-sing="${escapeHtml(s.id)}">Sing this song</button></div>`;el.querySelector("button").onclick=()=>chooseSong(s);box.appendChild(el)})}catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check Supabase access")+'</div>'}}
+async function loadSongs(){if(!db||!currentUser)return;const box=$("songList");box.innerHTML='<div class="empty">Loading songs…</div>';try{const {data,error}=await db.from("songs").select("id,user_id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No released songs yet. Be the first to publish one.</div>';return}box.innerHTML="";data.forEach(s=>{const el=document.createElement("div");el.className="song";const photo=s.artist_photo_url?`<img class="cover" src="${escapeHtml(s.artist_photo_url)}" alt="">`:"<div class='cover'></div>";el.innerHTML=`<div class="songhead">${photo}<div><div class="songtitle">${escapeHtml(s.title)}</div><div class="songmeta">Artist: ${escapeHtml(s.artist||"Unknown")}</div></div></div><audio controls preload="none" src="${escapeHtml(s.audio_url)}"></audio><div><button class="primary smallbtn" data-sing="${escapeHtml(s.id)}">Sing this song</button> <button class="secondary smallbtn" data-follow="${escapeHtml(s.user_id||"")}">Follow singer</button></div>`;el.querySelector("[data-sing]").onclick=()=>chooseSong(s);const fb=el.querySelector("[data-follow]");if(!s.user_id||s.user_id===currentUser.id){fb.disabled=true;fb.textContent=s.user_id===currentUser.id?"Your song":"Follow unavailable"}else fb.onclick=()=>followSinger(s.user_id,fb);box.appendChild(el)})}catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check Supabase access")+'</div>'}}
 $("refreshBtn").onclick=loadSongs;
+async function loadProfile(){
+ if(!currentUser||!db)return;
+ $("profileId").textContent=currentUser.id;
+ $("profileName").value=suggestedArtistName(currentUser);
+ $("profileBio").value="";
+ try{
+  const {data,error}=await db.from("profiles").select("display_name,bio").eq("user_id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(data){$("profileName").value=data.display_name||suggestedArtistName(currentUser);$("profileBio").value=data.bio||""}
+  const {count,error:countError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",currentUser.id);
+  if(countError)throw countError;
+  $("profileStats").textContent="Followers: "+(count||0);
+ }catch(e){say("profileStatus","Profile tables are not active yet. Apply supabase/schema.sql first. "+(e.message||""))}
+}
+$("saveProfileBtn").onclick=async()=>{
+ if(!currentUser)return;
+ const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim();
+ if(!display_name){say("profileStatus","Enter your singer name.");return}
+ const {error}=await db.from("profiles").upsert({user_id:currentUser.id,display_name,bio,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ say("profileStatus",error?"Could not save profile: "+error.message:"Profile saved.");
+};
+async function followSinger(userId,button){
+ if(!currentUser||!userId||userId===currentUser.id)return;
+ button.disabled=true;
+ const {error}=await db.from("follows").insert({follower_id:currentUser.id,followed_id:userId});
+ if(error){say("profileStatus",/duplicate|unique/i.test(error.message)?"You already follow this singer.":"Follow is unavailable until the Follow database setup is active.");button.disabled=false;return}
+ button.textContent="Following";button.disabled=true;
+}
+
 function chooseSong(s){selectedSong=s;$("singEmpty").classList.add("hidden");$("singPanel").classList.remove("hidden");$("singTitle").textContent=s.title;$("singArtist").textContent="Artist: "+(s.artist||"Unknown");$("singAudio").pause();$("singAudio").crossOrigin="anonymous";$("singAudio").src=s.audio_url;$("recordedPlayback").classList.add("hidden");$("downloadRecord").classList.add("hidden");renderLyrics(s);showView("sing")}
 function renderLyrics(s){
  const area=$("singLyrics");area.innerHTML="";
