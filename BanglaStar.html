@@ -592,7 +592,7 @@ header > p:not(.creator-name){
 <body>
 <header><h1>🎤 Bangla Star Karaoke</h1><p class="creator-name">Jibon Khan</p><p>Upload • Release • Discover • Sing</p></header>
 <div class="wrap">
- <div class="topline"><div class="userline" id="userLine">Not signed in</div><button class="secondary smallbtn hidden" id="logoutBtn">Log out</button></div>
+ <div class="topline hidden"><div class="userline" id="userLine">Not signed in</div></div>
  <section class="card" id="authCard">
   <h2>Welcome to Bangla Star Karaoke</h2>
   <label>Gmail / Email</label><input id="email" type="email" autocomplete="email" placeholder="Enter your Gmail address">
@@ -607,7 +607,7 @@ header > p:not(.creator-name){
   <div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
-  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="favorites">♥ Favorites</button><button data-view="sing">Solo Karaoke</button><button class="auth-only hidden" data-view="upload">Upload & Release</button><button class="auth-only hidden" data-view="profile">My Profile</button><button data-view="training">Help & Training</button></nav>
+  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="favorites">♥ Favorites</button><button data-view="sing">Solo Karaoke</button><button class="auth-only hidden" data-view="upload">Upload & Release</button><button class="auth-only hidden" data-view="profile">My Profile</button><button data-view="training">Help & Training</button><button data-view="settings">Settings</button></nav>
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Search songs by title or artist. Songs released by members appear here.</p><div class="discover-search-panel"><input id="songSearch" type="search" placeholder="Search song title or artist"><div class="discover-search-actions"><button class="secondary smallbtn" id="searchSongsBtn">Search</button><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button></div></div><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
   <section id="uploadView" class="card hidden">
@@ -640,7 +640,8 @@ header > p:not(.creator-name){
     <div class="status" id="profileStatus"></div>
    </div>
   </section>
-  <section id="trainingView" class="card hidden">
+  <section id="settingsView" class="card hidden"><h2>Settings</h2><p class="muted">Account and app settings.</p><div class="song"><h3>Account</h3><p class="muted">Sign out of your Bangla Star account on this device.</p><button class="danger" id="logoutBtn">Log out</button></div><div class="foot" style="text-align:center">Bangla Star Karaoke • Jibon Khan</div></section>
+   <section id="trainingView" class="card hidden">
    <h2>Bangla Star Help & Training</h2>
    <p class="muted">Simple step-by-step guides to help every singer use Bangla Star.</p>
    <details class="song" open><summary><strong>1. Create an account and sign in</strong></summary><p>Choose Continue with Google to use your Gmail/Google account, or use Log in with email if you already created an email-and-password account. Google sign-in works only after its secure provider is enabled for Bangla Star.</p></details>
@@ -666,7 +667,7 @@ const $ = id => document.getElementById(id);
 let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","upload","sing","profile","training"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="profile")loadProfile()}
+function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","upload","sing","profile","training","settings"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
