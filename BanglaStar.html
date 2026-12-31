@@ -462,7 +462,7 @@ $("saveProfileBtn").onclick=async()=>{
  if(!currentUser)return;
  const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim();
  if(!display_name){say("profileStatus","Enter your singer name.");return}
- const {error}=await db.from("profiles").upsert({user_id:currentUser.id,display_name,bio,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,updated_at:new Date().toISOString()},{onConflict:"user_id"});
  say("profileStatus",error?"Could not save profile: "+error.message:"Profile saved.");
 };
 async function followSinger(userId,button){
