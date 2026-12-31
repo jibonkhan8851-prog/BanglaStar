@@ -339,7 +339,7 @@ textarea.editor-fullscreen{
     <div class="profile-avatar-wrap"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233b285e'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%23c6b6e8'/%3E%3Cpath d='M25 200c4-48 32-75 75-75s71 27 75 75' fill='%23c6b6e8'/%3E%3C/svg%3E"></div>
     <h2 id="profileDisplayName">My Singer Profile</h2>
     <p id="profileId" class="profile-id">Bangla Star ID</p>
-    <div class="profile-stats"><span id="profileStats">Followers: —</span><span id="profileSongCount">Songs: —</span></div>
+    <div class="profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div>
     <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
    </div>
    <div class="profile-edit">
@@ -351,7 +351,6 @@ textarea.editor-fullscreen{
     <button class="primary" id="saveProfileBtn">Save profile</button>
     <div class="status" id="profileStatus"></div>
    </div>
-   <div class="profile-releases"><h3>My released songs</h3><div id="mySongList"><p class="muted">Your released songs appear here in order.</p></div></div>
   </section>
   <section id="trainingView" class="card hidden">
    <h2>Bangla Star Help & Training</h2>
@@ -508,7 +507,8 @@ async function loadProfile(){
   const {count,error:countError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",currentUser.id);
   if(countError)throw countError;
   $("profileStats").textContent="Followers: "+(count||0);
-  const {count:songCount}=await db.from("songs").select("*",{count:"exact",head:true}).eq("user_id",currentUser.id);$("profileSongCount").textContent="Songs: "+(songCount||0);loadMySongs();
+  const {count:followingCount,error:followingError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("follower_id",currentUser.id);if(followingError)throw followingError;$("profileFollowingCount").textContent="Following: "+(followingCount||0);
+  $("profileLikesCount").textContent="Likes: —";
  }catch(e){say("profileStatus","Could not load account profile: "+(e.message||""))}
  try{
   const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"null");
