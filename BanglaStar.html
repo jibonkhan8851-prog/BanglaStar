@@ -297,8 +297,9 @@ textarea.editor-fullscreen{
  <section class="card" id="authCard">
   <h2>Welcome to Bangla Star</h2>
   <div class="row"><div><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="Your email"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div></div>
-  <button class="primary" id="loginBtn">Log in</button><button class="secondary" id="signupBtn">Create account</button>
-  <p class="muted">If email confirmation is enabled, confirm your email before logging in.</p><div class="status" id="authStatus"></div>
+  <button class="primary" id="googleLoginBtn">Continue with Google</button><p class="muted">Use your Gmail / Google account. No separate Bangla Star password is needed.</p>
+  <button class="secondary" id="loginBtn">Log in with email</button><button class="secondary" id="signupBtn">Create account with email</button>
+  <p class="muted">Google sign-in must be enabled for Bangla Star in its secure sign-in service.</p><div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
   <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="sing">Solo Karaoke</button><button data-view="upload">Upload & Release</button></nav>
@@ -333,7 +334,7 @@ async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
  if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
  const email=$("email").value.trim(),password=$("password").value;
- if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say("authStatus","Enter your complete Gmail/email address.");return}
+ if(!email||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){say("authStatus","Enter your complete Gmail/email address.");return}
  if(password.length<6){say("authStatus","Password must contain at least 6 characters.");return}
  login.disabled=true;signup.disabled=true;login.textContent="Please wait…";say("authStatus",action==="signup"?"Creating your account…":"Connecting securely…");
  try{
@@ -351,6 +352,7 @@ async function auth(action){
  }finally{login.disabled=false;signup.disabled=false;login.textContent="Log in";}
 }
 $("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup");
+$("googleLoginBtn").onclick=async()=>{const btn=$("googleLoginBtn");if(!db){say("authStatus","Sign-in service did not load. Check internet and reload.");return}btn.disabled=true;btn.textContent="Opening Google…";say("authStatus","Connecting to Google securely…");try{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.href,queryParams:{prompt:"select_account"}}});if(error)throw error;}catch(e){say("authStatus",e?.message||"Google sign-in could not start. Please try again.");btn.disabled=false;btn.textContent="Continue with Google";}};
 function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
 async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);$("userLine").textContent=signed?("Signed in: "+currentUser.email):"Not signed in";if(signed){if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadSongs()}}
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
