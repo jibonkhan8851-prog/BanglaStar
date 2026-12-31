@@ -31,7 +31,7 @@ begin
       add constraint profiles_user_id_fkey
       foreign key (user_id) references auth.users(id) on delete cascade;
   end if;
-end $;
+end $$;
 
 create unique index if not exists profiles_user_id_unique_idx
   on public.profiles(user_id);
