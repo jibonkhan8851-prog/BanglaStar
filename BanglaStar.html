@@ -587,6 +587,23 @@ header > p:not(.creator-name){
   padding:22px 10px!important;
 }
 
+
+/* Settings page: clean grouped rows; preserve the existing Bangla Star palette */
+.settings-page{max-width:620px;margin-left:auto;margin-right:auto;padding:18px 16px}
+.settings-heading{text-align:left;margin:0 0 18px}
+.settings-heading h2{margin-bottom:5px}
+.settings-group{margin:0 0 16px;border:1px solid rgba(177,138,255,.34);border-radius:13px;overflow:hidden;background:rgba(17,24,44,.22)}
+.settings-group>h3{margin:0;padding:12px 14px 9px;font-size:11px;letter-spacing:1.1px;color:var(--muted);border-bottom:1px solid rgba(177,138,255,.25)}
+.settings-row{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:13px 14px;margin:0;border:0;border-radius:0;border-bottom:1px solid rgba(177,138,255,.2);background:transparent!important;color:#fff!important;-webkit-text-fill-color:initial!important;animation:none!important}
+.settings-row:last-child{border-bottom:0}
+.settings-icon{width:30px;min-width:30px;text-align:center;font-size:19px}
+.settings-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-copy strong{font-size:14px;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:none!important}
+.settings-copy small{font-size:11px;line-height:1.4;color:var(--muted)}
+.settings-arrow{font-size:23px;line-height:1;color:var(--muted)}
+.settings-static{cursor:default}
+.settings-logout{padding:5px 0 14px;text-align:center}
+.settings-logout button{min-width:160px}
 </style>
 </head>
 <body>
@@ -640,7 +657,24 @@ header > p:not(.creator-name){
     <div class="status" id="profileStatus"></div>
    </div>
   </section>
-  <section id="settingsView" class="card hidden"><h2>Settings</h2><p class="muted">Account and app settings.</p><div class="song"><h3>Account</h3><p class="muted">Sign out of your Bangla Star account on this device.</p><button class="danger" id="logoutBtn">Log out</button></div><div class="foot" style="text-align:center">Bangla Star Karaoke • Jibon Khan</div></section>
+  <section id="settingsView" class="card hidden settings-page">
+    <div class="settings-heading"><h2>Settings</h2><p class="muted">Manage your account and app preferences.</p></div>
+    <div class="settings-group"><h3>ACCOUNT</h3>
+     <button class="settings-row" type="button" data-settings-action="profile"><span class="settings-icon">👤</span><span class="settings-copy"><strong>My profile</strong><small>Profile photo, singer name and bio</small></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="security"><span class="settings-icon">🔒</span><span class="settings-copy"><strong>Account & security</strong><small>Signed-in account and sign-in help</small></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-group"><h3>APP PREFERENCES</h3>
+     <button class="settings-row" type="button" data-settings-action="audio"><span class="settings-icon">🎙️</span><span class="settings-copy"><strong>Recording & microphone</strong><small>Microphone permission and recording help</small></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="language"><span class="settings-icon">🌐</span><span class="settings-copy"><strong>Language</strong><small>Language options are being prepared</small></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="notifications"><span class="settings-icon">🔔</span><span class="settings-copy"><strong>Notifications</strong><small>Notification controls are being prepared</small></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-group"><h3>SUPPORT</h3>
+     <button class="settings-row" type="button" data-settings-action="help"><span class="settings-icon">❔</span><span class="settings-copy"><strong>Help & training</strong><small>Guides and troubleshooting</small></span><span class="settings-arrow">›</span></button>
+     <div class="settings-row settings-static"><span class="settings-icon">🎤</span><span class="settings-copy"><strong>About Bangla Star</strong><small>Bangla Star Karaoke • Jibon Khan</small></span></div>
+    </div>
+    <div class="settings-logout"><button class="danger" id="logoutBtn">Log out</button></div>
+    <div class="foot" style="text-align:center">Bangla Star Karaoke • Jibon Khan</div>
+   </section>
    <section id="trainingView" class="card hidden">
    <h2>Bangla Star Help & Training</h2>
    <p class="muted">Simple step-by-step guides to help every singer use Bangla Star.</p>
@@ -669,6 +703,7 @@ function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","upload","sing","profile","training","settings"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="help"||a==="audio")showView("training");else if(a==="security"){alert("Your account is protected by the sign-in session. Use Log out below to sign out.");}else if(a==="language"||a==="notifications"){alert("This setting is not active yet. It will be enabled after the required app and backend setup.");}}));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
  if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
