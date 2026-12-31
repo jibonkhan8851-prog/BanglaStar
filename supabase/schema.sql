@@ -34,7 +34,7 @@ begin
 end $;
 
 create unique index if not exists profiles_user_id_unique_idx
-  on public.profiles(user_id) where user_id is not null;
+  on public.profiles(user_id);
 
 create table if not exists public.app_roles (
   user_id uuid primary key references auth.users(id) on delete cascade,
