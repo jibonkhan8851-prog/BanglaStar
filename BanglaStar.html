@@ -684,3 +684,16 @@ header > p:not(.creator-name){
  text-shadow:0 0 7px rgba(255,175,110,.18)!important;
  animation:none!important;
 }
+
+
+/* Slow, smooth side-to-side movement of the home header gradient */
+@keyframes banglaStarGradientFlow{
+ 0%{background-position:0% 50%}
+ 100%{background-position:100% 50%}
+}
+header h1,
+header .creator-name,
+header > p:not(.creator-name){
+ background-size:250% 100%!important;
+ animation:banglaStarGradientFlow 9s ease-in-out infinite alternate!important;
+}
