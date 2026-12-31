@@ -291,7 +291,8 @@ textarea.editor-fullscreen{
 
 .profile-page{padding:0!important;overflow:hidden}
 .profile-hero{text-align:center;padding:25px 16px 20px;background:linear-gradient(145deg,rgba(170,48,166,.22),rgba(37,113,178,.2))}
-.profile-avatar-wrap{display:block;width:184px;height:184px;max-width:58vw;max-height:58vw;margin:4px auto 15px;border-radius:50%;overflow:hidden;background:#17182b;border:4px solid #ff8fc8;box-shadow:0 0 0 5px rgba(155,131,255,.22),0 8px 30px rgba(0,0,0,.35)}.profile-avatar{display:block;width:100%;height:100%;border:0;border-radius:50%;object-fit:cover;object-position:50% 50%;transform:scale(1.24);transform-origin:center center}
+.profile-avatar-wrap{display:block;width:184px;height:184px;max-width:58vw;max-height:58vw;margin:4px auto 15px;border-radius:50%;overflow:hidden;background:#17182b;border:4px solid #ff8fc8;box-shadow:0 0 0 5px rgba(155,131,255,.22),0 8px 30px rgba(0,0,0,.35)}.profile-avatar{display:block;width:100%;height:100%;border:0;border-radius:50%;object-fit:cover;object-position:50% 50%;transform:scale(var(--avatar-zoom,1.24));transform-origin:center center}
+ .avatar-adjust{max-width:360px;margin:12px auto 16px;padding:12px;border:1px solid #7651ad;border-radius:14px;background:rgba(20,15,42,.45);text-align:center}.avatar-adjust .profile-avatar-wrap{width:210px;height:210px;margin:8px auto 12px}.avatar-adjust input[type=range]{width:100%;accent-color:#ff8fc8}.avatar-adjust p{margin:5px 0;color:#ddd;font-size:13px}
 .profile-hero h2{margin:8px 0!important;font-size:23px!important}
 .profile-id{margin:5px 0;color:#e6d9ff;font-size:13px}
 .profile-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:15px 0;font-weight:700;color:#ffe0a2}
@@ -344,7 +345,7 @@ textarea.editor-fullscreen{
    <div class="profile-edit">
     <h3>Edit profile</h3>
     <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
-    <p class="muted">Choose a clear photo. It will appear as a large round profile picture.</p>
+    <div class="avatar-adjust"><strong>Adjust your photo</strong><div class="profile-avatar-wrap"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>Move the slider to zoom in or zoom out before saving.</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo"><p id="profileZoomValue">Zoom: 124%</p></div>
     <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
     <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
     <button class="primary" id="saveProfileBtn">Save profile</button>
@@ -482,7 +483,7 @@ async function saveProfile(showMessage=true){
  if(showMessage)say("profileStatus","Saving profile…");
  try{
   let avatar_url=$("profileAvatar").dataset.url||null;
-  if(photo){if(!photo.type.startsWith("image/"))throw Error("Choose a valid image file.");const path=currentUser.id+"/profile-"+Date.now()+"-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");avatar_url=await uploadAsset(photo,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url}
+  if(photo){if(!photo.type.startsWith("image/"))throw Error("Choose a valid image file.");const cropped=await makeProfileCrop(photo,Number($("profileZoom").value)||1.24);const path=currentUser.id+"/profile-"+Date.now()+".webp";avatar_url=await uploadAsset(cropped,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url;$("profileAvatar").style.setProperty("--avatar-zoom","1")}
   const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:"id"});
   if(error)throw error;
   $("profileDisplayName").textContent=display_name;$("profileBioText").textContent=bio||"Your music, your identity.";
@@ -523,7 +524,11 @@ async function loadProfile(){
  });
 });
 $("saveProfileBtn").onclick=()=>saveProfile(true);
-$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!f.type.startsWith("image/")){say("profileStatus","Choose an image file.");$("profilePhoto").value="";return}const u=URL.createObjectURL(f);$("profileAvatar").src=u;});
+let profileCropObjectUrl=null;
+function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("profileCropPreview").style.setProperty("--avatar-zoom",String(z));$("profileZoomValue").textContent="Zoom: "+Math.round(z*100)+"%"}
+$("profileZoom").addEventListener("input",updateProfileZoom);
+$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!f.type.startsWith("image/")){say("profileStatus","Choose an image file.");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","Adjust the photo zoom, then press Save profile.")});
+function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/Math.max(1,zoom);const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(img,sx,sy,side,side,0,0,512,512);canvas.toBlob(blob=>blob?resolve(new File([blob],"profile.webp",{type:"image/webp"})):reject(new Error("Could not prepare the cropped photo.")),"image/webp",0.92)}catch(e){reject(e)}};img.onerror=()=>reject(new Error("Could not read the selected photo."));img.src=URL.createObjectURL(file)})}
 async function loadMySongs(){const box=$("mySongList");if(!box||!currentUser)return;try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:true}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<p class="muted">No released songs yet.</p>';return}box.innerHTML="";data.forEach((song,i)=>{const row=document.createElement("div");row.className="song";row.innerHTML='<div class="songhead"><div class="cover" style="display:grid;place-items:center;font-weight:bold">'+(i+1)+'</div><div><div class="songtitle">'+escapeHtml(song.title)+'</div><div class="songmeta">'+escapeHtml(song.artist||"Artist")+'</div></div></div><audio controls preload="none" src="'+escapeHtml(song.audio_url)+'"></audio>';box.appendChild(row)});box.querySelectorAll("audio").forEach((a,i,all)=>a.addEventListener("ended",()=>{if(all[i+1])all[i+1].play().catch(()=>{})}))}catch(e){box.innerHTML='<p class="muted">Could not load your songs: '+escapeHtml(e.message||"")+'</p>'}}
 async function followSinger(userId,button){
  if(!currentUser||!userId||userId===currentUser.id)return;
