@@ -491,7 +491,7 @@ header > p:not(.creator-name){
 }
 
 
-/* Discover: centered, polished song cards for mobile and desktop */
+\n/* Keep Discover search visibly inside the Discover section, above song cards */\n#discoverView .discover-search-panel{width:100%;max-width:520px;margin:16px auto 20px;padding:14px;box-sizing:border-box;border:1px solid rgba(127,127,127,.22);border-radius:16px;background:rgba(127,127,127,.07);display:flex;flex-direction:column;align-items:center;gap:10px}\n#discoverView .discover-search-panel #songSearch{width:100%;max-width:none;margin:0;box-sizing:border-box}\n#discoverView .discover-search-actions{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}\n#discoverView .discover-search-actions button{margin:0}\n/* Discover: centered, polished song cards for mobile and desktop */
 #discoverView{
   width:100%!important;
   max-width:700px!important;
@@ -608,7 +608,7 @@ header > p:not(.creator-name){
  </section>
  <div id="appArea" class="hidden">
   <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="favorites">♥ Favorites</button><button data-view="sing">Solo Karaoke</button><button class="auth-only hidden" data-view="upload">Upload & Release</button><button class="auth-only hidden" data-view="profile">My Profile</button><button data-view="training">Help & Training</button></nav>
-  <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Search songs by title or artist. Songs released by members appear here.</p><input id="songSearch" type="search" placeholder="Search song title or artist"><button class="secondary smallbtn" id="searchSongsBtn">Search</button> <button class="secondary smallbtn" id="refreshBtn">Refresh songs</button><div id="songList"><div class="empty">Loading songs…</div></div></section>
+  <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Search songs by title or artist. Songs released by members appear here.</p><div class="discover-search-panel"><input id="songSearch" type="search" placeholder="Search song title or artist"><div class="discover-search-actions"><button class="secondary smallbtn" id="searchSongsBtn">Search</button><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button></div></div><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
   <section id="uploadView" class="card hidden">
    <h2>Upload & Release your song</h2>
