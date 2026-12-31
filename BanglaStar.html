@@ -446,9 +446,10 @@ header > p:not(.creator-name){
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Listen to songs published by Bangla Star members.</p><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="uploadView" class="card hidden">
    <h2>Upload & Release your song</h2>
-   <label>Song title</label><input id="upTitle" placeholder="Enter song title">
-   <label>Artist / Release name</label><input id="upArtist" placeholder="Your artist name (editable)"><p class="muted">Your account name is filled in automatically. You can change the name before releasing the song.</p>
-   <label>Artist photo (optional)</label><input id="artistPhoto" type="file" accept="image/*"><div id="artistPhotoPreview" class="photo-preview hidden"><img id="artistPhotoPreviewImg" alt="Artist photo preview"><span>Artist photo selected</span></div>
+   <p class="muted">Fill in these three details before releasing your song.</p>
+   <label>১. গানের নাম (Song Title)</label><input id="upTitle" placeholder="এখানে গানের নাম লিখুন">
+   <label>২. শিল্পীর নাম (Artist Name)</label><input id="upArtist" placeholder="এখানে শিল্পীর নাম লিখুন"><p class="muted">আপনার অ্যাকাউন্টের নাম নিজে থেকেই আসবে। চাইলে পরিবর্তন করতে পারবেন।</p>
+   <label>৩. শিল্পীর ছবি (Artist Photo)</label><input id="artistPhoto" type="file" accept="image/*" aria-label="শিল্পীর ছবি নির্বাচন করুন"><p class="muted">এখানে শিল্পীর ছবি নির্বাচন করুন।</p><div id="artistPhotoPreview" class="photo-preview hidden"><img id="artistPhotoPreviewImg" alt="Artist photo preview"><span>শিল্পীর ছবি নির্বাচন করা হয়েছে</span></div>
    <label>Music / audio file</label><input id="audioFile" type="file" accept="audio/*"><div id="audioPreviewBox" class="hidden"><p class="muted">Preview your selected music before uploading:</p><audio id="uploadAudioPreview" controls style="width:100%"></audio></div>
    <label>Lyrics</label><button type="button" class="secondary smallbtn expand-editor" data-editor="lyrics">⛶ Open lyrics full screen</button><textarea id="lyrics" placeholder="Paste your song lyrics here"></textarea>
    <label>Timed lyrics — match each line to the song time</label><button type="button" class="secondary smallbtn expand-editor" data-editor="timedLyrics">⛶ Open timing editor full screen</button><textarea id="timedLyrics" placeholder="One line per row: 00:05|First lyric line&#10;00:12|Second lyric line"></textarea><p class="muted">Enter the exact time for each lyric line (minutes:seconds), for example 00:05|First lyric line. The karaoke screen will highlight each line at that time.</p>
