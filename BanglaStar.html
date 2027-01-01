@@ -604,6 +604,21 @@ header > p:not(.creator-name){
 .settings-static{cursor:default}
 .settings-logout{padding:5px 0 14px;text-align:center}
 .settings-logout button{min-width:160px}
+
+/* Mobile-first StarMaker-style bottom navigation; preserve Bangla Star palette */
+@media(max-width:800px){
+ body{padding-bottom:76px}
+ header{padding:13px 12px 10px}
+ header h1{font-size:21px;line-height:1.2}
+ header .creator-name{font-size:17px!important;margin:4px 0!important}
+ header p{font-size:12px;margin:4px 0}
+ .bottom-nav{position:fixed!important;left:0;right:0;bottom:0;z-index:1000;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;margin:0!important;padding:7px 3px calc(7px + env(safe-area-inset-bottom))!important;border:1px solid #7651ad!important;border-radius:14px 14px 0 0!important;background:rgba(31,22,61,.98)!important;box-shadow:0 -5px 22px rgba(0,0,0,.28)!important;backdrop-filter:blur(12px)}
+ .bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;padding:4px 1px!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#e5d8ff!important;font-size:10px!important;line-height:1.15!important;white-space:nowrap!important}
+ .bottom-nav button.active{background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)!important;color:#fff!important}
+ .bottom-nav .nav-icon{font-size:19px!important;line-height:1.1;font-weight:700}
+ .wrap{padding-bottom:24px!important}
+}
+@media(min-width:801px){.bottom-nav{position:static!important;display:grid!important;grid-template-columns:repeat(6,1fr)!important}}
 </style>
 </head>
 <body>
@@ -624,7 +639,10 @@ header > p:not(.creator-name){
   <div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
-  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="favorites">♥ Favorites</button><button class="auth-only hidden" data-view="mysongs">My Songs</button><button data-view="sing">Solo Karaoke</button><button class="auth-only hidden" data-view="upload">Upload & Release</button><button class="auth-only hidden" data-view="profile">My Profile</button><button data-view="training">Help & Training</button><button data-view="settings">Settings</button></nav>
+  <nav class="nav bottom-nav" aria-label="Main navigation"><button class="active" data-view="discover"><span class="nav-icon">⌂</span><span>Home</span></button><button data-view="sing"><span class="nav-icon">♫</span><span>Sing</span></button><button data-view="room"><span class="nav-icon">◉</span><span>Room</span></button><button data-view="messages"><span class="nav-icon">✉</span><span>Messages</span></button><button data-view="notice"><span class="nav-icon">♢</span><span>Notice</span></button><button data-view="profile"><span class="nav-icon">♙</span><span>Me</span></button></nav>
+  <section id="roomView" class="card hidden"><h2>Room</h2><p class="muted">Room feature is being connected.</p></section>
+  <section id="messagesView" class="card hidden"><h2>Messages</h2><p class="muted">Messages feature is being connected.</p></section>
+  <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Search songs by title or artist. Songs released by members appear here.</p><div class="discover-search-panel"><input id="songSearch" type="search" placeholder="Search song title or artist"><div class="discover-search-actions"><button class="secondary smallbtn" id="searchSongsBtn">Search</button><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button></div></div><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
   <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">আপনার নিজের আপলোড ও রিলিজ করা গান এখানে পাবেন। এখানেই সার্চ করে সরাসরি Sing করতে পারবেন।</p><input id="mySongSearch" type="search" placeholder="Search your songs by title or artist"><div id="mySongList"><p class="muted">Loading your songs…</p></div></section>
@@ -720,7 +738,7 @@ const $ = id => document.getElementById(id);
 let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","mysongs","upload","sing","profile","training","settings"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="profile")loadProfile()}
+function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","mysongs","upload","sing","profile","training","settings","room","messages","notice"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("training");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
 async function auth(action){
