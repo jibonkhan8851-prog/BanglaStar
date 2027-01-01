@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
     }
 
     const out = prediction.output || {};
-    const instrumentalUrl = out.no_vocals || out.instrumental || out.accompaniment;
+    const instrumentalUrl = out.other || out.no_vocals || out.instrumental || out.accompaniment;
     if (!instrumentalUrl) throw new Error("Separation completed but no instrumental output was returned.");
 
     const instrumentalResponse = await fetch(instrumentalUrl);
