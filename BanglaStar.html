@@ -662,7 +662,7 @@ header > p:not(.creator-name){
    </div>
    <div class="profile-edit">
     <h3>Edit profile</h3>
-    <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
+    <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
     <div class="avatar-adjust"><strong>Adjust your photo</strong><div class="profile-avatar-wrap"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>Move the slider to zoom in or zoom out before saving.</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo"><p id="profileZoomValue">Zoom: 124%</p></div>
     <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
     <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
@@ -915,7 +915,7 @@ async function saveProfile(showMessage=true){
  if(showMessage)say("profileStatus","Saving profile…");
  try{
   let avatar_url=$("profileAvatar").dataset.url||null;
-  if(photo){if(!photo.type.startsWith("image/"))throw Error("Choose a valid image file.");const cropped=await makeProfileCrop(photo,Number($("profileZoom").value)||1.24);const path=currentUser.id+"/profile-"+Date.now()+".webp";avatar_url=await uploadAsset(cropped,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url;$("profileAvatar").style.setProperty("--avatar-zoom","1")}
+  if(photo){if(!isImageFile(photo))throw Error("ছবির ফাইলটি JPG, PNG বা WEBP হতে হবে।");const cropped=await makeProfileCrop(photo,Number($("profileZoom").value)||1.24);const path=currentUser.id+"/profile-"+Date.now()+".webp";avatar_url=await uploadAsset(cropped,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url;$("profileAvatar").style.setProperty("--avatar-zoom","1")}
   const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:"id"});
   if(error)throw error;
   $("profileDisplayName").textContent=display_name;$("profileBioText").textContent=bio||"Your music, your identity.";
@@ -960,7 +960,7 @@ $("saveProfileBtn").onclick=()=>saveProfile(true);
 let profileCropObjectUrl=null;
 function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("profileCropPreview").style.setProperty("--avatar-zoom",String(z));$("profileZoomValue").textContent="Zoom: "+Math.round(z*100)+"%"}
 $("profileZoom").addEventListener("input",updateProfileZoom);
-$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!f.type.startsWith("image/")){say("profileStatus","Choose an image file.");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","Adjust the photo zoom, then press Save profile.")});
+$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!isImageFile(f)){say("profileStatus","ছবির JPG, PNG বা WEBP ফাইল নির্বাচন করুন।");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","Adjust the photo zoom, then press Save profile.")});
 function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/Math.max(1,zoom);const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(img,sx,sy,side,side,0,0,512,512);canvas.toBlob(blob=>blob?resolve(new File([blob],"profile.webp",{type:"image/webp"})):reject(new Error("Could not prepare the cropped photo.")),"image/webp",0.92)}catch(e){reject(e)}};img.onerror=()=>reject(new Error("Could not read the selected photo."));img.src=URL.createObjectURL(file)})}
 async function loadMySongs(){
  const boxes=[$("mySongList"),$("uploadMySongList")].filter(Boolean);
