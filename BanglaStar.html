@@ -656,6 +656,31 @@ button.settings-row { background:transparent!important; }
 #singView>h2,#singView>h3{color:#fff!important;text-shadow:0 1px 2px #080b18!important}
 #singView .muted{color:#e1e7ff!important}
 @media(max-width:360px){#singView .row:first-of-type{grid-template-columns:1fr}}
+
+/* Readability reset: one stable high-contrast palette, no rainbow text effects */
+body{background:linear-gradient(180deg,#171b2d 0%,#20263b 100%)!important;color:#f5f7ff!important;animation:none!important}
+header{background:linear-gradient(110deg,#34245f 0%,#253b68 100%)!important}
+header h1{color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;text-shadow:0 2px 8px #0008!important}
+header .creator-name{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:none!important;text-shadow:0 2px 8px #0008!important}
+header p:not(.creator-name){color:#e1e8ff!important;-webkit-text-fill-color:#e1e8ff!important;background:none!important}
+.card{background:#252d46!important;border:1px solid #465574!important;color:#f5f7ff!important}
+.card h2,.card h3,.songtitle,.artist-name,.section-title{color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;animation:none!important;text-shadow:none!important}
+.songmeta,.muted,.userline,label,.profile-bio,.profile-id{color:#d5def3!important;-webkit-text-fill-color:#d5def3!important;background:none!important;animation:none!important}
+input,textarea,select{background:#111827!important;color:#ffffff!important;border:1px solid #657493!important}
+input::placeholder,textarea::placeholder{color:#aebbd3!important;opacity:1}
+button,button.primary,button.secondary,button.pink,button.danger,.nav button,.nav button.active{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background-image:none!important;animation:none!important;text-shadow:none!important;border:1px solid #7184aa!important}
+button.primary,.nav button.active{background:#3569a8!important}
+button.secondary,.nav button{background:#394663!important}
+button.pink{background:#9b4776!important}
+button.danger{background:#963d50!important}
+.lyrics{background:#101827!important;color:#f7eac2!important}
+.lyricline{background:none!important;color:#e8eaff!important;-webkit-text-fill-color:#e8eaff!important;animation:none!important;text-shadow:none!important}
+#singLyrics .lyricline.current{background:none!important;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important}
+a{color:#8edbff!important}
+.home-welcome{min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.home-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.home-actions button{margin:0}
+
 </style>
 </head>
 <body>
@@ -680,7 +705,7 @@ button.settings-row { background:transparent!important; }
   <section id="roomView" class="card hidden"><h2>Room</h2><p class="muted">Room feature is being connected.</p></section>
   <section id="messagesView" class="card hidden"><h2>Messages</h2><p class="muted">Messages feature is being connected.</p></section>
   <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
-  <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Search songs by title or artist. Songs released by members appear here.</p><div class="discover-search-panel"><input id="songSearch" type="search" placeholder="Search song title or artist"><div class="discover-search-actions"><button class="secondary smallbtn" id="searchSongsBtn">Search</button><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button></div></div><div id="songList"><div class="empty">Loading songs…</div></div></section>
+  <section id="discoverView" class="card home-welcome"><h2>🏠 স্বাগতম Bangla Star Karaoke</h2><p class="muted">আপনার গানের মঞ্চে স্বাগতম। গান খুঁজতে নিচের Sing বিভাগে যান, তারপর My Songs থেকে গান সার্চ করুন।</p><div class="home-actions"><button type="button" class="primary" data-open-view="sing">♫ Sing বিভাগে যান</button><button type="button" class="secondary" data-open-view="profile">♙ আমার প্রোফাইল</button></div></section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
   <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">আপনার নিজের আপলোড ও রিলিজ করা গান এখানে পাবেন। এখানেই সার্চ করে সরাসরি Sing করতে পারবেন।</p><input id="mySongSearch" type="search" placeholder="Search your songs by title or artist"><div id="mySongList"><p class="muted">Loading your songs…</p></div></section>
   <section id="uploadView" class="card hidden">
@@ -764,7 +789,7 @@ button.settings-row { background:transparent!important; }
    <details class="song"><summary><strong>8. Features still being built</strong></summary><p>Separate Solo and Duet collaboration, singer IDs and Follow, full profiles, notifications, rewards, language settings, and the secure Owner Control Center still need implementation and backend setup. Do not assume these are available until they appear and are tested in the app.</p></details>
    <div class="card"><h3>Bangla Star Karaoke • Jibon Khan</h3><p class="muted">Need help? First note the screen name and the exact error message. Never share your password, verification code, or private login link with anyone.</p></div>
   </section>
-  <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>🎤 Sing — গান বিভাগ</h2><p class="muted">গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।</p><div class="row" style="flex-wrap:wrap;gap:8px;margin:12px 0 18px"><button type="button" class="primary" data-open-view="upload">⬆️ গান আপলোড করুন</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 গান রিলিজ করুন</button><button type="button" class="secondary" data-open-view="discover">🔎 গান খুঁজুন</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button></div><h3>রেকর্ডিং স্টুডিও</h3><p class="muted">Choose a released song from Discover, then sing along with its music and lyrics.</p><div id="singEmpty" class="empty">Choose a song from Discover first.</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
+  <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>🎤 Sing — গান বিভাগ</h2><p class="muted">গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।</p><div class="row" style="flex-wrap:wrap;gap:8px;margin:12px 0 18px"><button type="button" class="primary" data-open-view="upload">⬆️ গান আপলোড করুন</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 গান রিলিজ করুন</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button></div><h3>রেকর্ডিং স্টুডিও</h3><p class="muted">My Songs থেকে গান সার্চ করে একটি গান বেছে নিন, তারপর মিউজিক ও লিরিক্সের সঙ্গে গাইতে পারবেন।</p><div id="singEmpty" class="empty">My Songs থেকে আগে একটি গান বেছে নিন।</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
  </div>
  <div class="foot home-footer">Bangla Star Karaoke • Jibon Khan</div>
 </div>
@@ -910,10 +935,7 @@ async function loadFavorites(){
   const order=new Map(ids.map((id,i)=>[id,i]));songs.sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));renderSongCards(songs,box);
  }catch(e){box.innerHTML='<p class="muted">Could not load Favorites: '+escapeHtml(e.message||"")+'</p>'}
 }
-$("refreshBtn").onclick=loadSongs;
-$("searchSongsBtn").onclick=loadSongs;
 $("mySongSearch").addEventListener("input",()=>loadMySongs());
-$("songSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadSongs()});
 let profileSaveTimer=null,profileSaving=false;
 function profileDraftKey(){return "banglaStarProfileDraft:"+currentUser.id}
 function keepProfileDraft(){
@@ -983,7 +1005,7 @@ async function loadMySongs(){
  boxes.forEach(box=>box.innerHTML='<p class="muted">Loading your songs…</p>');
  try{
   const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
-  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(200);
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(200);
   if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
   const {data,error}=await query;if(error)throw error;
   boxes.forEach(box=>{
