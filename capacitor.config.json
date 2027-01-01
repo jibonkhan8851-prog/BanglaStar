@@ -1,10 +1,5 @@
 {
   "appId": "io.github.jibonkhan8851prog.banglastar",
   "appName": "বাংলা স্টার কারাওকে",
-  "webDir": "www",
-  "server": {
-    "url": "https://jibonkhan8851-prog.github.io/BanglaStar/BanglaStar.html",
-    "cleartext": false,
-    "androidScheme": "https"
-  }
+  "webDir": "www"
 }
