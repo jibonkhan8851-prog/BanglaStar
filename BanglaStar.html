@@ -624,9 +624,10 @@ header > p:not(.creator-name){
   <div class="status" id="authStatus"></div>
  </section>
  <div id="appArea" class="hidden">
-  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="favorites">♥ Favorites</button><button data-view="sing">Solo Karaoke</button><button class="auth-only hidden" data-view="upload">Upload & Release</button><button class="auth-only hidden" data-view="profile">My Profile</button><button data-view="training">Help & Training</button><button data-view="settings">Settings</button></nav>
+  <nav class="nav"><button class="active" data-view="discover">Discover</button><button data-view="favorites">♥ Favorites</button><button class="auth-only hidden" data-view="mysongs">My Songs</button><button data-view="sing">Solo Karaoke</button><button class="auth-only hidden" data-view="upload">Upload & Release</button><button class="auth-only hidden" data-view="profile">My Profile</button><button data-view="training">Help & Training</button><button data-view="settings">Settings</button></nav>
   <section id="discoverView" class="card"><h2>Discover released songs</h2><p class="muted">Search songs by title or artist. Songs released by members appear here.</p><div class="discover-search-panel"><input id="songSearch" type="search" placeholder="Search song title or artist"><div class="discover-search-actions"><button class="secondary smallbtn" id="searchSongsBtn">Search</button><button class="secondary smallbtn" id="refreshBtn">Refresh songs</button></div></div><div id="songList"><div class="empty">Loading songs…</div></div></section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
+  <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">আপনার নিজের আপলোড ও রিলিজ করা গান এখানে পাবেন। এখানেই সার্চ করে সরাসরি Sing করতে পারবেন।</p><input id="mySongSearch" type="search" placeholder="Search your songs by title or artist"><div id="mySongList"><p class="muted">Loading your songs…</p></div></section>
   <section id="uploadView" class="card hidden">
    <h2>Upload & Release your song</h2>
    <p class="muted">Fill in these three details before releasing your song.</p>
@@ -719,7 +720,7 @@ const $ = id => document.getElementById(id);
 let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","upload","sing","profile","training","settings"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="profile")loadProfile()}
+function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","mysongs","upload","sing","profile","training","settings"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("training");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
 async function auth(action){
@@ -861,6 +862,7 @@ async function loadFavorites(){
 }
 $("refreshBtn").onclick=loadSongs;
 $("searchSongsBtn").onclick=loadSongs;
+$("mySongSearch").addEventListener("input",()=>loadMySongs());
 $("songSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadSongs()});
 let profileSaveTimer=null,profileSaving=false;
 function profileDraftKey(){return "banglaStarProfileDraft:"+currentUser.id}
@@ -925,7 +927,18 @@ function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("pro
 $("profileZoom").addEventListener("input",updateProfileZoom);
 $("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!f.type.startsWith("image/")){say("profileStatus","Choose an image file.");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","Adjust the photo zoom, then press Save profile.")});
 function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/Math.max(1,zoom);const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(img,sx,sy,side,side,0,0,512,512);canvas.toBlob(blob=>blob?resolve(new File([blob],"profile.webp",{type:"image/webp"})):reject(new Error("Could not prepare the cropped photo.")),"image/webp",0.92)}catch(e){reject(e)}};img.onerror=()=>reject(new Error("Could not read the selected photo."));img.src=URL.createObjectURL(file)})}
-async function loadMySongs(){const box=$("mySongList");if(!box||!currentUser)return;try{const {data,error}=await db.from("songs").select("id,title,artist,audio_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:true}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<p class="muted">No released songs yet.</p>';return}box.innerHTML="";data.forEach((song,i)=>{const row=document.createElement("div");row.className="song";row.innerHTML='<div class="songhead"><div class="cover" style="display:grid;place-items:center;font-weight:bold">'+(i+1)+'</div><div><div class="songtitle">'+escapeHtml(song.title)+'</div><div class="songmeta">'+escapeHtml(song.artist||"Artist")+'</div></div></div><audio controls preload="none" src="'+escapeHtml(song.audio_url)+'"></audio>';box.appendChild(row)});box.querySelectorAll("audio").forEach((a,i,all)=>a.addEventListener("ended",()=>{if(all[i+1])all[i+1].play().catch(()=>{})}))}catch(e){box.innerHTML='<p class="muted">Could not load your songs: '+escapeHtml(e.message||"")+'</p>'}}
+async function loadMySongs(){
+ const box=$("mySongList");if(!box||!currentUser||!db)return;
+ box.innerHTML='<p class="muted">Loading your songs…</p>';
+ try{
+  const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\\s+/g," ");
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(200);
+  if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
+  const {data,error}=await query;if(error)throw error;
+  if(!data?.length){box.innerHTML='<p class="muted">No matching songs. Upload and release a song first.</p>';return}
+  renderSongCards(data,box);
+ }catch(e){box.innerHTML='<p class="muted">Could not load your songs: '+escapeHtml(e.message||"")+'</p>'}
+}
 async function followSinger(userId,button){
  if(!currentUser||!userId||userId===currentUser.id)return;
  button.disabled=true;
