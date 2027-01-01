@@ -859,6 +859,18 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
 #discoverView .home-stat strong{font-size:30px!important}
 #discoverView .home-stat span,#discoverView .home-section p,#discoverView .home-list{font-size:13px!important}
 
+
+/* Compact online member avatars and the signed-in user's menu identity */
+.home-online-list{display:flex;flex-direction:row;align-items:flex-start;gap:12px;overflow-x:auto;padding:7px 2px 12px;scrollbar-width:thin;}
+.home-online-member{flex:0 0 66px;width:66px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.home-online-member img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ffc45d;box-shadow:0 0 10px rgba(177,138,255,.35)}
+.home-online-member strong{font-size:11px;line-height:1.2;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.home-online-member small{font-size:9px;color:#d8c8ff;white-space:nowrap}
+.menu-profile-summary{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0 14px;border:1px solid rgba(177,138,255,.4);border-radius:14px;background:rgba(17,24,44,.35)}
+.menu-profile-summary img{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:50%;border:2px solid #ffc45d}
+.menu-profile-summary div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.menu-profile-summary strong{color:#fff;font-size:15px;overflow-wrap:anywhere}
+.menu-profile-summary small{color:#e5caff;font-size:11px}
 </style>
 
 <style id="sing-bottom-navigation-fix">
@@ -894,14 +906,14 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
  </section>
  <div id="appArea" class="hidden">
   <nav class="nav bottom-nav" aria-label="Main navigation"><button class="active" data-view="discover"><span class="nav-icon">⌂</span><span data-i18n="home">Home</span></button><button data-view="sing"><span class="nav-icon">♫</span><span data-i18n="sing">Sing</span></button><button data-view="menu"><span class="nav-icon">☰</span><span data-i18n="menu">Menu</span></button><button data-view="messages"><span class="nav-icon">✉</span><span data-i18n="messages">Messages</span></button><button data-view="notice"><span class="nav-icon">♢</span><span data-i18n="notice">Notice</span></button><button data-view="profile"><span class="nav-icon">♙</span><span data-i18n="me">Me</span></button></nav>
-  <section id="menuView" class="card hidden"><h2>☰ Menu / মেনু</h2><p class="muted">গান খোঁজা, আপলোড, রিলিজ এবং সব সেটিংস এখানে পাবেন।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="mysongs">🔎 গান খুঁজুন / Search</button><button type="button" class="primary" data-open-view="upload">⬆️ Upload গান</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 Release</button><button type="button" class="secondary" data-open-view="favorites">♥ Favorites</button><button type="button" class="secondary" data-open-view="room">◉ Room</button><button type="button" class="secondary" data-open-view="notice">♢ Notice</button><button type="button" class="secondary" data-open-view="training">❔ Help & Training</button><button type="button" class="primary" data-open-view="settings">⚙️ সব Settings</button><button type="button" class="secondary" data-open-view="profile">♙ Profile</button></div></section>
+  <section id="menuView" class="card hidden"><h2>☰ Menu / মেনু</h2><div class="menu-profile-summary"><img id="menuProfileAvatar" alt="My profile picture" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E"><div><strong id="menuProfileName">My Profile</strong><small id="menuProfileId">Bangla Star ID</small></div></div><p class="muted">গান খোঁজা, আপলোড, রিলিজ এবং সব সেটিংস এখানে পাবেন।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="settings">⚙️ Settings / সেটিংস</button><button type="button" class="primary" data-open-view="mysongs">🔎 গান খুঁজুন / Search</button><button type="button" class="primary" data-open-view="upload">⬆️ Upload গান</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 Release</button><button type="button" class="secondary" data-open-view="favorites">♥ Favorites</button><button type="button" class="secondary" data-open-view="room">◉ Room</button><button type="button" class="secondary" data-open-view="notice">♢ Notice</button><button type="button" class="secondary" data-open-view="training">❔ Help & Training</button></div></section>
   <section id="roomView" class="card hidden"><h2>Room</h2><p class="muted">Room feature is being connected.</p></section>
   <section id="messagesView" class="card hidden"><h2>Messages</h2><p class="muted">Messages feature is being connected.</p></section>
   <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
   <section id="discoverView" class="home-welcome" aria-label="Bangla Star Karaoke Home">
     <div class="home-dashboard">
      <div class="home-stat"><strong id="homeMemberCount">—</strong><span>মোট সদস্য</span></div>
-     <section class="home-section"><h2>👥 সদস্যদের Bangla Star ID</h2><div id="homeMemberList" class="home-list"></div></section>
+     <section class="home-section"><h2>🟢 এখন অনলাইনে আছেন</h2><div id="homeMemberList" class="home-online-list"><span class="muted">অনলাইন সদস্য লোড হচ্ছে…</span></div></section>
      <section class="home-section"><h2>🎵 প্রকাশিত গান</h2><div id="homeReleasedSongs" class="home-list"></div></section>
      <section class="home-section"><h2>❔ অ্যাপ ব্যবহারের গাইড</h2><p>অ্যাকাউন্ট, গান খোঁজা, আপলোড, রিলিজ ও রেকর্ডিং শেখার নির্দেশিকা।</p><button type="button" class="secondary" data-open-view="training">গাইড দেখুন</button></section>
     </div>
@@ -1014,7 +1026,7 @@ try{history.replaceState({banglaStarView:"discover"},"",location.pathname+locati
 window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-open-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.openView)));
-document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("training");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
+document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("training");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
  if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
@@ -1075,8 +1087,8 @@ function restoreUploadDraft(){if(!currentUser)return;try{const d=JSON.parse(loca
 ["upTitle","upArtist","lyrics","timedLyrics","rights"].forEach(id=>$(id).addEventListener("input",keepUploadDraft));
 $("rights").addEventListener("change",keepUploadDraft);
 function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
-async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);document.querySelectorAll(".auth-only").forEach(b=>b.classList.toggle("hidden",!signed));$("userLine").textContent=signed?"Welcome to Bangla Star Karaoke":"Please log in or create an account to continue.";if(signed){restoreUploadDraft();if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadProfile();const saved=(()=>{try{return sessionStorage.getItem("banglaStarCurrentView")}catch(e){return null}})();const route=location.hash.slice(1)||saved||"discover";try{showView(VALID_VIEWS.includes(route)?route:"discover",{replace:true})}catch(e){showView("discover",{fromHistory:true})}}else{document.querySelectorAll("#appArea .view").forEach(v=>v.classList.add("hidden"));}}
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
+async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);document.querySelectorAll(".auth-only").forEach(b=>b.classList.toggle("hidden",!signed));$("userLine").textContent=signed?"Welcome to Bangla Star Karaoke":"Please log in or create an account to continue.";if(signed){startOnlinePresence();restoreUploadDraft();if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadProfile();const saved=(()=>{try{return sessionStorage.getItem("banglaStarCurrentView")}catch(e){return null}})();const route=location.hash.slice(1)||saved||"discover";try{showView(VALID_VIEWS.includes(route)?route:"discover",{replace:true})}catch(e){showView("discover",{fromHistory:true})}}else{document.querySelectorAll("#appArea .view").forEach(v=>v.classList.add("hidden"));}}
+$("logoutBtn").onclick=async()=>{await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth()};
 if(db)db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("passwordRecoveryPanel").classList.remove("hidden");say("passwordRecoveryStatus","Enter and save your new password.");$("passwordRecoveryPanel").scrollIntoView({behavior:"smooth"});}setTimeout(refreshAuth,0)});
 $("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!isImageFile(f)){say("uploadStatus","Choose an image file for the artist photo.");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
 
@@ -1140,18 +1152,44 @@ function renderSongCards(data,box){
   box.appendChild(el);
  });
 }
-async function loadHomeDashboard(){
- const countBox=$("homeMemberCount"),membersBox=$("homeMemberList"),songsBox=$("homeReleasedSongs");
+function renderOnlineMembers(){
+ const box=$("homeMemberList");if(!box||!onlineChannel)return;
+ const state=onlineChannel.presenceState(),members=[];
+ Object.keys(state||{}).forEach(key=>(state[key]||[]).forEach(p=>{if(p&&p.user_id)members.push(p)}));
+ const unique=Array.from(new Map(members.map(m=>[m.user_id,m])).values());
+ box.innerHTML=unique.length?unique.map(m=>'<div class="home-online-member"><img src="'+escapeHtml(m.avatar_url||DEFAULT_AVATAR)+'" alt=""><strong>'+escapeHtml(m.display_name||"Bangla Star Singer")+'</strong><small>'+escapeHtml(m.bs_id||"")+'</small></div>').join(""):'<span class="muted">এখন কেউ অনলাইনে নেই।</span>';
+}
+let onlineChannel=null,onlineChannelUserId=null;
+const DEFAULT_AVATAR='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E';
+async function stopOnlinePresence(){
+ const old=onlineChannel;onlineChannel=null;onlineChannelUserId=null;
+ if(old&&db){try{await db.removeChannel(old)}catch(e){}}
+}
+async function startOnlinePresence(){
  if(!db||!currentUser)return;
- if(membersBox)membersBox.textContent="লোড হচ্ছে…";
+ if(onlineChannel&&onlineChannelUserId===currentUser.id)return;
+ await stopOnlinePresence();
+ const user=currentUser;
+ onlineChannelUserId=user.id;
+ onlineChannel=db.channel("bangla-star-online",{config:{presence:{key:user.id}}});
+ onlineChannel.on("presence",{event:"sync"},renderOnlineMembers);
+ onlineChannel.subscribe(async status=>{
+  if(status!=="SUBSCRIBED"||!currentUser||currentUser.id!==user.id)return;
+  let profile={display_name:suggestedArtistName(user),avatar_url:DEFAULT_AVATAR};
+  try{const {data}=await db.from("profiles").select("display_name,avatar_url").eq("user_id",user.id).maybeSingle();if(data)profile={...profile,...data}}catch(e){}
+  if(!currentUser||currentUser.id!==user.id)return;
+  const bsId="BS-"+String(user.id).replace(/-/g,"").slice(-6).toUpperCase();
+  await onlineChannel.track({user_id:user.id,display_name:profile.display_name||suggestedArtistName(user)||"Bangla Star Singer",avatar_url:profile.avatar_url||DEFAULT_AVATAR,bs_id:bsId});
+  renderOnlineMembers();
+ });
+}
+async function loadHomeDashboard(){
+ const countBox=$("homeMemberCount"),songsBox=$("homeReleasedSongs");
+ if(!db||!currentUser)return;
+ startOnlinePresence();
+ try{const {count,error}=await db.from("profiles").select("*",{count:"exact",head:true});if(error)throw error;if(countBox)countBox.textContent=String(count??0)}
+ catch(e){if(countBox)countBox.textContent="—"}
  if(songsBox)songsBox.textContent="লোড হচ্ছে…";
- try{
-  const {data:members,error:memberError}=await db.from("profiles").select("user_id,display_name").order("updated_at",{ascending:false}).limit(100);
-  if(memberError)throw memberError;
-  const list=members||[];
-  if(countBox)countBox.textContent=String(list.length);
-  if(membersBox)membersBox.innerHTML=list.length?list.map(m=>'<div class="home-member">'+escapeHtml(m.display_name||"Bangla Star Singer")+' · BS-'+escapeHtml(String(m.user_id||"").replace(/-/g,"").slice(-6).toUpperCase())+'</div>').join(""):'';
- }catch(e){if(countBox)countBox.textContent="—";if(membersBox)membersBox.textContent="সদস্যের তথ্য এখনো পাওয়া যাচ্ছে না।"}
  try{
   const {data:songs,error}=await db.from("songs").select("id,title,artist").order("created_at",{ascending:false}).limit(30);
   if(error)throw error;
@@ -1209,7 +1247,7 @@ async function saveProfile(showMessage=true){
   if(photo){if(!isImageFile(photo))throw Error("ছবির ফাইলটি JPG, PNG বা WEBP হতে হবে।");const cropped=await makeProfileCrop(photo,Number($("profileZoom").value)||1.24);const path=currentUser.id+"/profile-"+Date.now()+".webp";avatar_url=await uploadAsset(cropped,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url;$("profileAvatar").style.setProperty("--avatar-zoom","1")}
   const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:"id"});
   if(error)throw error;
-  $("profileDisplayName").textContent=display_name;$("profileBioText").textContent=bio||"Your music, your identity.";
+  $("profileDisplayName").textContent=display_name;$("menuProfileName").textContent=display_name;$("menuProfileAvatar").src=avatar_url||DEFAULT_AVATAR;$("profileBioText").textContent=bio||"Your music, your identity.";if(onlineChannel&&currentUser){const bsId="BS-"+String(currentUser.id).replace(/-/g,"").slice(-6).toUpperCase();onlineChannel.track({user_id:currentUser.id,display_name,avatar_url:avatar_url||DEFAULT_AVATAR,bs_id:bsId}).then(renderOnlineMembers).catch(()=>{})}
   try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name,bio}))}catch(e){}
   if(showMessage)say("profileStatus","Profile saved to your account.");
   return true;
@@ -1220,14 +1258,14 @@ async function saveProfile(showMessage=true){
 }
 async function loadProfile(){
  if(!currentUser||!db)return;
- $("profileId").textContent="Your private account ID";
+ const bsId="BS-"+String(currentUser.id).replace(/-/g,"").slice(-6).toUpperCase();$("profileId").textContent=bsId;$("menuProfileId").textContent=bsId;
  $("profileName").value=suggestedArtistName(currentUser);
  $("profileBio").value="";
  let serverLoaded=false;
  try{
   const {data,error}=await db.from("profiles").select("display_name,bio,avatar_url").eq("user_id",currentUser.id).maybeSingle();
   if(error)throw error;
-  if(data){$("profileName").value=data.display_name||suggestedArtistName(currentUser);$("profileBio").value=data.bio||"";$("profileDisplayName").textContent=data.display_name||suggestedArtistName(currentUser);$("profileBioText").textContent=data.bio||"Your music, your identity.";if(data.avatar_url){$("profileAvatar").src=data.avatar_url;$("profileAvatar").dataset.url=data.avatar_url}serverLoaded=true}
+  if(data){$("profileName").value=data.display_name||suggestedArtistName(currentUser);$("profileBio").value=data.bio||"";$("profileDisplayName").textContent=data.display_name||suggestedArtistName(currentUser);$("menuProfileName").textContent=data.display_name||suggestedArtistName(currentUser);$("profileBioText").textContent=data.bio||"Your music, your identity.";if(data.avatar_url){$("profileAvatar").src=data.avatar_url;$("profileAvatar").dataset.url=data.avatar_url;$("menuProfileAvatar").src=data.avatar_url}else{$("menuProfileAvatar").src=DEFAULT_AVATAR}serverLoaded=true}
   const {count,error:countError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",currentUser.id);
   if(countError)throw countError;
   $("profileStats").textContent="Followers: "+(count||0);
