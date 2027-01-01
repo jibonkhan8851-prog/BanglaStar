@@ -1260,6 +1260,7 @@ async function loadProfile(){
  if(!currentUser||!db)return;
  const bsId="BS-"+String(currentUser.id).replace(/-/g,"").slice(-6).toUpperCase();$("profileId").textContent=bsId;$("menuProfileId").textContent=bsId;
  $("profileName").value=suggestedArtistName(currentUser);
+ $("profileDisplayName").textContent=suggestedArtistName(currentUser)||"My Singer Profile";$("menuProfileName").textContent=suggestedArtistName(currentUser)||"My Profile";$("profileAvatar").src=DEFAULT_AVATAR;$("profileAvatar").dataset.url="";$("menuProfileAvatar").src=DEFAULT_AVATAR;
  $("profileBio").value="";
  let serverLoaded=false;
  try{
