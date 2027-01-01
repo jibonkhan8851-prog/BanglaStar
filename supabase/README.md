@@ -22,3 +22,10 @@ Owner and creator: Jibon Khan.
 - This schema does not yet make the existing song approval/removal workflow owner-only. That requires inspecting and safely updating the current `songs` table policies and then wiring the app's moderation screens to those protected policies.
 - Google, Facebook, phone/SMS sign-in providers and their redirect settings must be configured in Supabase Authentication before those sign-in methods can work.
 - This SQL has been committed to GitHub but has **not** been run against the live Supabase project. Existing app behaviour is unchanged until it is applied.
+
+## Song upload and release storage
+
+- `migrations/20270101_song_upload_release_storage.sql` prepares the private per-member Upload Draft table, the `songs` audio/image bucket and authenticated upload policies. It preserves the existing `public.songs` table and adds member read/publish/delete policies only when that table and its `user_id` column exist.
+- Run this migration once in the Supabase SQL Editor while signed in as the project owner. The upload/release pages cannot save files or drafts until the migration succeeds.
+- The released audio is served from the public `songs` bucket because the current app uses Supabase `getPublicUrl()`. App pages still require sign-in; public bucket URLs themselves should be treated as shareable media links.
+- This repository change does not execute SQL against the live Supabase project. Confirm the migration result in Supabase before testing a real upload.
