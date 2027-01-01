@@ -730,6 +730,40 @@ label,.muted,.songmeta,.userline{color:#d4c9ef!important;-webkit-text-fill-color
 .status{color:#ffd166!important;-webkit-text-fill-color:#ffd166!important;background:none!important}
 @keyframes gentleNameShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
+
+/* Final brand correction: restore large multicolour creator name and home lettering */
+header{background:linear-gradient(110deg,#761b9b 0%,#3d328e 52%,#075d83 100%)!important}
+header h1{
+ font-size:clamp(30px,8vw,42px)!important;font-weight:900!important;line-height:1.2!important;
+ background:linear-gradient(90deg,#ff4fa3 0%,#ff9b62 24%,#ffe36b 48%,#73e5b4 70%,#65cfff 88%,#b28aff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 10px rgba(255,125,210,.2)!important;animation:none!important
+}
+header .creator-name{
+ display:block!important;font-size:clamp(38px,10.5vw,54px)!important;font-weight:900!important;
+ line-height:1.22!important;letter-spacing:.3px!important;margin:10px 0 9px!important;
+ background:linear-gradient(100deg,#ff4fa3 0%,#ffad62 25%,#ffe875 48%,#ff79b8 70%,#b78cff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 12px rgba(255,155,190,.25)!important;animation:none!important
+}
+.home-welcome h2{
+ background:linear-gradient(90deg,#ff4fa3,#ffd166,#70e0b5,#65cfff,#b28aff)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:900!important
+}
+.home-welcome>p{
+ background:linear-gradient(90deg,#ff7eb6 0%,#ffd166 35%,#72e5c4 68%,#83baff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:700!important;
+ line-height:1.7!important
+}
+@media(max-width:600px){
+ header h1{font-size:clamp(28px,7.5vw,34px)!important}
+ header .creator-name{font-size:clamp(36px,10vw,44px)!important;margin:9px 0!important}
+}
+
 </style>
 </head>
 <body>
