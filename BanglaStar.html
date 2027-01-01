@@ -774,6 +774,17 @@ header h1{
  text-shadow:0 0 9px rgba(255,175,110,.22)!important;animation:none!important
 }
 
+/* Login and form fields: readable text and visible typing caret on Android/Chrome */
+input,textarea,select,input[type="email"],input[type="password"],input[type="tel"],input[type="search"],input[type="text"]{
+ background-color:#101020!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+ caret-color:#ffd166!important;border:1px solid #a477d8!important;opacity:1!important;
+}
+input::placeholder,textarea::placeholder{color:#c9bfdc!important;-webkit-text-fill-color:#c9bfdc!important;opacity:1!important}
+input:focus,textarea:focus,select:focus{outline:2px solid #ff6aaf!important;outline-offset:1px!important}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
+ -webkit-text-fill-color:#ffffff!important;caret-color:#ffd166!important;
+ -webkit-box-shadow:0 0 0 1000px #101020 inset!important;box-shadow:0 0 0 1000px #101020 inset!important;
+}
 </style>
 </head>
 <body>
@@ -900,7 +911,7 @@ $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const VALID_VIEWS=["discover","favorites","mysongs","upload","release","sing","profile","training","settings","room","messages","notice"];
-function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
+function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
 history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""));
 window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
@@ -938,7 +949,7 @@ function restoreUploadDraft(){if(!currentUser)return;try{const d=JSON.parse(loca
 ["upTitle","upArtist","lyrics","timedLyrics","rights"].forEach(id=>$(id).addEventListener("input",keepUploadDraft));
 $("rights").addEventListener("change",keepUploadDraft);
 function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
-async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);document.querySelectorAll(".auth-only").forEach(b=>b.classList.toggle("hidden",!signed));$("userLine").textContent=signed?"Welcome to Bangla Star Karaoke":"Please log in or create an account to continue.";if(signed){restoreUploadDraft();if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadProfile();const saved=(()=>{try{return sessionStorage.getItem("banglaStarCurrentView")}catch(e){return null}})();const route=location.hash.slice(1)||saved||"discover";showView(VALID_VIEWS.includes(route)?route:"discover",{replace:true});}else{document.querySelectorAll("#appArea .view").forEach(v=>v.classList.add("hidden"));}}
+async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);document.querySelectorAll(".auth-only").forEach(b=>b.classList.toggle("hidden",!signed));$("userLine").textContent=signed?"Welcome to Bangla Star Karaoke":"Please log in or create an account to continue.";if(signed){restoreUploadDraft();if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadProfile();const saved=(()=>{try{return sessionStorage.getItem("banglaStarCurrentView")}catch(e){return null}})();const route=location.hash.slice(1)||saved||"discover";try{showView(VALID_VIEWS.includes(route)?route:"discover",{replace:true})}catch(e){showView("discover",{fromHistory:true})}}else{document.querySelectorAll("#appArea .view").forEach(v=>v.classList.add("hidden"));}}
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;await refreshAuth()};
 if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 $("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!isImageFile(f)){say("uploadStatus","Choose an image file for the artist photo.");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
