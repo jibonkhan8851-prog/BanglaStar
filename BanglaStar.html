@@ -285,7 +285,7 @@ textarea.editor-fullscreen{
 
 
 .profile-page{padding:0!important;overflow:hidden}
-.profile-hero{position:relative;text-align:center;padding:68px 16px 20px;background:linear-gradient(145deg,rgba(170,48,166,.22),rgba(37,113,178,.2))}.profile-settings-button{position:absolute!important;top:10px!important;right:10px!important;z-index:5!important;margin:0!important;min-height:40px;padding:9px 12px!important}.profile-avatar-wrap{display:block!important;visibility:visible!important;opacity:1!important}
+.profile-hero{position:relative;text-align:center;padding:68px 16px 20px;background:linear-gradient(145deg,rgba(170,48,166,.22),rgba(37,113,178,.2))}.profile-settings-button{position:absolute!important;top:10px!important;right:10px!important;z-index:5!important;margin:0!important;min-height:40px;padding:9px 12px!important}.me-profile-stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:16px 10px}.profile-history{padding:14px 16px;border-top:1px solid #7651ad}.profile-history h3{margin:0 0 8px}.profile-avatar-wrap{display:block!important;visibility:visible!important;opacity:1!important}
 .profile-avatar-wrap{display:block;width:184px;height:184px;max-width:58vw;max-height:58vw;margin:4px auto 15px;border-radius:50%;overflow:hidden;background:#17182b;border:4px solid #ff8fc8;box-shadow:0 0 0 5px rgba(155,131,255,.22),0 8px 30px rgba(0,0,0,.35)}.profile-avatar{display:block;width:100%;height:100%;border:0;border-radius:50%;object-fit:cover;object-position:50% 50%;transform:scale(var(--avatar-zoom,1.24));transform-origin:center center}
  .avatar-adjust{max-width:360px;margin:12px auto 16px;padding:12px;border:1px solid #7651ad;border-radius:14px;background:rgba(20,15,42,.45);text-align:center}.avatar-adjust .profile-avatar-wrap{width:210px;height:210px;margin:8px auto 12px}.avatar-adjust input[type=range]{width:100%;accent-color:#ff8fc8}.avatar-adjust p{margin:5px 0;color:#ddd;font-size:13px}
 .profile-hero h2{margin:8px 0!important;font-size:23px!important}
@@ -968,7 +968,15 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
     
     <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
    </div>
-   <div class="profile-edit">
+   <div class="profile-stats me-profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div>
+   <div class="profile-history"><h3>History</h3><p class="muted">Your recent activity will appear here.</p></div>
+  </section>
+<section id="settingsView" class="card hidden settings-page">
+    <div class="settings-heading"><h2>Settings</h2></div>
+    <div class="settings-group language-settings"><h3 data-i18n="languageHeading">Language</h3><label for="languageSelect" data-i18n="chooseLanguage">Choose app language</label><select id="languageSelect" aria-label="Choose app language"><option value="en">English</option><option value="bn">বাংলা</option></select><p class="muted" data-i18n="languageHelp">Choose one language for the entire app.</p></div>
+    <div class="settings-group"><h3>Personal Info</h3>
+      <button class="settings-row" type="button" data-settings-action="profile"><span class="settings-icon">👤</span><span class="settings-copy"><strong>Profile / প্রোফাইল</strong></span><span class="settings-arrow">›</span></button>
+      <div class="profile-edit" id="profileEditorInSettings">
     <h3>Edit profile</h3>
     <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
     <div class="avatar-adjust"><strong>Adjust your photo</strong><div class="profile-avatar-wrap"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>Move the slider to zoom in or zoom out before saving.</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo"><p id="profileZoomValue">Zoom: 124%</p></div>
@@ -977,14 +985,9 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
     <button class="primary" id="saveProfileBtn">Save profile</button>
     <div class="status" id="profileStatus"></div>
    </div>
-  </section>
-  <section id="settingsView" class="card hidden settings-page">
-    <div class="settings-heading"><h2>Settings</h2></div>
-    <div class="settings-group language-settings"><h3 data-i18n="languageHeading">Language</h3><label for="languageSelect" data-i18n="chooseLanguage">Choose app language</label><select id="languageSelect" aria-label="Choose app language"><option value="en">English</option><option value="bn">বাংলা</option></select><p class="muted" data-i18n="languageHelp">Choose one language for the entire app.</p></div>
-    <div class="settings-group"><h3>Personal Info</h3>
       <div class="settings-group"><h3>Profile Statistics</h3><div class="profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div></div>
 
-     <button class="settings-row" type="button" data-settings-action="profile"><span class="settings-icon">👤</span><span class="settings-copy"><strong>Edit Profile</strong></span><span class="settings-arrow">›</span></button>
+     
     </div>
     <div class="settings-group"><h3>Account</h3>
      <button class="settings-row" type="button" data-settings-action="security"><span class="settings-icon">🔒</span><span class="settings-copy"><strong>Account Security</strong></span><span class="settings-arrow">›</span></button>
@@ -1077,7 +1080,7 @@ window.addEventListener("popstate",event=>{
 });
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-open-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.openView)));
-document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("messages");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
+document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile"){showView("settings");setTimeout(()=>document.getElementById("profileEditorInSettings")?.scrollIntoView({behavior:"smooth",block:"start"}),80);}else if(a==="support")showView("messages");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
  if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
