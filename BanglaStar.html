@@ -649,7 +649,7 @@ header > p:not(.creator-name){
    <label>Lyrics</label><button type="button" class="secondary smallbtn expand-editor" data-editor="lyrics">⛶ Open lyrics full screen</button><textarea id="lyrics" placeholder="Paste your song lyrics here"></textarea>
    <label>গানের সঙ্গে লিরিক্স মিলান</label><button type="button" class="secondary smallbtn expand-editor" data-editor="timedLyrics">⛶ Timing editor বড় করে খুলুন</button><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="startLyricTiming">▶ মিউজিক চালিয়ে মিলানো শুরু</button><button type="button" class="secondary" id="markLyricLine">● এই লাইন শুরু</button><button type="button" class="secondary" id="undoLyricMark">↶ আগের লাইন বাদ</button></div><p class="muted" id="lyricTimingStatus">প্রথমে Lyrics ঘরে প্রতি লাইনে একটি করে লাইন লিখুন। তারপর মিউজিক চালিয়ে লাইন শুরু হলেই “এই লাইন শুরু” চাপুন।</p><textarea id="timedLyrics" placeholder="00:05|প্রথম গানের লাইন&#10;00:12|দ্বিতীয় গানের লাইন"></textarea><p class="muted">মিলানো সময় নিজে থেকে বসবে। দরকার হলে পরে সময় সম্পাদনা করতে পারবেন।</p>
    <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> I own this audio or have permission to publish it.</label>
-   <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div>
+   <button class="primary" id="publishBtn">Publish / Release song</button><div class="status" id="uploadStatus"></div><hr><h3>আমার আপলোড করা গান</h3><p class="muted">পুরোনো গান এখান থেকেই মুছতে পারবেন।</p><div id="uploadMySongList"><p class="muted">গানের তালিকা লোড হচ্ছে…</p></div>
   </section>
   <section id="profileView" class="card hidden profile-page">
    <div class="profile-hero">
@@ -731,7 +731,8 @@ const $ = id => document.getElementById(id);
 let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
 function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","mysongs","upload","sing","profile","training","settings","room","messages","notice"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="profile")loadProfile()}
+function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","mysongs","upload","sing","profile","training","settings","room","messages","notice"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();
+ if(view==="upload")loadMySongs();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("training");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
 async function auth(action){
@@ -960,16 +961,19 @@ $("profileZoom").addEventListener("input",updateProfileZoom);
 $("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!f.type.startsWith("image/")){say("profileStatus","Choose an image file.");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","Adjust the photo zoom, then press Save profile.")});
 function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/Math.max(1,zoom);const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(img,sx,sy,side,side,0,0,512,512);canvas.toBlob(blob=>blob?resolve(new File([blob],"profile.webp",{type:"image/webp"})):reject(new Error("Could not prepare the cropped photo.")),"image/webp",0.92)}catch(e){reject(e)}};img.onerror=()=>reject(new Error("Could not read the selected photo."));img.src=URL.createObjectURL(file)})}
 async function loadMySongs(){
- const box=$("mySongList");if(!box||!currentUser||!db)return;
- box.innerHTML='<p class="muted">Loading your songs…</p>';
+ const boxes=[$("mySongList"),$("uploadMySongList")].filter(Boolean);
+ if(!boxes.length||!currentUser||!db)return;
+ boxes.forEach(box=>box.innerHTML='<p class="muted">Loading your songs…</p>');
  try{
   const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
-  let query=db.from("songs").select("id,user_id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(200);
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(200);
   if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
   const {data,error}=await query;if(error)throw error;
-  if(!data?.length){box.innerHTML='<p class="muted">No matching songs. Upload and release a song first.</p>';return}
-  renderSongCards(data,box);
- }catch(e){box.innerHTML='<p class="muted">Could not load your songs: '+escapeHtml(e.message||"")+'</p>'}
+  boxes.forEach(box=>{
+   if(!data?.length){box.innerHTML='<p class="muted">এখনো কোনো প্রকাশিত গান নেই।</p>';return}
+   renderSongCards(data,box);
+  });
+ }catch(e){boxes.forEach(box=>box.innerHTML='<p class="muted">গান লোড হয়নি: '+escapeHtml(e.message||"")+'</p>')}
 }
 async function followSinger(userId,button){
  if(!currentUser||!userId||userId===currentUser.id)return;
