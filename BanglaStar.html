@@ -1049,7 +1049,21 @@ function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 const VALID_VIEWS=["discover","favorites","mysongs","upload","lyrics","release","sing","profile","memberProfile","training","settings","menu","room","messages","notice"];
 function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="messages")loadSupport();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="lyrics")say("lyricsStatus","");if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();if(view==="memberProfile")loadMemberProfile();window.scrollTo(0,0)}
 try{history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""))}catch(e){/* Keep login usable when embedded browsers block history changes. */}
-window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
+window.addEventListener("popstate",event=>{
+ if(!currentUser)return;
+ const stateView=event.state?.banglaStarView;
+ let view=VALID_VIEWS.includes(stateView)?stateView:location.hash.replace(/^#/,"");
+ if(!VALID_VIEWS.includes(view)){
+  try{view=sessionStorage.getItem("banglaStarCurrentView")||"discover"}catch(e){view="discover"}
+ }
+ if(!VALID_VIEWS.includes(view))view="discover";
+ showView(view,{fromHistory:true});
+ // Keep one safe history entry at the home screen so Android Back does not
+ // immediately close the app when the user reaches the first page.
+ if(view==="discover"){
+  try{history.pushState({banglaStarView:"discover",banglaStarBackGuard:true},"","#discover")}catch(e){}
+ }
+});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-open-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.openView)));
 document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("messages");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
