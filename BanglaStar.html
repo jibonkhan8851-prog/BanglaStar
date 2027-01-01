@@ -979,11 +979,7 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
   <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
   <section id="discoverView" class="home-welcome" aria-label="Bangla Star Karaoke Home">
     <div class="home-dashboard">
-     <div class="home-stat"><strong id="homeMemberCount">—</strong><span>মোট সদস্য</span></div>
-     <section class="home-section"><h2>🟢 এখন অনলাইনে আছেন</h2><div id="homeMemberList" class="home-online-list"><span class="muted">অনলাইন সদস্য লোড হচ্ছে…</span></div></section>
-     <section class="home-section"><h2>🔎 সদস্য খুঁজুন</h2><p>সদস্যের বর্তমান প্রোফাইল নাম লিখে খুঁজুন।</p><input id="memberSearchInput" type="search" maxlength="60" placeholder="সদস্যের নাম লিখুন"><div id="memberSearchResults" class="home-list"><p class="muted">নাম লিখলে সদস্যের প্রোফাইল দেখাবে।</p></div></section>
-     <section class="home-section"><h2>🎵 প্রকাশিত গান</h2><div id="homeReleasedSongs" class="home-list"></div></section>
-     <section class="home-section"><h2>❔ অ্যাপ ব্যবহারের গাইড</h2><p>অ্যাকাউন্ট, গান খোঁজা, আপলোড, রিলিজ ও রেকর্ডিং শেখার নির্দেশিকা।</p><button type="button" class="secondary" data-open-view="training">গাইড দেখুন</button></section>
+     <div id="homeMemberList" class="home-online-list" aria-label="অনলাইন সদস্য"></div>
     </div>
    </section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
@@ -1229,11 +1225,11 @@ function renderSongCards(data,box){
 }
 let onlineChannel=null,onlineChannelUserId=null,onlineDirectory=[];
 function renderOnlineMembers(){
- const box=$("homeMemberList");if(!box)return;
- const state=onlineChannel?onlineChannel.presenceState():{},onlineIds=new Set();
- Object.keys(state||{}).forEach(key=>(state[key]||[]).forEach(p=>{if(p&&p.user_id)onlineIds.add(p.user_id)}));
- const sorted=[...onlineDirectory].sort((a,b)=>Number(onlineIds.has(b.user_id))-Number(onlineIds.has(a.user_id))||String(a.display_name||"").localeCompare(String(b.display_name||"")));
- box.innerHTML=sorted.length?sorted.map(m=>{const isOnline=onlineIds.has(m.user_id);return '<div class="home-online-member"><span class="home-avatar-wrap"><img src="'+escapeHtml(m.avatar_url||DEFAULT_AVATAR)+'" alt=""><i class="presence-dot '+(isOnline?'online':'offline')+'" aria-label="'+(isOnline?'Online':'Offline')+'"></i></span><strong>'+escapeHtml(m.display_name||"Bangla Star Singer")+'</strong></div>'}).join(""):'<span class="muted">সদস্যের তথ্য পাওয়া যায়নি।</span>';
+  const box=$("homeMemberList");if(!box)return;
+  const state=onlineChannel?onlineChannel.presenceState():{},onlineIds=new Set();
+  Object.keys(state||{}).forEach(key=>(state[key]||[]).forEach(p=>{if(p&&p.user_id)onlineIds.add(p.user_id)}));
+  const onlineMembers=onlineDirectory.filter(m=>onlineIds.has(m.user_id));
+  box.innerHTML=onlineMembers.length?onlineMembers.map(m=>'<div class="home-online-member"><span class="home-avatar-wrap"><img src="'+escapeHtml(m.avatar_url||DEFAULT_AVATAR)+'" alt=""><i class="presence-dot online" aria-label="Online"></i></span><strong>'+escapeHtml(m.display_name||"Bangla Star Singer")+'</strong><small>'+escapeHtml(m.bs_id||("BS-"+String(m.user_id).replace(/-/g,"").slice(-6).toUpperCase()))+'</small></div>').join(""):'';
 }
 const DEFAULT_AVATAR='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E';
 async function stopOnlinePresence(){
@@ -1259,23 +1255,16 @@ async function startOnlinePresence(){
  });
 }
 async function loadHomeDashboard(){
- const countBox=$("homeMemberCount"),membersBox=$("homeMemberList"),songsBox=$("homeReleasedSongs");
- if(!db||!currentUser)return;
- startOnlinePresence();
- if(membersBox)membersBox.innerHTML='<span class="muted">সদস্যদের তথ্য লোড হচ্ছে…</span>';
- try{
-  const {data:profiles,error}=await db.from("profiles").select("user_id,display_name,avatar_url").order("updated_at",{ascending:false}).limit(200);
-  if(error)throw error;
-  onlineDirectory=(profiles||[]).filter(p=>p.user_id).map(p=>({user_id:p.user_id,display_name:p.display_name||"Bangla Star Singer",avatar_url:p.avatar_url||DEFAULT_AVATAR,bs_id:"BS-"+String(p.user_id).replace(/-/g,"").slice(-6).toUpperCase()}));
-  if(countBox)countBox.textContent=String(onlineDirectory.length);
-  renderOnlineMembers();
- }catch(e){if(countBox)countBox.textContent="—";if(membersBox)membersBox.textContent="সদস্যের তথ্য পাওয়া যাচ্ছে না।"}
- if(songsBox)songsBox.textContent="লোড হচ্ছে…";
- try{
-  const {data:songs,error}=await db.from("songs").select("id,title,artist").order("created_at",{ascending:false}).limit(30);
-  if(error)throw error;
-  songsBox.innerHTML=(songs||[]).length?songs.map(x=>'<div class="home-member"><strong>'+escapeHtml(x.title||"Untitled song")+'</strong> — '+escapeHtml(x.artist||"Unknown artist")+'</div>').join(""):'';
- }catch(e){songsBox.textContent="প্রকাশিত গানের তথ্য এখনো পাওয়া যাচ্ছে না।"}
+  const membersBox=$("homeMemberList");
+  if(!db||!currentUser)return;
+  startOnlinePresence();
+  if(membersBox)membersBox.innerHTML='';
+  try{
+   const {data:profiles,error}=await db.from("profiles").select("user_id,display_name,avatar_url").order("updated_at",{ascending:false}).limit(200);
+   if(error)throw error;
+   onlineDirectory=(profiles||[]).filter(p=>p.user_id).map(p=>({user_id:p.user_id,display_name:p.display_name||"Bangla Star Singer",avatar_url:p.avatar_url||DEFAULT_AVATAR,bs_id:"BS-"+String(p.user_id).replace(/-/g,"").slice(-6).toUpperCase()}));
+   renderOnlineMembers();
+  }catch(e){if(membersBox)membersBox.innerHTML=''}
 }
 async function loadSongs(){
  const box=$("songList");if(!db||!box)return;box.innerHTML='<div class="empty">Loading songs…</div>';
