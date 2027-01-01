@@ -927,7 +927,7 @@ $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const VALID_VIEWS=["discover","favorites","mysongs","upload","release","sing","profile","training","settings","room","messages","notice"];
 function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
-history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""));
+try{history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""))}catch(e){/* Keep login usable when embedded browsers block history changes. */}
 window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-open-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.openView)));
@@ -953,7 +953,7 @@ async function auth(action){
   say("authStatus",msg);
  }finally{login.disabled=false;signup.disabled=false;login.textContent="Log in";}
 }
-$("loginBtn").onclick=()=>auth("login");$("signupBtn").onclick=()=>auth("signup");
+$("loginBtn").addEventListener("click",e=>{e.preventDefault();auth("login").catch(err=>say("authStatus","Login error: "+(err?.message||err)))});$("signupBtn").addEventListener("click",e=>{e.preventDefault();auth("signup").catch(err=>say("authStatus","Sign-up error: "+(err?.message||err)))});
 async function startSocialLogin(provider,buttonId,label){const btn=$(buttonId);if(!db){say("authStatus","Sign-in service did not load. Check internet and reload.");return}btn.disabled=true;btn.textContent="Connecting…";say("authStatus","Connecting to "+label+" securely…");try{const {error}=await db.auth.signInWithOAuth({provider,options:{redirectTo:window.location.href,queryParams:provider==="google"?{prompt:"select_account"}:undefined}});if(error)throw error;}catch(e){const raw=String(e?.message||e||"");say("authStatus",/provider is not enabled|unsupported provider/i.test(raw)?label+" sign-in is not enabled yet. Use Email login for now.":raw||label+" sign-in could not start.");btn.disabled=false;btn.textContent="Continue with "+label;}}
 $("googleLoginBtn").onclick=()=>startSocialLogin("google","googleLoginBtn","Google");
 $("facebookLoginBtn").onclick=()=>startSocialLogin("facebook","facebookLoginBtn","Facebook");
