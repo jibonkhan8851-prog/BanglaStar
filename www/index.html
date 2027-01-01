@@ -1,5 +1,1507 @@
 <!doctype html>
-<html lang="bn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bangla Star</title></head>
-<body><p>ইন্টারনেট সংযোগ প্রয়োজন। Bangla Star খুলতে সংযোগ চালু করে অ্যাপটি আবার খুলুন।</p></body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101321">
+<title>বাংলা স্টার কারাওকে</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#101321;--panel:#29234f;--panel2:#171e35;--line:#394466;--gold:#ffca68;--pink:#ed6ca5;--purple:#9b83ff;--muted:#bbc5df;--green:#79d9b0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#291044 0%,#21143f 55%,#171a3b 100%);color:#fff;font:15px Arial,sans-serif}header{padding:20px 16px 14px;text-align:center;background:linear-gradient(110deg,#a21ca8 0%,#5730b8 52%,#087db0 100%)}header h1{margin:0;color:var(--gold);font-size:22px}.creator-name{font-size:21px!important;font-weight:700;margin:9px 0!important}header p{margin:7px 0;color:#d4d9ec;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 13px 90px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.userline{font-size:13px;color:var(--muted)}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0;padding:14px;border:1px solid #7651ad;border-radius:24px;background:rgba(30,19,61,.45)}.nav button{margin:0;padding:12px 5px;background:linear-gradient(115deg,#7138b9,#3150a9);color:#fff;border:1px solid #b18aff}.nav button.active{background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42);color:#fff;border:1px solid #ff9bc9}.card{background:linear-gradient(135deg,#30204f 0%,#24234d 100%);border:1px solid #7651ad;border-radius:16px;padding:16px;margin:12px 0}.card h2{font-size:19px;margin:0 0 13px}.card h3{font-size:16px;margin:0 0 8px}label{display:block;margin:12px 0 6px;color:#dce2f5;font-size:13px}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #596486;background:#11182c;color:white;font-size:15px}textarea{min-height:110px;resize:vertical}
+#lyrics:not(.editor-fullscreen){min-height:420px;height:62vh;max-height:720px;resize:vertical}input[type=file]{padding:9px}button{border:0;border-radius:9px;padding:11px 14px;font-size:14px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}.primary{background:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5);color:#fff;border:1px solid #e7a6ff}.secondary{background:linear-gradient(110deg,#b72db1,#6650d6,#287bd5);color:white;border:1px solid #c8a5ff}.pink{background:var(--pink);color:#231526}.danger{background:#9c394b;color:white}.muted{color:var(--muted);font-size:13px}.status{color:var(--gold);font-size:13px;white-space:pre-wrap;margin-top:10px}.hidden{display:none!important}.song{border-top:1px solid #465174;padding:13px 0}.songhead{display:flex;gap:11px;align-items:center}.cover{width:55px;height:55px;object-fit:cover;border-radius:10px;background:#343e60}.songtitle{font-weight:bold}.songmeta{font-size:12px;color:var(--muted);margin-top:4px}.song audio{width:100%;margin-top:10px}.lyrics{white-space:pre-wrap;line-height:1.8;background:#000000;padding:13px;border-radius:10px;color:#f4e9c8;max-height:260px;overflow:auto}.lyricline{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+ width:100%;
+ min-height:60px;
+ margin:0 auto;
+ padding:11px 8px;
+ border-radius:7px;
+ background-image:linear-gradient(100deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,125,210,.22)!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+ box-shadow:none!important;
+ font-size:19px!important;
+ line-height:1.5;
+ font-weight:800;
+}
+#singLyrics .lyricline.current{
+ background-image:linear-gradient(90deg,#ff4fa3 0%,#ff784f 18%,#ffc247 36%,#b5df42 54%,#25c9c3 72%,#4388ff 88%,#a45bff 100%)!important;
+ background-size:var(--fill,0%) 100%!important;background-position:left center!important;background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
+ font-weight:900;transition:background-size .18s linear!important;animation:none!important;
+}
+
+ 100%{background-position:100% 50%}
+}
+#singTitle,#singArtist,.creator-name,header h1,header p,.card h2,.card h3,.songtitle,.songmeta,.userline,.foot{
+ background-image:linear-gradient(90deg,#f06bb0 0%,#ff9a72 28%,#ffd166 55%,#a8df9a 78%,#7ed5e8 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ font-weight:900;
+ animation:lyricColorFlow 16s linear infinite;
+}
+
+.song{border-top:1px solid #7651ad}
+.songmeta,.muted{color:#d4c9ef!important}
+.cover{border:1px solid #9b75e8}
+audio{accent-color:#ff3d9a}
+.foot{color:#ffd166!important}
+.status{color:#ffd166!important}
+a{color:#65d9ff!important}
+@media(max-width:600px){
+ body{font-size:14px}
+ .wrap{padding-left:10px;padding-right:10px}
+ .nav button{padding:10px 3px;font-size:12px}
+ .card{padding:13px}
+ button{max-width:100%}
+}
+
+
+/* Screenshot-matched original Bangla Star lettering colors */
+#singTitle,#singArtist,.creator-name,header h1,header p,.card h2,.card h3,.songtitle,.songmeta,.userline,.foot,
+.card .song strong,.song strong,.artist-name,.section-title{
+ background-image:linear-gradient(90deg,#f05b9e 0%,#ff9878 27%,#f3d36e 52%,#a8d99b 76%,#68c8dc 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ font-weight:900;
+ animation:lyricColorFlow 16s linear infinite!important;
+}
+
+
+
+/* Vivid, sparkling rainbow lettering across all names and headings */
+#singTitle,#singArtist,.creator-name,header h1,header p,.card h2,.card h3,
+.songtitle,.songmeta,.userline,.foot,.artist-name,.section-title,
+.card .song strong,.song strong{
+ background-image:linear-gradient(90deg,
+ #ff35a8 0%,#ff713d 13%,#ffe34f 26%,#72f05c 39%,
+ #22e6d2 52%,#39a2ff 65%,#a45cff 78%,#ff4fc3 90%,#ff35a8 100%)!important;
+ background-size:400% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ font-weight:900!important;
+ text-shadow:0 0 8px rgba(255,95,210,.18);
+ animation:lyricColorFlow 7s linear infinite!important;
+}
+header h1{font-size:22px!important}
+header .creator-name{font-size:21px!important}
+
+
+/* Fixed colorful header lettering: vivid multi-tone, no movement */
+header h1{
+ background-image:linear-gradient(100deg,#ff3f9d 0%,#ff704d 22%,#ffd34f 45%,#ff9d70 67%,#ff55b8 84%,#ff3f9d 100%)!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 10px rgba(255,125,180,.25);
+ animation:none!important;
+}
+header .creator-name{
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 9px rgba(255,175,110,.22);
+ animation:none!important;
+}
+
+
+/* Soft, slowly blending page background */
+body{
+ background:linear-gradient(-45deg,#25143f 0%,#35204f 24%,#263653 50%,#40234e 74%,#253b50 100%)!important;
+ background-size:400% 400%!important;
+ animation:softBackgroundFlow 38s ease-in-out infinite!important;
+}
+@keyframes softBackgroundFlow{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
+
+/* Gentle shimmer on every name and heading; no rapid flashing */
+#singTitle,#singArtist,.creator-name,header h1,header p,
+.card h2,.card h3,.songtitle,.songmeta,.userline,.foot,
+.card .song strong,.song strong,.artist-name,.section-title{
+ background-image:linear-gradient(100deg,
+ #ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,
+ #22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,125,210,.22)!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+}
+@keyframes gentleNameShimmer{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
+
+/* One consistent colorful treatment for every displayed name */
+.creator-name,header h1,.userline,
+.songtitle,.songmeta,#singTitle,#singArtist,
+.artist-name,.profile-name,.username,.display-name,
+.name-label,.member-name,.song-name{
+ background-image:linear-gradient(100deg,
+ #ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,
+ #22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+ background-size:300% 100%!important;
+ background-position:0% 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,125,210,.22)!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+}
+
+
+/* Rainbow shimmer button labels, while preserving each button's colored fill */
+button{
+ --button-fill:linear-gradient(110deg,#a21ca8,#5730b8,#087db0);
+ background-image:linear-gradient(100deg,
+ #ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,
+ #22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%),var(--button-fill)!important;
+ background-size:300% 100%,100% 100%!important;
+ background-position:0% 50%,center!important;
+ background-repeat:no-repeat!important;
+ -webkit-background-clip:text,padding-box!important;
+ background-clip:text,padding-box!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ animation:gentleNameShimmer 18s ease-in-out infinite!important;
+}
+button.primary{--button-fill:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5)}
+button.secondary{--button-fill:linear-gradient(110deg,#b72db1,#6650d6,#287bd5)}
+button.pink{--button-fill:linear-gradient(110deg,#ed6ca5,#b72db1,#6650d6)}
+button.danger{--button-fill:linear-gradient(110deg,#9c394b,#7138b9,#3150a9)}
+.nav button{--button-fill:linear-gradient(115deg,#7138b9,#3150a9)}
+.nav button.active{--button-fill:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)}
+
+.photo-preview{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px;border:1px solid #7651ad;border-radius:12px;background:rgba(30,19,61,.45);color:#d4c9ef}
+.photo-preview img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #ff9bc9}
+
+.support-compose{padding:14px;border:1px solid #b58a36;border-radius:14px;background:rgba(70,48,15,.18);margin:14px 0}.support-ticket{border:1px solid #8b6a31;border-radius:13px;padding:13px;margin:12px 0;background:rgba(20,20,35,.42)}.support-ticket h3{margin:0 0 8px;color:#ffdc91}.support-ticket .support-meta{font-size:12px;color:#d6c49d;margin:6px 0}.support-ticket textarea{min-height:85px}.support-audio{display:block;width:100%;margin:9px 0}.support-owner-reply{border-top:1px solid #8b6a31;margin-top:10px;padding-top:10px}.support-status{color:#ffda85;font-weight:bold}
+/* Full-screen lyric writing and timing editors */
+textarea.editor-fullscreen{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw!important;height:100dvh!important;max-height:none!important;
+ min-height:100dvh!important;margin:0!important;padding:76px 18px 24px!important;
+ border:0!important;border-radius:0!important;resize:none!important;
+ background:linear-gradient(145deg,#21143f,#30204f,#263653)!important;
+ color:#fff!important;font-size:19px!important;line-height:1.9!important;
+ box-shadow:0 0 0 100vmax rgba(0,0,0,.9)!important;
+}
+.editor-exit{
+ position:fixed!important;top:12px!important;right:12px!important;z-index:100000!important;
+ padding:12px 18px!important;border-radius:14px!important;
+}
+
+/* Full-screen karaoke stage inspired by the supplied reference video */
+#singView:not(.hidden){
+ position:fixed!important;inset:0!important;z-index:9000!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:18px 14px 12px!important;
+ border:0!important;border-radius:0!important;
+ display:flex!important;flex-direction:column!important;
+ overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 48%,#58433f 0%,#332b35 52%,#171923 100%)!important;
+}
+#singView:not(.hidden)>h2,#singView:not(.hidden)>p,#singEmpty{display:none!important}
+#singPanel:not(.hidden){
+ display:flex!important;flex:1!important;min-height:0!important;
+ flex-direction:column!important;gap:8px!important;
+}
+#singPanel #singTitle{font-size:18px!important;text-align:center!important;margin:2px 36px 0!important}
+#singPanel #singArtist{font-size:12px!important;text-align:center!important;margin:0!important;opacity:.8}
+#singAudio{display:none!important}
+#singLyrics{
+ flex:1!important;min-height:0!important;max-height:none!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:stretch!important;
+ gap:5px!important;padding:12px 5px!important;margin:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ scroll-behavior:smooth!important;
+}
+#singLyrics .lyricline{
+ min-height:0!important;height:auto!important;padding:3px 5px!important;
+ font-size:16px!important;line-height:1.45!important;
+ opacity:.62!important;transform:none!important;
+ transition:opacity .45s ease,filter .45s ease!important;
+}
+#singLyrics .lyricline.current{
+ min-height:0!important;font-size:18px!important;line-height:1.5!important;
+ opacity:1!important;transform:none!important;
+ filter:drop-shadow(0 0 5px rgba(255,160,220,.28))!important;
+}
+#singPanel #playAndRecord,#singPanel #stopRecordBtn,
+#singPanel .row button,#singPanel #downloadRecord,#singPanel #deleteRecord{
+ align-self:center!important;margin:3px!important;padding:9px 13px!important;
+ font-size:12px!important;border-radius:22px!important;
+}
+#singPanel .muted{font-size:11px!important;text-align:center!important;margin:2px!important}
+#singPanel #reviewHeading{font-size:15px!important;text-align:center!important}
+#singPanel #recordedPlayback{width:100%!important;max-height:42px!important}
+#singPanel .status{font-size:11px!important;text-align:center!important}
+@media(min-width:700px){
+ #singView:not(.hidden){padding:24px 8vw!important}
+ #singLyrics .lyricline{font-size:18px!important}
+ #singLyrics .lyricline.current{font-size:21px!important}
+}
+
+
+.profile-page{padding:0!important;overflow:hidden}
+.profile-hero{text-align:center;padding:25px 16px 20px;background:linear-gradient(145deg,rgba(170,48,166,.22),rgba(37,113,178,.2))}
+.profile-avatar-wrap{display:block;width:184px;height:184px;max-width:58vw;max-height:58vw;margin:4px auto 15px;border-radius:50%;overflow:hidden;background:#17182b;border:4px solid #ff8fc8;box-shadow:0 0 0 5px rgba(155,131,255,.22),0 8px 30px rgba(0,0,0,.35)}.profile-avatar{display:block;width:100%;height:100%;border:0;border-radius:50%;object-fit:cover;object-position:50% 50%;transform:scale(var(--avatar-zoom,1.24));transform-origin:center center}
+ .avatar-adjust{max-width:360px;margin:12px auto 16px;padding:12px;border:1px solid #7651ad;border-radius:14px;background:rgba(20,15,42,.45);text-align:center}.avatar-adjust .profile-avatar-wrap{width:210px;height:210px;margin:8px auto 12px}.avatar-adjust input[type=range]{width:100%;accent-color:#ff8fc8}.avatar-adjust p{margin:5px 0;color:#ddd;font-size:13px}
+.profile-hero h2{margin:8px 0!important;font-size:23px!important}
+.profile-id{margin:5px 0;color:#e6d9ff;font-size:13px}
+.profile-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:15px 0;font-weight:700;color:#ffe0a2}
+.profile-bio{max-width:520px;margin:10px auto 0;color:#eee3ff;line-height:1.6;white-space:pre-wrap}
+.profile-edit,.profile-releases{padding:16px;border-top:1px solid #7651ad}
+.profile-edit h3,.profile-releases h3{margin:0 0 10px}
+.profile-releases .song:first-child{border-top:0}
+
+
+/* Larger, clear and steady Bangla Star brand header */
+header{padding:25px 16px 20px!important;background:linear-gradient(110deg,#761b9b 0%,#3d328e 52%,#075d83 100%)!important}
+header h1{font-size:30px!important;line-height:1.25!important;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 2px 10px rgba(0,0,0,.35)!important;animation:none!important}
+header .creator-name{font-size:27px!important;font-weight:900!important;line-height:1.3!important;margin:10px 0 8px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 2px 9px rgba(0,0,0,.4)!important;animation:none!important}
+header p:not(.creator-name){font-size:14px!important;color:#e8edff!important;-webkit-text-fill-color:#e8edff!important;background:none!important;animation:none!important}
+@media(max-width:600px){header h1{font-size:27px!important}header .creator-name{font-size:25px!important}}
+
+
+/* Extra-large, solid creator brand title */
+header h1{font-size:clamp(34px,9vw,48px)!important;font-weight:900!important;line-height:1.18!important;letter-spacing:.2px!important;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 3px 12px rgba(0,0,0,.5)!important;animation:none!important}
+header .creator-name{font-size:clamp(40px,11vw,54px)!important;font-weight:900!important;line-height:1.18!important;letter-spacing:.4px!important;margin:12px 0 12px!important;background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;background-size:100% 100%!important;background-position:center!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 9px rgba(255,175,110,.22)!important;animation:none!important}
+
+/* Home page bottom brand: larger text, retain the original pink-gold gradient */
+.home-footer{display:block!important;text-align:center!important;font-size:clamp(22px,6vw,28px)!important;font-weight:900!important;line-height:1.35!important;margin:22px auto 12px!important;padding:8px 4px!important;background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;background-size:100% 100%!important;background-position:center!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 9px rgba(255,175,110,.22)!important;animation:none!important}
+
+/* Karaoke lyrics screen brand and artist label adjustments */
+#singView > .foot{
+ display:block!important;
+ text-align:center!important;
+ font-size:clamp(18px,4.8vw,22px)!important;
+ font-weight:900!important;
+ line-height:1.3!important;
+ margin:4px auto 12px!important;
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 9px rgba(255,175,110,.22)!important;
+ animation:none!important
+}
+#singPanel #singArtist{font-size:16px!important;line-height:1.4!important;font-weight:700!important;text-align:center!important}
+header .creator-name{
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ animation:none!important
+}
+
+
+/* Match the top brand title and creator name: same gradient and same size */
+header h1,
+header .creator-name{
+ font-size:clamp(34px,9vw,48px)!important;
+ font-weight:900!important;
+ line-height:1.18!important;
+ letter-spacing:.3px!important;
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 9px rgba(255,175,110,.22)!important;
+ animation:none!important
+}
+header .creator-name{margin:12px 0!important}
+
+
+/* Home header: compact creator spacing and colorful feature tagline */
+header .creator-name{margin:3px 0 5px!important}
+header p:not(.creator-name){
+ display:inline-block!important;
+ margin:3px auto 0!important;
+ font-size:clamp(15px,4vw,19px)!important;
+ font-weight:800!important;
+ line-height:1.25!important;
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
+ background-size:100% 100%!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 7px rgba(255,175,110,.18)!important;
+}
+
+
+/* Final home header: visibly flowing rainbow text */
+@keyframes banglaStarGradientFlow{
+  0%{background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+header h1,
+header .creator-name,
+header > p:not(.creator-name){
+  background-image:linear-gradient(100deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+  background-size:300% 100%!important;
+  background-position:0% 50%!important;
+  background-repeat:repeat!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 0 8px rgba(255,125,210,.22)!important;
+  animation:banglaStarGradientFlow 7s ease-in-out infinite alternate!important;
+}
+header .creator-name{
+  position:relative!important;
+  top:-7px!important;
+  margin:0 0 0!important;
+}
+header > p:not(.creator-name){
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:-2px auto 0!important;
+  padding:0 2px!important;
+  text-align:center!important;
+  font-size:clamp(15px,4vw,19px)!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+}
+
+
+/* Keep the karaoke brand and every lyric line centered on the screen */
+#singView > .foot{text-align:center!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;align-self:center!important}
+#singLyrics{text-align:center!important;align-items:center!important;width:100%!important}
+#singLyrics .lyricline{display:flex!important;width:100%!important;max-width:100%!important;justify-content:center!important;align-items:center!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important;padding-left:12px!important;padding-right:12px!important}
+
+/* Keep typed lyrics and karaoke lines compact so they follow the song naturally */
+#lyrics{line-height:1.35!important}
+#lyrics.editor-fullscreen{line-height:1.35!important}
+#singLyrics{gap:1px!important}
+#singLyrics .lyricline{padding-top:1px!important;padding-bottom:1px!important;line-height:1.2!important}
+#singLyrics .lyricline.current{line-height:1.2!important}
+
+/* Center the lyrics while the singer types them before publishing */
+#lyrics{text-align:center!important}
+#lyrics.editor-fullscreen{text-align:center!important}
+
+/* Center the complete upload-and-release workflow on phones and desktop */
+#uploadView{
+  width:100%!important;
+  max-width:620px!important;
+  margin:12px auto!important;
+  text-align:center!important;
+}
+#uploadView h2,#uploadView>p,#uploadView label{
+  text-align:center!important;
+}
+#uploadView input:not([type="checkbox"]),#uploadView textarea{
+  display:block!important;
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+#uploadView textarea{
+  padding-left:14px!important;
+  padding-right:14px!important;
+}
+#uploadView input[type="file"]{
+  text-align:center!important;
+}
+#artistPhotoPreview{
+  justify-content:center!important;
+  align-items:center!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  margin:10px auto!important;
+}
+#uploadView #audioPreviewBox{
+  width:100%!important;
+  margin:10px auto!important;
+  text-align:center!important;
+}
+#uploadView #audioPreviewBox audio{
+  display:block!important;
+  width:100%!important;
+  margin:8px auto!important;
+}
+#uploadView .status{
+  text-align:center!important;
+}
+#uploadView #publishBtn{
+  display:block!important;
+  min-width:190px;
+  margin:14px auto 0!important;
+}
+
+
+\n/* Keep Discover search visibly inside the Discover section, above song cards */\n#discoverView .discover-search-panel{width:100%;max-width:520px;margin:16px auto 20px;padding:14px;box-sizing:border-box;border:1px solid rgba(127,127,127,.22);border-radius:16px;background:rgba(127,127,127,.07);display:flex;flex-direction:column;align-items:center;gap:10px}\n#discoverView .discover-search-panel #songSearch{width:100%;max-width:none;margin:0;box-sizing:border-box}\n#discoverView .discover-search-actions{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}\n#discoverView .discover-search-actions button{margin:0}\n/* Discover: centered, polished song cards for mobile and desktop */
+#discoverView{
+  width:100%!important;
+  max-width:700px!important;
+  margin:12px auto!important;
+  text-align:center!important;
+}
+#discoverView>h2,#discoverView>p{
+  text-align:center!important;
+}
+#discoverView #songSearch{
+  display:block!important;
+  width:100%!important;
+  max-width:520px!important;
+  margin:14px auto 8px!important;
+  text-align:center!important;
+}
+#discoverView #searchSongsBtn,#discoverView #refreshBtn{
+  margin:5px 4px 12px!important;
+}
+#discoverView #songList{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  margin:10px auto 0!important;
+}
+#discoverView #songList>.song{
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
+  padding:18px 14px!important;
+  border:1px solid #7651ad!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(76,43,112,.72),rgba(28,39,83,.92))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+  text-align:center!important;
+}
+#discoverView #songList .songhead{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  text-align:center!important;
+}
+#discoverView #songList .cover{
+  display:block!important;
+  width:clamp(112px,34vw,156px)!important;
+  height:clamp(112px,34vw,156px)!important;
+  max-width:100%!important;
+  border-radius:16px!important;
+  object-fit:cover!important;
+  margin:0 auto!important;
+  background:linear-gradient(135deg,#7138b9,#e34c9b,#287bd5)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.25)!important;
+}
+#discoverView #songList .songhead>div:not(.cover){
+  width:100%!important;
+  text-align:center!important;
+}
+#discoverView #songList .songtitle{
+  text-align:center!important;
+  font-size:18px!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere!important;
+}
+#discoverView #songList .songmeta{
+  text-align:center!important;
+  margin-top:6px!important;
+}
+#discoverView #songList audio{
+  display:block!important;
+  width:100%!important;
+  max-width:440px!important;
+  margin:14px auto 10px!important;
+}
+#discoverView #songList .song>div:last-child{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  width:100%!important;
+}
+#discoverView #songList .song>div:last-child button{
+  margin:3px!important;
+}
+#discoverView #songList .empty{
+  width:100%!important;
+  text-align:center!important;
+  padding:22px 10px!important;
+}
+
+
+/* Settings page: clean grouped rows; preserve the existing Bangla Star palette */
+.settings-page{max-width:620px;margin-left:auto;margin-right:auto;padding:18px 16px}
+.settings-heading{text-align:left;margin:0 0 18px}
+.settings-heading h2{margin-bottom:5px}
+.settings-group{margin:0 0 16px;border:1px solid rgba(177,138,255,.34);border-radius:13px;overflow:hidden;background:rgba(17,24,44,.22)}
+.settings-group>h3{margin:0;padding:12px 14px 9px;font-size:11px;letter-spacing:1.1px;color:var(--muted);border-bottom:1px solid rgba(177,138,255,.25)}
+.settings-row{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:13px 14px;margin:0;border:0;border-radius:0;border-bottom:1px solid rgba(177,138,255,.2);background:transparent!important;color:#fff!important;-webkit-text-fill-color:initial!important;animation:none!important}
+.settings-row:last-child{border-bottom:0}
+.settings-icon{width:30px;min-width:30px;text-align:center;font-size:19px}
+.settings-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-copy strong{font-size:14px;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:none!important}
+.settings-copy small{font-size:11px;line-height:1.4;color:var(--muted)}
+.settings-arrow{font-size:23px;line-height:1;color:var(--muted)}
+.settings-static{cursor:default}
+.settings-logout{padding:5px 0 14px;text-align:center}
+.settings-logout button{min-width:160px}
+
+/* Mobile-first StarMaker-style bottom navigation; preserve Bangla Star palette */
+@media(max-width:800px){
+ body{padding-bottom:76px}
+ header{padding:13px 12px 10px}
+ header h1{font-size:21px;line-height:1.2}
+ header .creator-name{font-size:17px!important;margin:4px 0!important}
+ header p{font-size:12px;margin:4px 0}
+ .bottom-nav{position:fixed!important;left:0;right:0;bottom:0;z-index:1000;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;margin:0!important;padding:7px 3px calc(7px + env(safe-area-inset-bottom))!important;border:1px solid #7651ad!important;border-radius:14px 14px 0 0!important;background:rgba(31,22,61,.98)!important;box-shadow:0 -5px 22px rgba(0,0,0,.28)!important;backdrop-filter:blur(12px)}
+ .bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;padding:4px 1px!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#e5d8ff!important;font-size:10px!important;line-height:1.15!important;white-space:nowrap!important}
+ .bottom-nav button.active{background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)!important;color:#fff!important}
+ .bottom-nav .nav-icon{font-size:19px!important;line-height:1.1;font-weight:700}
+ .wrap{padding-bottom:24px!important}
+}
+@media(min-width:801px){.bottom-nav{position:static!important;display:grid!important;grid-template-columns:repeat(6,1fr)!important}}
+
+/* Readability repair: keep Bangla Star colors, remove transparent rainbow text */
+body, p, label, small, summary, li, .muted, .status, .songmeta, .userline,
+.card h2, .card h3, .songtitle, .artist-name, .section-title, .foot,
+header h1, header p, .creator-name, #singTitle, #singArtist,
+.profile-page h2, .settings-heading h2, .settings-group>h3 {
+  color:#f7f4ff!important;
+  -webkit-text-fill-color:#f7f4ff!important;
+  background-image:none!important;
+  text-shadow:none!important;
+  animation:none!important;
+}
+.muted,.songmeta,.settings-group>h3 { color:#d7d0e8!important; -webkit-text-fill-color:#d7d0e8!important; }
+input,textarea,select {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#11182c!important;
+  border:1px solid #9a83c8!important;
+}
+input::placeholder,textarea::placeholder { color:#b9b0cc!important; -webkit-text-fill-color:#b9b0cc!important; opacity:1!important; }
+button,button * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:none!important;
+  animation:none!important;
+  background-clip:border-box!important;
+}
+button { background-image:var(--button-fill,linear-gradient(110deg,#7138b9,#3150a9))!important; }
+button.settings-row { background:transparent!important; }
+.card { color:#f7f4ff!important; }
+#singLyrics .lyricline { color:#f4e9c8!important; -webkit-text-fill-color:#f4e9c8!important; background-image:none!important; text-shadow:none!important; }
+#singLyrics .lyricline.current { color:#ffe36e!important; -webkit-text-fill-color:#ffe36e!important; background-image:none!important; }
+@media(max-width:800px){
+  .bottom-nav button { color:#fff!important; -webkit-text-fill-color:#fff!important; }
+  .bottom-nav button.active { background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)!important; }
+}
+
+
+/* Bangla Star: clearer Sing section shortcuts on small Android screens */
+#singView .row:first-of-type{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;margin:14px 0 20px!important}
+#singView .row:first-of-type button{width:100%;min-height:54px;margin:0!important;padding:12px 9px!important;white-space:normal!important;line-height:1.35!important;text-align:center!important}
+#singView>h2,#singView>h3{color:#fff!important;text-shadow:0 1px 2px #080b18!important}
+#singView .muted{color:#e1e7ff!important}
+@media(max-width:360px){#singView .row:first-of-type{grid-template-columns:1fr}}
+
+/* Readability reset: one stable high-contrast palette, no rainbow text effects */
+body{background:linear-gradient(180deg,#171b2d 0%,#20263b 100%)!important;color:#f5f7ff!important;animation:none!important}
+header{background:linear-gradient(110deg,#34245f 0%,#253b68 100%)!important}
+header h1{color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;text-shadow:0 2px 8px #0008!important}
+header .creator-name{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:none!important;text-shadow:0 2px 8px #0008!important}
+header p:not(.creator-name){color:#e1e8ff!important;-webkit-text-fill-color:#e1e8ff!important;background:none!important}
+.card{background:#252d46!important;border:1px solid #465574!important;color:#f5f7ff!important}
+.card h2,.card h3,.songtitle,.artist-name,.section-title{color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;animation:none!important;text-shadow:none!important}
+.songmeta,.muted,.userline,label,.profile-bio,.profile-id{color:#d5def3!important;-webkit-text-fill-color:#d5def3!important;background:none!important;animation:none!important}
+input,textarea,select{background:#111827!important;color:#ffffff!important;border:1px solid #657493!important}
+input::placeholder,textarea::placeholder{color:#aebbd3!important;opacity:1}
+button,button.primary,button.secondary,button.pink,button.danger,.nav button,.nav button.active{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background-image:none!important;animation:none!important;text-shadow:none!important;border:1px solid #7184aa!important}
+button.primary,.nav button.active{background:#3569a8!important}
+button.secondary,.nav button{background:#394663!important}
+button.pink{background:#9b4776!important}
+button.danger{background:#963d50!important}
+.lyrics{background:#101827!important;color:#f7eac2!important}
+.lyricline{background:none!important;color:#e8eaff!important;-webkit-text-fill-color:#e8eaff!important;animation:none!important;text-shadow:none!important}
+#singLyrics .lyricline.current{background:none!important;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important}
+a{color:#8edbff!important}
+.home-welcome{min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.home-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.home-actions button{margin:0}
+
+
+/* Restore the original vivid Bangla Star palette on a black background */
+body{background:#050508!important;color:#fff!important;animation:none!important}
+header{background:linear-gradient(110deg,#8f159b 0%,#5430b8 52%,#087eaa 100%)!important}
+header h1{color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important}
+header .creator-name{color:#fff!important;-webkit-text-fill-color:#fff!important}
+header p:not(.creator-name){color:#e8eaff!important;-webkit-text-fill-color:#e8eaff!important}
+.card{background:linear-gradient(135deg,#30204f 0%,#24234d 100%)!important;border:1px solid #7651ad!important;color:#fff!important}
+.card h2,.card h3,.songtitle,.artist-name,.section-title{color:#ffd166!important;-webkit-text-fill-color:#ffd166!important;background:none!important;animation:none!important}
+.muted,.songmeta,.userline,label,.profile-bio,.profile-id{color:#d8d0ef!important;-webkit-text-fill-color:#d8d0ef!important;background:none!important;animation:none!important}
+input,textarea,select{background:#101020!important;color:#fff!important;border:1px solid #7651ad!important}
+input::placeholder,textarea::placeholder{color:#aaa2c4!important;opacity:1}
+button,button.primary,button.secondary,button.pink,button.danger{color:#fff!important;-webkit-text-fill-color:#fff!important;background-image:none!important;animation:none!important;text-shadow:none!important}
+button.primary{background:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5)!important;border:1px solid #e7a6ff!important}
+button.secondary{background:linear-gradient(110deg,#b72db1,#6650d6,#287bd5)!important;border:1px solid #c8a5ff!important}
+button.pink{background:linear-gradient(110deg,#ed6ca5,#b72db1,#6650d6)!important}
+button.danger{background:#9c394b!important}
+.lyrics{background:#050508!important;color:#fff0c9!important}
+.lyricline{background-image:linear-gradient(100deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:gentleNameShimmer 18s ease-in-out infinite!important}
+#singLyrics .lyricline.current{background-image:linear-gradient(90deg,#ff4fa3,#ffc247,#25c9c3,#a45bff)!important;background-size:100% 100%!important}
+a{color:#65d9ff!important}
+#singView .sing-shortcuts{position:sticky;top:0;z-index:20;background:#17102b;border:1px solid #7651ad;border-radius:14px;padding:10px;margin:10px 0 16px;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+#singView .sing-shortcuts button{width:100%;min-height:48px;margin:0!important;font-size:13px!important}
+.home-welcome{background:linear-gradient(135deg,#30204f,#171b35)!important}
+
+
+/* Restore the original Bangla Star palette: black canvas, distinct vivid lettering */
+body{background:#050508!important;color:#fff!important;animation:none!important}
+header{background:linear-gradient(110deg,#761b9b 0%,#3d328e 52%,#075d83 100%)!important}
+header h1{background:linear-gradient(90deg,#ff4fa3,#ffd166,#65d9ff)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+header .creator-name{background:linear-gradient(90deg,#ff55b8 0%,#ffc45d 35%,#fff078 55%,#65d9ff 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+header p:not(.creator-name){color:#e8edff!important;-webkit-text-fill-color:#e8edff!important;background:none!important}
+.card{background:linear-gradient(135deg,#21152f 0%,#171b35 100%)!important}
+.card h2,.card h3,.songtitle,.artist-name,.section-title,.profile-name,.username,.display-name,.name-label,.member-name,.song-name,#singTitle,#singArtist,.foot,.home-footer{
+background:linear-gradient(90deg,#ff4fa3 0%,#ffad68 24%,#ffe36b 43%,#75e5b2 64%,#62cfff 82%,#b28aff 100%)!important;
+background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 7px rgba(255,125,210,.18)!important;animation:none!important
+}
+.lyrics,.lyricline,#singLyrics .lyricline{
+background-image:linear-gradient(90deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;
+background-size:300% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:gentleNameShimmer 18s ease-in-out infinite!important
+}
+.lyrics{background:#000!important;padding:13px!important}
+button,button.primary,button.secondary,button.pink,button.danger,.nav button,.nav button.active{
+color:#fff!important;-webkit-text-fill-color:#fff!important;background-clip:padding-box!important;-webkit-background-clip:padding-box!important;animation:none!important
+}
+label,.muted,.songmeta,.userline{color:#d4c9ef!important;-webkit-text-fill-color:#d4c9ef!important;background:none!important}
+.status{color:#ffd166!important;-webkit-text-fill-color:#ffd166!important;background:none!important}
+@keyframes gentleNameShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+
+/* Final brand correction: restore large multicolour creator name and home lettering */
+header{background:linear-gradient(110deg,#761b9b 0%,#3d328e 52%,#075d83 100%)!important}
+header h1{
+ font-size:clamp(30px,8vw,42px)!important;font-weight:900!important;line-height:1.2!important;
+ background:linear-gradient(90deg,#ff4fa3 0%,#ff9b62 24%,#ffe36b 48%,#73e5b4 70%,#65cfff 88%,#b28aff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 10px rgba(255,125,210,.2)!important;animation:none!important
+}
+header .creator-name{
+ display:block!important;font-size:clamp(38px,10.5vw,54px)!important;font-weight:900!important;
+ line-height:1.22!important;letter-spacing:.3px!important;margin:10px 0 9px!important;
+ background:linear-gradient(100deg,#ff4fa3 0%,#ffad62 25%,#ffe875 48%,#ff79b8 70%,#b78cff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 12px rgba(255,155,190,.25)!important;animation:none!important
+}
+.home-welcome h2{
+ background:linear-gradient(90deg,#ff4fa3,#ffd166,#70e0b5,#65cfff,#b28aff)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:900!important
+}
+.home-welcome>p{
+ background:linear-gradient(90deg,#ff7eb6 0%,#ffd166 35%,#72e5c4 68%,#83baff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:700!important;
+ line-height:1.7!important
+}
+@media(max-width:600px){
+ header h1{font-size:clamp(28px,7.5vw,34px)!important}
+ header .creator-name{font-size:clamp(36px,10vw,44px)!important;margin:9px 0!important}
+}
+
+
+/* Header title uses the same pink-gold-pink brand gradient as the approved menu/footer name */
+header h1{
+ background:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#ff62b0 100%)!important;
+ background-size:100% 100%!important;background-position:center!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 9px rgba(255,175,110,.22)!important;animation:none!important
+}
+
+/* Login and form fields: readable text and visible typing caret on Android/Chrome */
+input,textarea,select,input[type="email"],input[type="password"],input[type="tel"],input[type="search"],input[type="text"]{
+ background-color:#101020!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+ caret-color:#ffd166!important;border:1px solid #a477d8!important;opacity:1!important;
+}
+input::placeholder,textarea::placeholder{color:#c9bfdc!important;-webkit-text-fill-color:#c9bfdc!important;opacity:1!important}
+input:focus,textarea:focus,select:focus{outline:2px solid #ff6aaf!important;outline-offset:1px!important}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
+ -webkit-text-fill-color:#ffffff!important;caret-color:#ffd166!important;
+ -webkit-box-shadow:0 0 0 1000px #101020 inset!important;box-shadow:0 0 0 1000px #101020 inset!important;
+}
+
+/* Android login: force the email, password and phone entry boxes to remain visible */
+#authCard label{display:block!important;visibility:visible!important;opacity:1!important}
+#authCard input#email,#authCard input#password,#authCard input#phoneNumber{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:50px!important;min-height:50px!important;
+ padding:12px 14px!important;margin:6px 0 14px!important;
+ background:#101020!important;color:#ffffff!important;
+ -webkit-text-fill-color:#ffffff!important;border:2px solid #b18aff!important;
+ border-radius:10px!important;font-size:16px!important;line-height:24px!important;
+}
+#authCard input#email::placeholder,#authCard input#password::placeholder,#authCard input#phoneNumber::placeholder{
+ color:#d8cdea!important;-webkit-text-fill-color:#d8cdea!important;opacity:1!important;
+}
+
+
+/* Final brand-name color correction: Jibon Khan must not render white */
+header .creator-name{
+ background-image:linear-gradient(100deg,#ff4fa3 0%,#ffc45d 28%,#fff078 50%,#ff9a69 72%,#65d9ff 100%)!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 9px rgba(255,175,110,.22)!important;
+ animation:none!important;
+}
+
+/* Home dashboard: real account and release data only; creator footer always uses its own gradient */
+.home-dashboard{min-height:55vh;padding:10px 2px 18px}
+.home-stat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;margin:8px 0 14px;border:1px solid #7651ad;border-radius:15px;background:rgba(30,19,61,.42)}
+.home-stat strong{font-size:30px;color:#ffe08a}.home-stat span{font-size:13px;color:#e8dff7}
+.home-section{padding:14px;margin:12px 0;border:1px solid rgba(177,138,255,.34);border-radius:14px;background:rgba(17,24,44,.22)}
+.home-section h2{font-size:17px;margin:0 0 10px}.home-section p{color:#d7d0e8;font-size:13px;line-height:1.5}.home-list{color:#eee;font-size:13px;line-height:1.7}.home-list:empty:after{content:''}
+.home-member{padding:7px 0;border-bottom:1px solid rgba(177,138,255,.18)}.home-member:last-child{border-bottom:0}
+.home-footer{background-image:linear-gradient(100deg,#ff35a8 0%,#ffb347 30%,#fff078 50%,#39d6d0 72%,#a45cff 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 8px rgba(255,175,110,.25)!important}
+
+/* Colour the remaining plain-white interface lettering with the Bangla Star brand palette */
+.card h2,.card h3,.home-section h2,.settings-heading h2,.settings-group>h3,
+.profile-page h2,.profile-page h3,.profile-id,.profile-bio,
+.nav button,.settings-copy strong,.home-stat span,.home-member,
+#menuView p,.settings-page label,.profile-edit label,
+#trainingView summary,.song summary{
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#65d9ff 76%,#b28aff 100%)!important;
+ background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.home-section p,.home-list,.profile-page .muted,.settings-copy small,
+#trainingView p,.card .muted{
+ color:#e5caff!important;-webkit-text-fill-color:#e5caff!important;
+}
+.nav button.active{ text-shadow:0 0 9px rgba(255,190,100,.45)!important }
+button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
+
+/* Home dashboard small captions and helper text: use the same Bangla Star gradient */
+#discoverView .home-stat strong,
+#discoverView .home-stat span,
+#discoverView .home-section h2,
+#discoverView .home-section p,
+#discoverView .home-list,
+#discoverView .home-list .home-member,
+#discoverView .home-list .home-member strong,
+#discoverView .home-list .home-member span,
+#discoverView .home-dashboard small,
+#discoverView .home-dashboard .muted{
+ background-image:linear-gradient(100deg,#ff6a9f 0%,#ffc45d 28%,#fff078 50%,#65d9ff 76%,#b28aff 100%)!important;
+ background-size:100% 100%!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+#discoverView .home-stat strong{font-size:30px!important}
+#discoverView .home-stat span,#discoverView .home-section p,#discoverView .home-list{font-size:13px!important}
+
+
+/* Compact online member avatars and the signed-in user's menu identity */
+.home-online-list{display:flex;flex-direction:row;align-items:flex-start;gap:12px;overflow-x:auto;padding:7px 2px 12px;scrollbar-width:thin;}
+.home-online-member{flex:0 0 66px;width:66px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.home-online-member .home-avatar-wrap{position:relative;width:48px;height:48px;flex:0 0 48px}.home-online-member img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ffc45d;box-shadow:0 0 10px rgba(177,138,255,.35)}.home-online-member .presence-dot{position:absolute;right:-1px;bottom:0;width:11px;height:11px;border-radius:50%;border:2px solid #17112a;box-sizing:content-box}.home-online-member .presence-dot.online{background:#19d66b;box-shadow:0 0 7px rgba(25,214,107,.65)}.home-online-member .presence-dot.offline{background:#f04455;box-shadow:0 0 5px rgba(240,68,85,.45)}
+.home-online-member strong{font-size:11px;line-height:1.2;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.home-online-member small{font-size:9px;color:#d8c8ff;white-space:nowrap}
+.menu-profile-summary{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0 14px;border:1px solid rgba(177,138,255,.4);border-radius:14px;background:rgba(17,24,44,.35)}
+.menu-profile-summary img{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:50%;border:2px solid #ffc45d}
+.menu-profile-summary div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.menu-profile-summary strong{color:#fff;font-size:15px;overflow-wrap:anywhere}
+.menu-profile-summary small{color:#e5caff;font-size:11px}
+
+/* Large, centered Release review cards */
+#releaseView{width:100%;max-width:760px;margin:14px auto;padding:20px!important;text-align:center}
+#releaseView>h2,#releaseView>p{text-align:center}
+#releaseDraftList{width:100%;display:flex;flex-direction:column;gap:20px}
+#releaseDraftList .release-preview-card{width:100%;padding:22px 16px!important;border:1px solid #b47aff!important;border-radius:20px!important;background:linear-gradient(145deg,#38205e,#20264f 58%,#3b2058)!important;box-shadow:0 8px 24px #09051d88;text-align:center}
+#releaseDraftList .release-preview-card .songhead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;text-align:center}
+#releaseDraftList .release-preview-card .cover{display:block;width:132px;height:132px;max-width:45vw;object-fit:cover;border-radius:18px;border:2px solid #ffd166;box-shadow:0 0 18px #d45cff66}
+#releaseDraftList .release-preview-card .songhead>div{width:100%;text-align:center}
+#releaseDraftList .release-preview-card .songhead strong{display:block;font-size:22px;line-height:1.4;text-align:center}
+#releaseDraftList .release-preview-card .songmeta{font-size:15px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+#releaseDraftList .release-preview-card audio{display:block;width:100%;height:48px;margin:18px auto}
+#releaseDraftList .release-preview-card details{margin:12px 0;padding:12px;border:1px solid #7651ad;border-radius:12px;text-align:center;background:#17132d}
+#releaseDraftList .release-preview-card details summary{font-size:16px;font-weight:700;cursor:pointer;padding:8px}
+#releaseDraftList .release-preview-card .lyrics{max-height:360px;text-align:center;font-size:16px;line-height:1.9}
+#releaseDraftList .release-preview-card button{min-height:44px;margin:10px 5px 0}
+
+</style>
+
+<style id="sing-bottom-navigation-fix">
+/* Keep the main navigation visible while the karaoke stage is open. */
+@media(max-width:800px){
+ #singView:not(.hidden){
+  top:0!important;left:0!important;right:0!important;
+  bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  width:100vw!important;height:auto!important;
+ }
+ #appArea .bottom-nav{z-index:10001!important}
+}
+</style>
+</head>
+<body>
+<header><h1>🎤 Bangla Star Karaoke</h1><p class="creator-name">Jibon Khan</p></header>
+<div class="wrap">
+ <div class="topline hidden"><div class="userline" id="userLine">Not signed in</div></div>
+ <section class="card" id="authCard">
+  <h2>Welcome to Bangla Star Karaoke</h2>
+  <label>Gmail / Email</label><input id="email" type="email" autocomplete="email" placeholder="Enter your Gmail address">
+  <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Create or enter password (6+ characters)">
+  <div class="row"><button class="primary" id="loginBtn">Log in</button><button class="secondary" id="signupBtn">Create account</button></div>
+  <button type="button" class="secondary" id="forgotPasswordBtn">Forgot password?</button>
+  <section id="passwordRecoveryPanel" class="card hidden" style="margin-top:12px"><h3>Set a new password</h3><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Enter new password (6+ characters)"><label>Confirm new password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter the new password again"><button type="button" class="primary" id="saveNewPasswordBtn">Save new password</button><div class="status" id="passwordRecoveryStatus"></div></section>
+  <label>Mobile number</label><input id="phoneNumber" type="tel" autocomplete="tel" placeholder="Example: +9665XXXXXXXX">
+  <button class="secondary" id="phoneLoginBtn">Continue with mobile number</button>
+  <label>Or continue with</label>
+  <button class="secondary" id="facebookLoginBtn">Continue with Facebook</button>
+  <button class="secondary" id="googleLoginBtn">Continue with Google</button>
+  <p class="muted">Google, Facebook and mobile sign-in need to be enabled in Bangla Star's secure sign-in settings. Email login is available when your account is registered.</p>
+  <div class="status" id="authStatus"></div>
+ </section>
+ <div id="appArea" class="hidden">
+  <nav class="nav bottom-nav" aria-label="Main navigation"><button class="active" data-view="discover"><span class="nav-icon">⌂</span><span data-i18n="home">Home</span></button><button data-view="sing"><span class="nav-icon">♫</span><span data-i18n="sing">Sing</span></button><button data-view="menu"><span class="nav-icon">☰</span><span data-i18n="menu">Menu</span></button><button data-view="messages"><span class="nav-icon">✉</span><span data-i18n="messages">Messages</span></button><button data-view="notice"><span class="nav-icon">♢</span><span data-i18n="notice">Notice</span></button><button data-view="profile"><span class="nav-icon">♙</span><span data-i18n="me">Me</span></button></nav>
+  <section id="menuView" class="card hidden"><h2>☰ Menu / মেনু</h2><div class="menu-profile-summary"><img id="menuProfileAvatar" alt="My profile picture" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E"><div><strong id="menuProfileName">My Profile</strong></div></div><p class="muted">গান খোঁজা, আপলোড, রিলিজ এবং সব সেটিংস এখানে পাবেন।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="settings">⚙️ সেটিংস</button><button type="button" class="primary" data-open-view="mysongs">🔎 গান খুঁজুন</button><button type="button" class="primary" data-open-view="upload">🚀 আপলোড রিলিজ</button><button type="button" class="secondary" data-open-view="lyrics">📝 লিরিক্স আপলোড</button><button type="button" class="secondary" data-open-view="mysongs">🎵 আমার গান</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button><button type="button" class="secondary" data-open-view="room">◉ রুম</button><button type="button" class="secondary" data-open-view="notice">♢ নোটিশ</button><button type="button" class="secondary" data-open-view="training">❔ সহায়তা ও নির্দেশিকা</button></div></section>
+  <section id="roomView" class="card hidden"><h2>Room</h2><p class="muted">Room feature is being connected.</p></section>
+  <section id="messagesView" class="card hidden support-page">
+ <h2>🎧 অভিযোগ ও সহায়তা কেন্দ্র</h2><p class="muted">আপনার অভিযোগ শুধু আপনি এবং অ্যাপের মালিক দেখতে পারবেন। মালিকের উত্তর এখানেই ব্যক্তিগতভাবে পাবেন।</p>
+ <div id="supportMemberForm" class="support-compose"><label for="supportSubject">অভিযোগের বিষয়</label><input id="supportSubject" maxlength="160" placeholder="যেমন: গান আপলোড হচ্ছে না"><label for="supportMessage">সমস্যার বিস্তারিত লিখুন</label><textarea id="supportMessage" maxlength="5000" rows="5" placeholder="কী সমস্যা হচ্ছে লিখুন..."></textarea><label for="supportVoice">ভয়েস নোট (ঐচ্ছিক)</label><input id="supportVoice" type="file" accept="audio/*" capture="user"><button type="button" class="primary" id="supportSubmitBtn">অভিযোগ পাঠান</button><div class="status" id="supportSubmitStatus"></div></div>
+ <div id="supportOwnerNotice" class="hidden"><h3>মালিকের ইনবক্স</h3><p class="muted">এখানে সব সদস্যের ব্যক্তিগত অভিযোগ দেখা যাবে। অন্য সদস্যরা এই তালিকা দেখতে পারবেন না।</p></div>
+ <h3 id="supportListHeading">আমার অভিযোগ ও উত্তর</h3><div id="supportTicketList"><p class="muted">লোড হচ্ছে…</p></div>
+</section>
+  <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
+  <section id="discoverView" class="home-welcome" aria-label="Bangla Star Karaoke Home">
+    <div class="home-dashboard">
+     <div class="home-stat"><strong id="homeMemberCount">—</strong><span>মোট সদস্য</span></div>
+     <section class="home-section"><h2>🟢 এখন অনলাইনে আছেন</h2><div id="homeMemberList" class="home-online-list"><span class="muted">অনলাইন সদস্য লোড হচ্ছে…</span></div></section>
+     <section class="home-section"><h2>🔎 সদস্য খুঁজুন</h2><p>সদস্যের বর্তমান প্রোফাইল নাম লিখে খুঁজুন।</p><input id="memberSearchInput" type="search" maxlength="60" placeholder="সদস্যের নাম লিখুন"><div id="memberSearchResults" class="home-list"><p class="muted">নাম লিখলে সদস্যের প্রোফাইল দেখাবে।</p></div></section>
+     <section class="home-section"><h2>🎵 প্রকাশিত গান</h2><div id="homeReleasedSongs" class="home-list"></div></section>
+     <section class="home-section"><h2>❔ অ্যাপ ব্যবহারের গাইড</h2><p>অ্যাকাউন্ট, গান খোঁজা, আপলোড, রিলিজ ও রেকর্ডিং শেখার নির্দেশিকা।</p><button type="button" class="secondary" data-open-view="training">গাইড দেখুন</button></section>
+    </div>
+   </section>
+  <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
+  <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">গানের নাম, শিল্পী বা Lyrics ID দিয়ে নিজের ও অন্যদের প্রকাশিত গান/Lyrics খুঁজুন।</p><input id="mySongSearch" type="search" placeholder="গানের নাম, শিল্পী বা Lyrics ID লিখুন"><div id="mySongList"><p class="muted">গান ও Lyrics লোড হচ্ছে…</p></div><button type="button" class="secondary" data-open-view="lyrics">📝 নতুন Lyrics আপলোড</button></section>
+<section id="lyricsView" class="card hidden"><h2>🎧 অটোমেটিক গান প্রস্তুত (Lyrics Upload)</h2><p class="muted">অডিও/ভিডিও ফাইল থেকে গানের Lyrics, লাইনভিত্তিক টাইমিং এবং মূল কণ্ঠ বাদ দিয়ে Instrumental Music প্রস্তুতের জন্য এই অংশ। প্রস্তুত Music গানের নাম অনুযায়ী ডাউনলোড করে ফোনের Files/Downloads ফোল্ডারে রাখা যাবে; পরে আপলোড রিলিজে নির্বাচন করবেন।</p><label>গানের নাম</label><input id="autoSongTitle" maxlength="160" placeholder="গানের নাম লিখুন"><label>অডিও অথবা ভিডিও ফাইল নির্বাচন করুন</label><input id="autoSongFile" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.mp4,.webm,.mov"><label>YouTube লিংক (ঐচ্ছিক; সব লিংক প্রক্রিয়া করা যাবে না)</label><input id="autoSongUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."><p id="autoSongFileInfo" class="muted">ফাইল নির্বাচন করলে তার নাম এখানে দেখাবে।</p><button type="button" class="primary" id="prepareAutoSongBtn">✨ Lyrics ও Instrumental Music তৈরি করুন</button><div class="status" id="autoSongStatus"></div><div id="autoSongResult" class="hidden"><h3>প্রস্তুত ফলাফল</h3><label>তৈরি Lyrics</label><textarea id="autoSongLyrics" rows="8" placeholder="AI তৈরি Lyrics এখানে আসবে"></textarea><label>Instrumental Music</label><audio id="autoSongAudio" controls class="hidden" style="width:100%"></audio><button type="button" class="secondary" id="downloadAutoSongBtn" disabled>গানের নাম দিয়ে Music ডাউনলোড করুন</button><button type="button" class="primary" id="sendAutoSongToUpload" disabled>আপলোড রিলিজে পাঠান</button></div><hr><h3>📝 হাতে Lyrics আপলোড</h3><p class="muted">অটোমেটিক প্রসেসিং ছাড়াও নিজের লেখা বা প্রস্তুত Lyrics এখানে সংরক্ষণ করতে পারবেন।</p><label>গানের নাম</label><input id="lyTitle" maxlength="160" placeholder="গানের নাম লিখুন"><label>শিল্পীর নাম</label><input id="lyArtist" maxlength="120" placeholder="শিল্পীর নাম লিখুন"><label>Lyrics (প্রতি লাইনে একটি লাইন)</label><textarea id="lyText" maxlength="30000" rows="10" placeholder="এখানে সম্পূর্ণ Lyrics লিখুন বা পেস্ট করুন"></textarea><label><input id="lyRights" type="checkbox" style="width:auto;margin-right:7px"> Lyrics আমার নিজের লেখা, অথবা প্রকাশ ও ব্যবহারের অনুমতি আছে।</label><button type="button" class="primary" id="saveLyricsBtn">Lyrics আপলোড করুন</button><div class="status" id="lyricsStatus"></div><p class="muted">আপলোডের পর Lyrics ID দেখাবে। My Songs-এ নাম বা ID দিয়ে খুঁজে পাবেন।</p><button type="button" class="secondary" data-open-view="mysongs">🔎 My Songs-এ খুঁজুন</button></section>
+  <section id="uploadView" class="card hidden">
+   <h2>⬆️ আপলোড রিলিজ</h2>
+   <p class="muted">এখানে গানের নাম, শিল্পীর তথ্য, অডিও ও লিরিক্স দিয়ে একবারেই গান প্রকাশ করুন।</p>
+   <label>১. গানের নাম</label><input id="upTitle" placeholder="এখানে গানের নাম লিখুন">
+   <label>২. শিল্পীর নাম</label><input id="upArtist" placeholder="এখানে শিল্পীর নাম লিখুন"><p class="muted">আপনার অ্যাকাউন্টের নাম নিজে থেকেই আসবে। চাইলে পরিবর্তন করতে পারবেন।</p>
+   <label>৩. শিল্পীর ছবি (Artist Photo)</label><input id="artistPhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="শিল্পীর ছবি নির্বাচন করুন"><p class="muted">এখানে শিল্পীর ছবি নির্বাচন করুন।</p><div id="artistPhotoPreview" class="photo-preview hidden"><img id="artistPhotoPreviewImg" alt="Artist photo preview"><span>শিল্পীর ছবি নির্বাচন করা হয়েছে</span></div>
+   <label>গানের মিউজিক ফাইল নির্বাচন করুন</label><input id="audioFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.opus,.flac"><div id="audioPreviewBox" class="hidden"><p class="muted">আপলোডের আগে নির্বাচিত মিউজিক শুনে পরীক্ষা করুন:</p><audio id="uploadAudioPreview" controls style="width:100%"></audio></div>
+   <label>গানের কথা</label><button type="button" class="secondary smallbtn expand-editor" data-editor="lyrics">⛶ বড় পর্দায় গানের কথা লিখুন</button><textarea id="lyrics" placeholder="Paste your song lyrics here"></textarea>
+   <label>গানের সঙ্গে লিরিক্স মিলান</label><button type="button" class="secondary smallbtn expand-editor" data-editor="timedLyrics">⛶ Timing editor বড় করে খুলুন</button><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="startLyricTiming">▶ মিউজিক চালিয়ে মিলানো শুরু</button><button type="button" class="secondary" id="markLyricLine">● এই লাইন শুরু</button><button type="button" class="secondary" id="undoLyricMark">↶ আগের লাইন বাদ</button></div><p class="muted" id="lyricTimingStatus">প্রথমে Lyrics ঘরে প্রতি লাইনে একটি করে লাইন লিখুন। তারপর মিউজিক চালিয়ে লাইন শুরু হলেই “এই লাইন শুরু” চাপুন।</p><textarea id="timedLyrics" placeholder="00:05|প্রথম গানের লাইন&#10;00:12|দ্বিতীয় গানের লাইন"></textarea><p class="muted">মিলানো সময় নিজে থেকে বসবে। দরকার হলে পরে সময় সম্পাদনা করতে পারবেন।</p>
+   <label><input id="rights" type="checkbox" style="width:auto;margin-right:7px"> এই অডিওটি আমার নিজের, অথবা প্রকাশের অনুমতি রয়েছে।</label>
+   <button class="primary" id="saveUploadBtn">⬆️ আপলোড রিলিজ</button><div class="status" id="uploadStatus"></div>
+  </section>
+  
+   <section id="memberProfileView" class="card hidden profile-page"><button type="button" class="secondary" data-open-view="discover">← ফিরে যান</button><div class="profile-hero"><div class="profile-avatar-wrap"><img id="memberProfileAvatar" class="profile-avatar" alt="Member profile picture"></div><h2 id="memberProfileName">Member profile</h2><p id="memberProfileBio" class="profile-bio"></p><div class="profile-stats"><button type="button" class="secondary" id="memberFollowersButton">Followers: 0</button><button type="button" class="secondary" id="memberFollowingButton">Following: 0</button></div><button type="button" class="primary" id="memberFollowButton">Follow</button><div class="status" id="memberProfileStatus"></div></div><div class="profile-edit"><h3 id="memberRelationHeading">Connections</h3><div id="memberRelationList" class="home-list"></div></div></section>
+   <section id="profileView" class="card hidden profile-page">
+   <div class="row" style="justify-content:flex-end;gap:8px;margin-bottom:10px"><button type="button" class="secondary" data-open-view="settings">⚙️ Settings / সেটিংস</button></div>
+   <div class="profile-hero">
+    <div class="profile-avatar-wrap"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233b285e'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%23c6b6e8'/%3E%3Cpath d='M25 200c4-48 32-75 75-75s71 27 75 75' fill='%23c6b6e8'/%3E%3C/svg%3E"></div>
+    <h2 id="profileDisplayName">My Singer Profile</h2>
+    <p id="profilePrivateId" class="profile-id" aria-label="Your private Bangla Star ID"></p>
+    <div class="profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div>
+    <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
+   </div>
+   <div class="profile-edit">
+    <h3>Edit profile</h3>
+    <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
+    <div class="avatar-adjust"><strong>Adjust your photo</strong><div class="profile-avatar-wrap"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>Move the slider to zoom in or zoom out before saving.</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo"><p id="profileZoomValue">Zoom: 124%</p></div>
+    <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
+    <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
+    <button class="primary" id="saveProfileBtn">Save profile</button>
+    <div class="status" id="profileStatus"></div>
+   </div>
+  </section>
+  <section id="settingsView" class="card hidden settings-page">
+    <div class="settings-heading"><h2>Settings</h2></div>
+    <div class="settings-group language-settings"><h3 data-i18n="languageHeading">Language</h3><label for="languageSelect" data-i18n="chooseLanguage">Choose app language</label><select id="languageSelect" aria-label="Choose app language"><option value="en">English</option><option value="bn">বাংলা</option></select><p class="muted" data-i18n="languageHelp">Choose one language for the entire app.</p></div>
+    <div class="settings-group"><h3>Personal Info</h3>
+     <button class="settings-row" type="button" data-settings-action="profile"><span class="settings-icon">👤</span><span class="settings-copy"><strong>Edit Profile</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-group"><h3>Account</h3>
+     <button class="settings-row" type="button" data-settings-action="security"><span class="settings-icon">🔒</span><span class="settings-copy"><strong>Account Security</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="privacy"><span class="settings-icon">🛡️</span><span class="settings-copy"><strong>Account Privacy</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="blocked"><span class="settings-icon">🚫</span><span class="settings-copy"><strong>Blocked List</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="permissions"><span class="settings-icon">🔐</span><span class="settings-copy"><strong>Change Data Permissions</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="parental"><span class="settings-icon">👪</span><span class="settings-copy"><strong>Parental Control</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-group"><h3>Asset</h3>
+     <button class="settings-row" type="button" data-settings-action="noble"><span class="settings-icon">💎</span><span class="settings-copy"><strong>Noble</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="vip"><span class="settings-icon">👑</span><span class="settings-copy"><strong>VIP</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="recharge"><span class="settings-icon">💳</span><span class="settings-copy"><strong>Recharge</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="invite"><span class="settings-icon">🎁</span><span class="settings-copy"><strong>Friend Invitation Code</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    
+     <div class="settings-group"><h3>General</h3>
+     <button class="settings-row" type="button" data-settings-action="notifications"><span class="settings-icon">🔔</span><span class="settings-copy"><strong>Notification</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="messages"><span class="settings-icon">✉️</span><span class="settings-copy"><strong>Messages</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="general"><span class="settings-icon">⚙️</span><span class="settings-copy"><strong>General Settings</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="autoplay"><span class="settings-icon">▶️</span><span class="settings-copy"><strong>Autoplay Settings</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="cache"><span class="settings-icon">🧹</span><span class="settings-copy"><strong>Clear Cache</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="network"><span class="settings-icon">📶</span><span class="settings-copy"><strong>Network Diagnosis</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-group"><h3>About</h3>
+     <button class="settings-row" type="button" data-settings-action="support"><span class="settings-icon">🎧</span><span class="settings-copy"><strong>Customer Service Center</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="about"><span class="settings-icon">🎤</span><span class="settings-copy"><strong>About Bangla Star</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-logout">
+     <button class="secondary" type="button" data-settings-action="switch">Switch Account</button>
+     <button class="danger" id="logoutBtn">Log out</button>
+    </div>
+    <div class="foot" style="text-align:center">Bangla Star Karaoke • Jibon Khan</div>
+   </section>
+   <section id="trainingView" class="card hidden">
+   <h2>Bangla Star Help & Training</h2>
+   <p class="muted">Simple step-by-step guides to help every singer use Bangla Star.</p>
+   <details class="song" open><summary><strong>1. Create an account and sign in</strong></summary><p>Choose Continue with Google to use your Gmail/Google account, or use Log in with email if you already created an email-and-password account. Google sign-in works only after its secure provider is enabled for Bangla Star.</p></details>
+   <details class="song"><summary><strong>2. Find and listen to songs</strong></summary><p>Open Discover. Browse released songs and press Play on a song to listen. Press Sing this song to open the karaoke screen.</p></details>
+   <details class="song"><summary><strong>3. Upload and release your own song</strong></summary><p>Open Upload & Release. Enter the song title and artist name, choose your music file, add lyrics, and optionally add an artist photo. Preview your music, confirm you own it or have permission to publish it, then press Publish / Release song.</p></details>
+   <details class="song"><summary><strong>4. Add timed lyrics</strong></summary><p>Enter one line per row using minutes:seconds, a vertical bar, then the lyric. Example: 00:05|First lyric line. Times must increase from top to bottom.</p></details>
+   <details class="song"><summary><strong>5. Record and review your singing</strong></summary><p>Open a song and press Play. Allow microphone access when Chrome asks. Sing with the music, then press Stop. Listen to the test recording and download it if you like. The current test recording is not automatically published.</p></details>
+   <details class="song"><summary><strong>6. If the microphone does not work</strong></summary><p>If Bangla Star is open in Chrome: Android Settings → Apps → Chrome → Permissions → Microphone → Allow. If it is open inside the installed Bangla Star APK: Android Settings → Apps → Bangla Star → Permissions → Microphone → Allow. Then close and reopen Bangla Star. If permission is already allowed, close other apps using the microphone and try again. Test once with wired headphones or the phone microphone before testing Bluetooth.</p></details>
+   <details class="song"><summary><strong>7. Owner control and secure administration</strong></summary><p>Owner-only actions such as managing members, approving or removing releases, handling reports, changing app settings, and viewing statistics must be protected by server-side admin permissions. These controls are not yet activated; this page does not pretend that a public browser button is secure administration. Keep your GitHub and Supabase accounts, recovery email, and two-step verification under your own control. Never share passwords or verification codes.</p></details>
+   <details class="song"><summary><strong>8. Features still being built</strong></summary><p>Separate Solo and Duet collaboration, singer IDs and Follow, full profiles, notifications, rewards, language settings, and the secure Owner Control Center still need implementation and backend setup. Do not assume these are available until they appear and are tested in the app.</p></details>
+   <div class="card"><h3>Bangla Star Karaoke • Jibon Khan</h3><p class="muted">Need help? First note the screen name and the exact error message. Never share your password, verification code, or private login link with anyone.</p></div>
+  </section>
+  <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>🎤 Sing — গান বিভাগ</h2><p class="muted">গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="upload">⬆️ আপলোড রিলিজ</button><button type="button" class="primary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button></div><h3>রেকর্ডিং স্টুডিও</h3><p class="muted">My Songs থেকে গান সার্চ করে একটি গান বেছে নিন, তারপর মিউজিক ও লিরিক্সের সঙ্গে গাইতে পারবেন।</p><div id="singEmpty" class="empty">My Songs থেকে আগে একটি গান বেছে নিন।</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
+ </div>
+ <div class="foot home-footer">Bangla Star Karaoke • Jibon Khan</div>
+
+</div>
+<script>
+const SUPABASE_URL = "https://wziljjpoztbdjryxksjc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eH7CHykaJ5kjnn-lnnuM7A_j1mXHiyM";
+const BUCKET = "songs";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+let currentUser=null, selectedSong=null, mediaRecorder=null, recordedChunks=[], micStream=null, audioContext=null, musicSource=null, mixedStream=null, micSource=null, musicGain=null, micRecordGain=null, micRecordDelay=null, micHighPass=null, micCompressor=null;
+function say(id,msg){$(id).textContent=msg}
+const LANGUAGE_TEXT={en:{home:"Home",sing:"Sing",menu:"Menu",messages:"Messages",notice:"Notice",me:"Me",languageHeading:"Language",chooseLanguage:"Choose app language",languageHelp:"Choose one language for the entire app.",welcome:"Welcome to Bangla Star Karaoke",welcomeText:"Welcome to your music stage. Open Sing, then search for songs in My Songs.",goSing:"♫ Go to Sing",myProfile:"♙ My Profile",mySongs:"My Songs",mySongsHelp:"Find your uploaded and released songs here. Search and sing directly.",searchSongs:"Search songs by title or artist",upload:"⬆️ Upload & Release",favorites:"♥ Favorites",singHeading:"🎤 Sing",singHelp:"Find songs, upload your own music and record here.",recordingStudio:"Recording Studio",chooseSong:"Choose a song from My Songs to begin."},bn:{home:"হোম",sing:"গান",menu:"মেনু",messages:"বার্তা",notice:"নোটিশ",me:"প্রোফাইল",languageHeading:"ভাষা",chooseLanguage:"অ্যাপের ভাষা নির্বাচন করুন",languageHelp:"পুরো অ্যাপের জন্য একটি ভাষা বেছে নিন।",welcome:"বাংলা স্টার কারাওকেতে স্বাগতম",welcomeText:"আপনার গানের মঞ্চে স্বাগতম। গান খুঁজতে গান বিভাগে যান, তারপর আমার গানে সার্চ করুন।",goSing:"♫ গান বিভাগে যান",myProfile:"♙ আমার প্রোফাইল",mySongs:"আমার গান",mySongsHelp:"আপনার আপলোড ও প্রকাশিত গান এখানে পাবেন। সার্চ করে সরাসরি গাইতে পারবেন।",searchSongs:"গানের নাম বা শিল্পীর নামে খুঁজুন",upload:"⬆️ আপলোড ও প্রকাশ",favorites:"♥ পছন্দের গান",singHeading:"🎤 গান",singHelp:"গান খুঁজুন, নিজের গান আপলোড করুন এবং রেকর্ড করুন।",recordingStudio:"রেকর্ডিং স্টুডিও",chooseSong:"শুরু করতে আমার গান থেকে একটি গান বেছে নিন।"}};
+const BN_TO_EN={
+"☰ Menu / মেনু":"☰ Menu","গান খোঁজা, আপলোড, রিলিজ এবং সব সেটিংস এখানে পাবেন।":"Find songs, upload and release music, and manage settings here.","⚙️ সেটিংস":"⚙️ Settings","🔎 গান খুঁজুন":"🔎 Find Songs","🚀 আপলোড রিলিজ":"🚀 Upload & Release","📝 লিরিক্স আপলোড":"📝 Upload Lyrics","🎵 আমার গান":"🎵 My Songs","♥ পছন্দের গান":"♥ Favorites","◉ রুম":"◉ Rooms","♢ নোটিশ":"♢ Notices","❔ সহায়তা ও নির্দেশিকা":"❔ Help & Guide","🎧 অভিযোগ ও সহায়তা কেন্দ্র":"🎧 Support Center","আপনার অভিযোগ শুধু আপনি এবং অ্যাপের মালিক দেখতে পারবেন। মালিকের উত্তর এখানেই ব্যক্তিগতভাবে পাবেন।":"Only you and the app owner can see your support requests. You will receive private replies here.","অভিযোগের বিষয়":"Subject","যেমন: গান আপলোড হচ্ছে না":"Example: Song upload is not working","সমস্যার বিস্তারিত লিখুন":"Describe the problem","কী সমস্যা হচ্ছে লিখুন...":"Describe what happened...","ভয়েস নোট (ঐচ্ছিক)":"Voice note (optional)","অভিযোগ পাঠান":"Send request","মালিকের ইনবক্স":"Owner inbox","এখানে সব সদস্যের ব্যক্তিগত অভিযোগ দেখা যাবে। অন্য সদস্যরা এই তালিকা দেখতে পারবেন না।":"Private requests from members appear here. Other members cannot see this list.","আমার অভিযোগ ও উত্তর":"My requests and replies","লোড হচ্ছে…":"Loading…","মোট সদস্য":"Total members","🟢 এখন অনলাইনে আছেন":"🟢 Online now","অনলাইন সদস্য লোড হচ্ছে…":"Loading online members…","🔎 সদস্য খুঁজুন":"🔎 Find members","সদস্যের বর্তমান প্রোফাইল নাম লিখে খুঁজুন।":"Search using a member's current profile name.","সদস্যের নাম লিখুন":"Enter a member name","নাম লিখলে সদস্যের প্রোফাইল দেখাবে।":"Enter a name to find a member profile.","🎵 প্রকাশিত গান":"🎵 Released songs","❔ অ্যাপ ব্যবহারের গাইড":"❔ App guide","অ্যাকাউন্ট, গান খোঁজা, আপলোড, রিলিজ ও রেকর্ডিং শেখার নির্দেশিকা।":"Guides for accounts, finding songs, uploads, releases and recording.","গাইড দেখুন":"View guide","গানের নাম, শিল্পী বা Lyrics ID দিয়ে নিজের ও অন্যদের প্রকাশিত গান/Lyrics খুঁজুন।":"Find your and other members' released songs or lyrics by title, artist or Lyrics ID.","গানের নাম, শিল্পী বা Lyrics ID লিখুন":"Enter song title, artist or Lyrics ID","গান ও Lyrics লোড হচ্ছে…":"Loading songs and lyrics…","📝 নতুন Lyrics আপলোড":"📝 Upload new lyrics","🎧 অটোমেটিক গান প্রস্তুত (Lyrics Upload)":"🎧 Automatic song preparation (Lyrics upload)","গানের নাম":"Song title","গানের নাম লিখুন":"Enter song title","অডিও অথবা ভিডিও ফাইল নির্বাচন করুন":"Choose an audio or video file","ফাইল নির্বাচন করলে তার নাম এখানে দেখাবে।":"The selected file name will appear here.","✨ Lyrics ও Instrumental Music তৈরি করুন":"✨ Create lyrics and instrumental music","প্রস্তুত ফলাফল":"Generated result","তৈরি Lyrics":"Generated lyrics","AI তৈরি Lyrics এখানে আসবে":"AI-generated lyrics will appear here","গানের নাম দিয়ে Music ডাউনলোড করুন":"Download music using the song title","আপলোড রিলিজে পাঠান":"Continue to Upload & Release","📝 হাতে Lyrics আপলোড":"📝 Upload lyrics manually","শিল্পীর নাম":"Artist name","শিল্পীর নাম লিখুন":"Enter artist name","Lyrics (প্রতি লাইনে একটি লাইন)":"Lyrics (one line per row)","এখানে সম্পূর্ণ Lyrics লিখুন বা পেস্ট করুন":"Write or paste the complete lyrics here","Lyrics আমার নিজের লেখা, অথবা প্রকাশ ও ব্যবহারের অনুমতি আছে।":"These lyrics are my own work or I have permission to publish and use them.","Lyrics আপলোড করুন":"Upload lyrics","আপলোডের পর Lyrics ID দেখাবে। My Songs-এ নাম বা ID দিয়ে খুঁজে পাবেন।":"A Lyrics ID will appear after upload. Find it in My Songs by title or ID.","🔎 My Songs-এ খুঁজুন":"🔎 Search My Songs","⬆️ আপলোড রিলিজ":"⬆️ Upload & Release","এখানে গানের নাম, শিল্পীর তথ্য, অডিও ও লিরিক্স দিয়ে একবারেই গান প্রকাশ করুন।":"Publish a song in one step with its title, artist details, audio and lyrics.","১. গানের নাম":"1. Song title","এখানে গানের নাম লিখুন":"Enter the song title here","২. শিল্পীর নাম":"2. Artist name","এখানে শিল্পীর নাম লিখুন":"Enter the artist name here","আপনার অ্যাকাউন্টের নাম নিজে থেকেই আসবে। চাইলে পরিবর্তন করতে পারবেন।":"Your account name will be filled in automatically. You can change it.","৩. শিল্পীর ছবি (Artist Photo)":"3. Artist photo","শিল্পীর ছবি নির্বাচন করুন":"Choose artist photo","এখানে শিল্পীর ছবি নির্বাচন করুন।":"Choose an artist photo here.","শিল্পীর ছবি নির্বাচন করা হয়েছে":"Artist photo selected","গানের মিউজিক ফাইল নির্বাচন করুন":"Choose song audio file","আপলোডের আগে নির্বাচিত মিউজিক শুনে পরীক্ষা করুন:":"Preview the selected music before uploading:","গানের কথা":"Lyrics","⛶ বড় পর্দায় গানের কথা লিখুন":"⛶ Write lyrics in full screen","গানের সঙ্গে লিরিক্স মিলান":"Sync lyrics with the song","⛶ Timing editor বড় করে খুলুন":"⛶ Open timing editor","▶ মিউজিক চালিয়ে মিলানো শুরু":"▶ Play music and start syncing","● এই লাইন শুরু":"● Mark line start","↶ আগের লাইন বাদ":"↶ Remove previous line","প্রথমে Lyrics ঘরে প্রতি লাইনে একটি করে লাইন লিখুন। তারপর মিউজিক চালিয়ে লাইন শুরু হলেই “এই লাইন শুরু” চাপুন।":"First enter one lyric line per row. Play the music and tap “Mark line start” when each line begins.","মিলানো সময় নিজে থেকে বসবে। দরকার হলে পরে সময় সম্পাদনা করতে পারবেন।":"Timing is added automatically. You can edit it later if needed.","এই অডিওটি আমার নিজের, অথবা প্রকাশের অনুমতি রয়েছে।":"This audio is mine or I have permission to publish it.","← ফিরে যান":"← Go back","⚙️ Settings / সেটিংস":"⚙️ Settings","🎤 Sing — গান বিভাগ":"🎤 Sing","গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।":"Find songs, upload your music and record here.","রেকর্ডিং স্টুডিও":"Recording Studio","My Songs থেকে গান সার্চ করে একটি গান বেছে নিন, তারপর মিউজিক ও লিরিক্সের সঙ্গে গাইতে পারবেন।":"Search My Songs and choose a song, then sing with its music and lyrics.","My Songs থেকে আগে একটি গান বেছে নিন।":"Choose a song from My Songs first.","⬆️ গান আপলোড করুন":"⬆️ Upload & Release","🚀 গান প্রকাশ করুন":"🚀 Upload & Release","হোম":"Home","গান":"Sing","রুম":"Rooms","মেসেজ":"Messages","নোটিশ":"Notices","আমি":"Me","বাংলা স্টার কারাওকেতে স্বাগতম":"Welcome to Bangla Star Karaoke","আপনার গানের মঞ্চে স্বাগতম। গান খুঁজতে গান বিভাগে যান, তারপর My Songs-এ সার্চ করুন।":"Welcome to your music stage. Open Sing, then search in My Songs.","♫ গান বিভাগে যান":"♫ Go to Sing","♙ আমার প্রোফাইল":"♙ My Profile","আমার গান":"My Songs","আপনার আপলোড ও প্রকাশিত গান এখানে পাবেন। সার্চ করে সরাসরি গাইতে পারবেন।":"Find your uploaded and released songs here. Search and sing directly.","গানের নাম বা শিল্পীর নামে খুঁজুন":"Search by song title or artist","⬆️ গান আপলোড":"⬆️ Upload & Release","🚀 গান প্রকাশ":"🚀 Upload & Release","🎤 গান":"🎤 Sing","গান খুঁজুন, নিজের গান আপলোড করুন এবং রেকর্ড করুন।":"Find songs, upload your own music and record here.","শুরু করতে My Songs থেকে একটি গান বেছে নিন.":"Choose a song from My Songs to begin.","গান বিভাগ":"Sing","অভিযোগ লোড হচ্ছে…":"Loading requests…","সদস্যদের অভিযোগ":"Member requests","আমার অভিযোগ ও মালিকের উত্তর":"My requests and owner replies","এখনো কোনো অভিযোগ জমা হয়নি।":"No requests have been submitted yet.","নতুন":"New","দেখা হচ্ছে":"In review","সমাধান হয়েছে":"Resolved","সদস্য ID:":"Member ID:","অবস্থা:":"Status:","মালিকের উত্তর":"Owner reply","সদস্যকে ব্যক্তিগত উত্তর লিখুন…":"Write a private reply to the member…","ব্যক্তিগত উত্তর পাঠান":"Send private reply","পাঠানো হচ্ছে…":"Sending…","১৫ MB-এর মধ্যে অডিও ফাইল দিন।":"Choose an audio file under 15 MB.","ব্যক্তিগত উত্তর পাঠানো হয়েছে।":"Private reply sent.","পাঠানো যায়নি:":"Could not send:","আবার চেষ্টা করুন":"Try again","সাপোর্ট ডেটা লোড হয়নি:":"Support data did not load:","প্রথমে লগইন করুন।":"Please log in first.","বিষয় ও বিস্তারিত লিখুন।":"Enter a subject and details.","১৫ MB-এর মধ্যে অডিও ফাইল নির্বাচন করুন।":"Choose an audio file under 15 MB.","অভিযোগ পাঠানো হচ্ছে…":"Sending request…","অভিযোগ পাঠানো হয়েছে। মালিকের উত্তর এখানে পাবেন।":"Request sent. You will receive the owner's reply here.","শিল্পীর ছবির জন্য একটি ছবি নির্বাচন করুন।":"Choose an image for the artist photo.","✓ সম্পন্ন":"✓ Done","লাইন মিলানো হয়েছে।":"Line synced.","আগে মিউজিক ফাইল যোগ করুন।":"Add a music file first.","মিউজিক চলছে। প্রতিটি লাইন গাওয়া শুরু হলেই “এই লাইন শুরু” চাপুন।":"Music is playing. Tap “Mark line start” when each lyric line begins.","মিউজিক চালু করতে প্লে বোতাম চাপুন।":"Press Play to start the music.","আগে গানের কথা ঘরে প্রতি লাইনে একটি করে লাইন লিখুন।":"Enter one lyric line per row first.","সব লাইন মিলানো হয়েছে। দরকার হলে আগের লাইন বাদ দিয়ে আবার মিলান।":"All lines are synced. Remove the previous line and retry if needed.","পরের লাইনের সময় আগের লাইনের চেয়ে পরে হতে হবে।":"The next line's time must be later than the previous line.","গানের কথার সময়ের লাইনে":"On the lyric timing line","সঠিক নয়। 00:05|গানের লাইন এই ফরম্যাটে লিখুন।":"is invalid. Use this format: 00:05|Lyric line.","প্রতিটি লাইনের সময় আগের লাইনের চেয়ে বেশি হতে হবে।":"Each line's time must be later than the previous line.","সঠিক অডিও ফাইল নির্বাচন করুন।":"Choose a valid audio file.","মিউজিক নির্বাচন করা হয়েছে। প্রকাশের আগে প্লে করে শুনে নিন।":"Music selected. Preview it before publishing.","গানের নাম, শিল্পীর নাম, অডিও ও Lyrics দিন।":"Enter the song title, artist name, audio and lyrics.","সঠিক শিল্পীর ছবি নির্বাচন করুন।":"Choose a valid artist photo.","অডিও ফাইল ২০০ MB-এর মধ্যে হতে হবে।":"Audio file must be under 200 MB.","শিল্পীর ছবি ১০ MB-এর মধ্যে দিন।":"Artist photo must be under 10 MB.","অডিওটির মালিকানা বা প্রকাশের অনুমতি নিশ্চিত করুন।":"Confirm that you own the audio or have permission to publish it.","অডিও আপলোড হচ্ছে…":"Uploading audio…","শিল্পীর ছবি আপলোড হচ্ছে…":"Uploading artist photo…","গান প্রকাশ করা হচ্ছে…":"Publishing song…","গান সফলভাবে প্রকাশিত হয়েছে।":"Song published successfully.","আপলোডের খসড়া লোড হচ্ছে…":"Loading upload drafts…","কোনো আপলোডের খসড়া নেই। আগে গান আপলোড করুন।":"No upload drafts. Upload a song first.","Lyrics দেখুন":"View lyrics","পরীক্ষা করে প্রকাশ করুন":"Review and publish","Draft মুছুন":"Delete draft","গান ও তথ্য পরীক্ষা করেছেন? এখন প্রকাশ করলে Discover-এ যাবে।":"Have you reviewed the song and details? Publishing will make it visible in Discover.","প্রকাশ হচ্ছে…":"Publishing…","গান প্রকাশিত হয়েছে; Draft record মুছতে পারেনি।":"Song published, but the draft record could not be deleted.","প্রকাশ হয়নি:":"Not published:","আবার চেষ্টা করুন।":"Please try again.","এই Upload Draft মুছে ফেলবেন?":"Delete this upload draft?","Draft মোছা যায়নি:":"Could not delete draft:","Draft লোড হয়নি:":"Drafts did not load:","এই গানটি স্থায়ীভাবে ডিলিট করবেন?":"Permanently delete this song?","গান ডিলিট হয়নি:":"Song was not deleted:","সদস্যের তথ্য পাওয়া যায়নি।":"Member information not found.","সদস্যদের তথ্য লোড হচ্ছে…":"Loading member information…","সদস্যের তথ্য পাওয়া যাচ্ছে না।":"Member information is unavailable.","প্রকাশিত গানের তথ্য এখনো পাওয়া যাচ্ছে না।":"Released song information is not available yet.","গানের নাম, শিল্পীর নাম ও সম্পূর্ণ Lyrics লিখুন।":"Enter the song title, artist name and complete lyrics.","Lyrics-এর মালিকানা বা ব্যবহারের অনুমতি নিশ্চিত করুন।":"Confirm that you own the lyrics or have permission to use them.","Lyrics সংরক্ষণ হচ্ছে…":"Saving lyrics…","সফলভাবে আপলোড হয়েছে! আপনার Lyrics ID:":"Uploaded successfully! Your Lyrics ID:","— My Songs-এ নাম দিয়ে খুঁজুন।":"— Find it in My Songs by title.","আপলোড হয়নি:":"Upload failed:","নির্বাচিত ফাইল:":"Selected file:","প্রথমে আপনার অ্যাকাউন্টে লগইন করুন।":"Please log in to your account first.","আগে গানের নাম লিখুন।":"Enter the song title first.","YouTube লিংক সরাসরি প্রসেসিং এখনো চালু নয়। অনুমোদিত অডিও ফাইল নির্বাচন করুন।":"Direct YouTube processing is not available yet. Choose an audio file you are allowed to use.","অডিও ফাইল নির্বাচন করুন।":"Choose an audio file.","এই প্রথম সংস্করণে অডিও ফাইল ব্যবহার করুন; ভিডিও প্রসেসিং এখনো চালু নয়।":"Use an audio file in this version; video processing is not available yet.","এই সংস্করণে অডিও ফাইল ২৫ MB-এর মধ্যে রাখুন।":"Keep audio files under 25 MB in this version.","সার্ভারের সঙ্গে সংযোগ নেই। পরে আবার চেষ্টা করুন।":"No connection to the server. Please try again later.","AI দিয়ে Lyrics ও Instrumental তৈরি হচ্ছে…":"Generating lyrics and instrumental music with AI…","প্রস্তুত! Lyrics ও Instrumental তৈরি হয়েছে। Instrumental ডাউনলোড করে Upload Release-এ Audio হিসেবে নির্বাচন করুন।":"Ready! Lyrics and instrumental music have been generated. Download the instrumental and choose it as Audio in Upload & Release.","Lyrics তৈরি হয়েছে, কিন্তু Instrumental তৈরি হয়নি।":"Lyrics were generated, but instrumental music was not.","AI প্রসেসিং সম্পন্ন হয়নি।":"AI processing did not finish.","প্রসেসিং হয়নি:":"Processing failed:","সার্ভার সেটিংস পরীক্ষা করুন।":"Check the server settings.","প্রস্তুত Lyrics বসানো হয়েছে। Instrumental Music ফাইলটি তৈরি হলে আপলোড রিলিজে নির্বাচন করুন।":"Generated lyrics inserted. When the instrumental file is ready, choose it in Upload & Release.","ছবির ফাইলটি JPG, PNG বা WEBP হতে হবে।":"Image must be JPG, PNG or WEBP.","ছবির JPG, PNG বা WEBP ফাইল নির্বাচন করুন।":"Choose a JPG, PNG or WEBP image.","Lyrics টেবিল সেটআপ বাকি:":"Lyrics table setup is incomplete:","সম্পূর্ণ Lyrics দেখুন":"View full lyrics","এই Lyrics দিয়ে গান তৈরি করুন":"Create a song with these lyrics","এই নামে কোনো প্রকাশিত গান বা Lyrics পাওয়া যায়নি।":"No released song or lyrics found with this name.","গান/Lyrics লোড হয়নি:":"Songs/lyrics did not load:","সদস্য খোঁজা হচ্ছে…":"Searching members…","এই নামে কোনো সদস্য পাওয়া যায়নি।":"No member found with this name.","প্রোফাইল দেখুন":"View profile","সদস্য খোঁজা যাচ্ছে না:":"Could not search members:","প্রোফাইল লোড হচ্ছে…":"Loading profile…","এই সদস্যের প্রোফাইল পাওয়া যায়নি।":"This member profile was not found.","প্রোফাইল লোড হয়নি:":"Profile did not load:","তালিকা লোড হচ্ছে…":"Loading list…","এখনো কেউ নেই।":"No one yet.","তালিকা দেখা যাচ্ছে না:":"Could not display the list:","আপনি এই সদস্যকে Follow করেছেন।":"You are now following this member.","Follow করা যায়নি:":"Could not follow this member:",
+"অডিও/ভিডিও ফাইল থেকে গানের Lyrics, লাইনভিত্তিক টাইমিং এবং মূল কণ্ঠ বাদ দিয়ে Instrumental Music প্রস্তুতের জন্য এই অংশ। প্রস্তুত Music গানের নাম অনুযায়ী ডাউনলোড করে ফোনের Files/Downloads ফোল্ডারে রাখা যাবে; পরে আপলোড রিলিজে নির্বাচন করবেন।":"This section prepares lyrics, line timing and instrumental music without the original vocals from an audio/video file. Download the prepared music by song title to your phone's Files/Downloads folder, then choose it in Upload & Release.","YouTube লিংক (ঐচ্ছিক; সব লিংক প্রক্রিয়া করা যাবে না)":"YouTube link (optional; not all links can be processed)","অটোমেটিক প্রসেসিং ছাড়াও নিজের লেখা বা প্রস্তুত Lyrics এখানে সংরক্ষণ করতে পারবেন।":"You can also save your own or prepared lyrics here without automatic processing.","00:05|প্রথম গানের লাইন&#10;00:12|দ্বিতীয় গানের লাইন":"00:05|First lyric line&#10;00:12|Second lyric line",". Supabase migration চালু হয়েছে কি না পরীক্ষা করুন।":". Check whether the Supabase migration has been applied.","Supabase migration চালু করুন।":"Apply the Supabase migration.","Upload Draft সংরক্ষণ হয়নি:":"Upload draft was not saved:","Supabase সেটআপ পরীক্ষা করুন।":"Check the Supabase setup.",". Supabase-এ song_uploads টেবিল তৈরি করতে হবে।":". The song_uploads table must be created in Supabase.","অনুমতি বা সংযোগ সমস্যা":"Permission or connection problem","Supabase SQL সেটআপ পরীক্ষা করুন।":"Check the Supabase SQL setup.","থেকে Lyrics বসানো হয়েছে। এখন নিজের অনুমতিপ্রাপ্ত Music/Audio নির্বাচন করুন।":"Lyrics inserted. Now choose music/audio that you are allowed to use."
+,"লগইন করা হয়নি":"Not signed in","বাংলা স্টার কারাওকেতে স্বাগতম":"Welcome to Bangla Star Karaoke","জিমেইল / ইমেইল":"Gmail / Email","পাসওয়ার্ড":"Password","লগইন":"Log in","অ্যাকাউন্ট তৈরি করুন":"Create account","পাসওয়ার্ড ভুলে গেছেন?":"Forgot password?","নতুন পাসওয়ার্ড সেট করুন":"Set a new password","নতুন পাসওয়ার্ড":"New password","নতুন পাসওয়ার্ড নিশ্চিত করুন":"Confirm new password","নতুন পাসওয়ার্ড সংরক্ষণ করুন":"Save new password","মোবাইল নম্বর":"Mobile number","মোবাইল নম্বর দিয়ে চালিয়ে যান":"Continue with mobile number","অথবা এভাবে চালিয়ে যান":"Or continue with","ফেসবুক দিয়ে চালিয়ে যান":"Continue with Facebook","গুগল দিয়ে চালিয়ে যান":"Continue with Google","Google, Facebook ও মোবাইল লগইন চালু করতে নিরাপদ সাইন-ইন সেটিংস প্রয়োজন। অ্যাকাউন্ট তৈরি করা থাকলে ইমেইল দিয়ে লগইন করা যাবে।":"Google, Facebook and mobile sign-in need to be enabled in Bangla Star's secure sign-in settings. Email login is available when your account is registered.","রুমের সুবিধাটি সংযুক্ত করা হচ্ছে।":"Room feature is being connected.","নোটিশ ও বিজ্ঞপ্তি এখানে দেখা যাবে।":"Notices and notifications will appear here.","♥ আমার পছন্দের গান":"♥ My Favorites","আপনার সংরক্ষিত গান। যেকোনো গান খুলে আবার গাইতে পারবেন।":"Your saved songs. Open any song and sing it again.","পছন্দের গান লোড হচ্ছে…":"Loading favorites…","ইন্সট্রুমেন্টাল মিউজিক":"Instrumental Music","সদস্যের প্রোফাইল":"Member profile","অনুসারী: ০":"Followers: 0","অনুসরণ করছেন: ০":"Following: 0","অনুসরণ করুন":"Follow","সংযোগ":"Connections","আমার শিল্পী প্রোফাইল":"My Singer Profile","অনুসারী: —":"Followers: —","অনুসরণ করছেন: —":"Following: —","লাইক: —":"Likes: —","আপনার গান, আপনার পরিচয়।":"Your music, your identity.","প্রোফাইল সম্পাদনা":"Edit profile","প্রোফাইল ছবি":"Profile picture","আপনার ছবি ঠিক করুন":"Adjust your photo","সংরক্ষণের আগে ছবি বড় বা ছোট করতে স্লাইডার সরান।":"Move the slider to zoom in or zoom out before saving.","জুম: ১২৪%":"Zoom: 124%","শিল্পীর নাম":"Singer name","আমার সম্পর্কে":"About me","প্রোফাইল সংরক্ষণ করুন":"Save profile","সেটিংস":"Settings","ভাষা":"Language","অ্যাপের ভাষা নির্বাচন করুন":"Choose app language","ইংরেজি":"English","পুরো অ্যাপের জন্য একটি ভাষা বেছে নিন।":"Choose one language for the entire app.","ব্যক্তিগত তথ্য":"Personal Info","প্রোফাইল সম্পাদনা করুন":"Edit Profile","অ্যাকাউন্ট":"Account","অ্যাকাউন্টের নিরাপত্তা":"Account Security","অ্যাকাউন্টের গোপনীয়তা":"Account Privacy","ব্লক করা তালিকা":"Blocked List","ডেটা ব্যবহারের অনুমতি পরিবর্তন":"Change Data Permissions","অভিভাবকীয় নিয়ন্ত্রণ":"Parental Control","সম্পদ":"Asset","নোবেল":"Noble","ভিআইপি":"VIP","রিচার্জ":"Recharge","বন্ধুকে আমন্ত্রণ কোড":"Friend Invitation Code","সাধারণ":"General","বিজ্ঞপ্তি":"Notification","সাধারণ সেটিংস":"General Settings","স্বয়ংক্রিয় প্লে সেটিংস":"Autoplay Settings","ক্যাশে পরিষ্কার করুন":"Clear Cache","নেটওয়ার্ক পরীক্ষা":"Network Diagnosis","সম্পর্কে":"About","গ্রাহকসেবা কেন্দ্র":"Customer Service Center","বাংলা স্টার সম্পর্কে":"About Bangla Star","অ্যাকাউন্ট পরিবর্তন":"Switch Account","লগআউট":"Log out","বাংলা স্টার কারাওকে • জীবন খান":"Bangla Star Karaoke • Jibon Khan","বাংলা স্টার সহায়তা ও প্রশিক্ষণ":"Bangla Star Help & Training","প্রতিটি শিল্পীকে সাহায্য করার জন্য সহজ ধাপে ধাপে নির্দেশিকা।":"Simple step-by-step guides to help every singer use Bangla Star.","১. অ্যাকাউন্ট তৈরি ও লগইন":"1. Create an account and sign in","Google দিয়ে চালিয়ে যান নির্বাচন করে Gmail/Google অ্যাকাউন্ট ব্যবহার করুন, অথবা আগে ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করলে ইমেইল দিয়ে লগইন করুন। Google লগইন চালু হতে হলে নিরাপদ প্রদানকারী সেটিংস সক্রিয় থাকতে হবে।":"Choose Continue with Google to use your Gmail/Google account, or use Log in with email if you already created an email-and-password account. Google sign-in works only after its secure provider is enabled for Bangla Star.","২. গান খুঁজুন ও শুনুন":"2. Find and listen to songs","Discover খুলুন। প্রকাশিত গান ব্রাউজ করুন এবং শুনতে Play চাপুন। কারাওকে খুলতে Sing this song চাপুন।":"Open Discover. Browse released songs and press Play on a song to listen. Press Sing this song to open the karaoke screen.","৩. নিজের গান আপলোড ও প্রকাশ করুন":"3. Upload and release your own song","Upload & Release খুলুন। গানের নাম ও শিল্পীর নাম লিখুন, মিউজিক ফাইল বেছে নিন, লিরিক্স যোগ করুন এবং চাইলে শিল্পীর ছবি দিন। মিউজিক শুনে অনুমতি নিশ্চিত করুন, তারপর Publish / Release song চাপুন।":"Open Upload & Release. Enter the song title and artist name, choose your music file, add lyrics, and optionally add an artist photo. Preview your music, confirm you own it or have permission to publish it, then press Publish / Release song.","৪. সময়সহ লিরিক্স যোগ করুন":"4. Add timed lyrics","প্রতি লাইনে একটি করে লাইন লিখুন: মিনিট:সেকেন্ড, একটি উল্লম্ব দাগ, তারপর গানের কথা। উদাহরণ: 00:05|প্রথম লাইন। সময় ওপর থেকে নিচে ক্রমান্বয়ে বাড়তে হবে।":"Enter one line per row using minutes:seconds, a vertical bar, then the lyric. Example: 00:05|First lyric line. Times must increase from top to bottom.","৫. গান রেকর্ড ও শুনে দেখুন":"5. Record and review your singing","একটি গান খুলে Play চাপুন। Chrome অনুমতি চাইলে মাইক্রোফোন চালু করুন। গানের সঙ্গে গেয়ে Stop চাপুন। রেকর্ডিং শুনুন এবং চাইলে ডাউনলোড করুন। পরীক্ষামূলক রেকর্ডিং নিজে থেকে প্রকাশিত হয় না।":"Open a song and press Play. Allow microphone access when Chrome asks. Sing with the music, then press Stop. Listen to the test recording and download it if you like. The current test recording is not automatically published.","৬. মাইক্রোফোন কাজ না করলে":"6. If the microphone does not work","Bangla Star Chrome-এ খোলা থাকলে: Android Settings → Apps → Chrome → Permissions → Microphone → Allow। APK-তে খোলা থাকলে: Android Settings → Apps → Bangla Star → Permissions → Microphone → Allow। এরপর অ্যাপ বন্ধ করে আবার খুলুন। অনুমতি চালু থাকলে মাইক্রোফোন ব্যবহার করছে এমন অন্য অ্যাপ বন্ধ করুন। Bluetooth পরীক্ষা করার আগে তারযুক্ত হেডফোন বা ফোনের মাইক্রোফোন দিয়ে পরীক্ষা করুন।":"If Bangla Star is open in Chrome: Android Settings → Apps → Chrome → Permissions → Microphone → Allow. If it is open inside the installed Bangla Star APK: Android Settings → Apps → Bangla Star → Permissions → Microphone → Allow. Then close and reopen Bangla Star. If permission is already allowed, close other apps using the microphone and try again. Test once with wired headphones or the phone microphone before testing Bluetooth.","৭. মালিকের নিয়ন্ত্রণ ও নিরাপদ প্রশাসন":"7. Owner control and secure administration","সদস্য পরিচালনা, গান অনুমোদন বা সরানো, অভিযোগ দেখা, অ্যাপ সেটিংস বদলানো এবং পরিসংখ্যান দেখার মতো মালিকের কাজ সার্ভার-সাইড অনুমতি দিয়ে সুরক্ষিত রাখতে হবে। এসব নিয়ন্ত্রণ এখনো চালু নয়। পাসওয়ার্ড বা যাচাইকরণ কোড কাউকে দেবেন না।":"Owner-only actions such as managing members, approving or removing releases, handling reports, changing app settings, and viewing statistics must be protected by server-side admin permissions. These controls are not yet activated; this page does not pretend that a public browser button is secure administration. Keep your GitHub and Supabase accounts, recovery email, and two-step verification under your own control. Never share passwords or verification codes.","৮. যেসব সুবিধা এখনো তৈরি হচ্ছে":"8. Features still being built","Solo ও Duet সহযোগিতা, গায়কের আইডি ও Follow, সম্পূর্ণ প্রোফাইল, বিজ্ঞপ্তি, পুরস্কার, ভাষা সেটিংস এবং নিরাপদ Owner Control Center এখনো তৈরি ও ব্যাকএন্ড সংযোগের অপেক্ষায়। অ্যাপে দেখা ও পরীক্ষা না করা পর্যন্ত এগুলো চালু ধরে নেবেন না।":"Separate Solo and Duet collaboration, singer IDs and Follow, full profiles, notifications, rewards, language settings, and the secure Owner Control Center still need implementation and backend setup. Do not assume these are available until they appear and are tested in the app.","সাহায্য দরকার? আগে স্ক্রিনের নাম ও সঠিক ত্রুটির বার্তা লিখে রাখুন। পাসওয়ার্ড, যাচাইকরণ কোড বা ব্যক্তিগত লগইন লিংক কাউকে দেবেন না।":"Need help? First note the screen name and the exact error message. Never share your password, verification code, or private login link with anyone.","🎵 আমার গান":"🎵 My Songs","▶ চালান":"▶ Play","■ থামান":"■ Stop","আপনার রেকর্ডিং শুনে দেখুন":"Review your recording","রেকর্ডিং ডাউনলোড করুন":"Download recording","পরীক্ষামূলক রেকর্ডিং মুছুন":"Delete test recording","আপনার Gmail ঠিকানা লিখুন":"Enter your Gmail address","নতুন বা বিদ্যমান পাসওয়ার্ড লিখুন (কমপক্ষে ৬ অক্ষর)":"Create or enter password (6+ characters)","নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৬ অক্ষর)":"Enter new password (6+ characters)","নতুন পাসওয়ার্ড আবার লিখুন":"Enter the new password again","আপনার গায়ক নাম লিখুন":"Your singer name","শ্রোতাদের আপনার গান সম্পর্কে বলুন":"Tell listeners about your music","নাম বা শিল্পীর নামে গান খুঁজুন":"Search songs by title or artist","গানের নাম বা শিল্পীর নাম লিখুন":"Search by song title or artist","আপনার প্রোফাইল ছবি":"My profile picture","ছবির ক্রপ প্রিভিউ":"Photo crop preview","আপনার ব্যক্তিগত বাংলা স্টার আইডি":"Your private Bangla Star ID","আমার বাংলা স্টার আইডি:":"My Bangla Star ID:","শিল্পী:":"Artist:","অনুসারী:":"Followers:","অনুসরণ করছেন:":"Following:","লাইক:":"Likes:"};
+const EN_TO_BN=Object.fromEntries(Object.entries(BN_TO_EN).map(([bn,en])=>[en,bn]));
+function translateTextNode(node,lang){const value=node.nodeValue;if(!value)return;const trimmed=value.trim();if(!trimmed)return;const map=lang==="bn"?EN_TO_BN:BN_TO_EN;let translated=map[trimmed];if(!translated&&lang==="bn"){const patterns=[[/^Followers:\\s*(.*)$/,"অনুসারী: $1"],[/^Following:\\s*(.*)$/,"অনুসরণ করছেন: $1"],[/^Likes:\\s*(.*)$/,"লাইক: $1"],[/^My Bangla Star ID:\\s*(.*)$/,"আমার বাংলা স্টার আইডি: $1"],[/^Artist:\\s*(.*)$/,"শিল্পী: $1"]];for(const [re,replacement] of patterns){if(re.test(trimmed)){translated=trimmed.replace(re,replacement);break}}}if(translated)node.nodeValue=value.replace(trimmed,translated)}
+function translateStaticUI(lang){const root=document.body;if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(node.parentElement?.closest("script,style,textarea,input,option,.lyrics,.lyricline,.profile-bio,.songtitle,.songmeta,[contenteditable=true]"))continue;translateTextNode(node,lang)}root.querySelectorAll("input[placeholder],textarea[placeholder],img[alt],[aria-label]").forEach(el=>{for(const attr of ["placeholder","alt","aria-label"]){const v=el.getAttribute(attr);if(!v)continue;const map=lang==="bn"?EN_TO_BN:BN_TO_EN;if(map[v])el.setAttribute(attr,map[v])}})}
+function applyLanguage(lang){const chosen=lang==="bn"?"bn":"en";document.documentElement.lang=chosen;document.documentElement.dir="ltr";try{localStorage.setItem("banglaStarLanguage",chosen)}catch(e){}const select=$("languageSelect");if(select)select.value=chosen;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(LANGUAGE_TEXT[chosen][key])el.textContent=LANGUAGE_TEXT[chosen][key]});const welcome=$("discoverView");if(welcome){const h=welcome.querySelector("h2"),p=welcome.querySelector("p"),buttons=welcome.querySelectorAll(".home-actions button");if(h)h.textContent="🏠 "+LANGUAGE_TEXT[chosen].welcome;if(p)p.textContent=LANGUAGE_TEXT[chosen].welcomeText;if(buttons[0])buttons[0].textContent=LANGUAGE_TEXT[chosen].goSing;if(buttons[1])buttons[1].textContent=LANGUAGE_TEXT[chosen].myProfile}const my=$("mySongsView");if(my){const h=my.querySelector("h2"),p=my.querySelector("p");if(h)h.textContent=LANGUAGE_TEXT[chosen].mySongs;if(p)p.textContent=LANGUAGE_TEXT[chosen].mySongsHelp;if($("mySongSearch"))$("mySongSearch").placeholder=LANGUAGE_TEXT[chosen].searchSongs}const sv=$("singView");if(sv){const h=sv.querySelector(":scope > h2"),p=sv.querySelector(":scope > p"),sh=sv.querySelector(":scope > h3");if(h)h.textContent=LANGUAGE_TEXT[chosen].singHeading+(chosen==="en"?" — Sing section":" — গান বিভাগ");if(p)p.textContent=LANGUAGE_TEXT[chosen].singHelp;if(sh)sh.textContent=LANGUAGE_TEXT[chosen].recordingStudio;const buttons=sv.querySelectorAll(".sing-shortcuts button");if(buttons[0])buttons[0].textContent=LANGUAGE_TEXT[chosen].upload;if(buttons[1])buttons[1].textContent=LANGUAGE_TEXT[chosen].mySongs;if(buttons[2])buttons[2].textContent=LANGUAGE_TEXT[chosen].upload;if(buttons[3])buttons[3].textContent=LANGUAGE_TEXT[chosen].favorites}translateStaticUI(chosen)}
+$("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));let initialLanguage="en";try{initialLanguage=localStorage.getItem("banglaStarLanguage")||"en"}catch(e){}applyLanguage(initialLanguage);
+const languageObserver=new MutationObserver(()=>{const lang=document.documentElement.lang||"en";translateStaticUI(lang)});languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const VALID_VIEWS=["discover","favorites","mysongs","upload","lyrics","release","sing","profile","memberProfile","training","settings","menu","room","messages","notice"];
+function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="messages")loadSupport();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="lyrics")say("lyricsStatus","");if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();if(view==="memberProfile")loadMemberProfile();window.scrollTo(0,0)}
+try{history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""))}catch(e){/* Keep login usable when embedded browsers block history changes. */}
+window.addEventListener("popstate",event=>{
+ if(!currentUser)return;
+ const stateView=event.state?.banglaStarView;
+ let view=VALID_VIEWS.includes(stateView)?stateView:location.hash.replace(/^#/,"");
+ if(!VALID_VIEWS.includes(view)){
+  try{view=sessionStorage.getItem("banglaStarCurrentView")||"discover"}catch(e){view="discover"}
+ }
+ if(!VALID_VIEWS.includes(view))view="discover";
+ showView(view,{fromHistory:true});
+ // Keep one safe history entry at the home screen so Android Back does not
+ // immediately close the app when the user reaches the first page.
+ if(view==="discover"){
+  try{history.pushState({banglaStarView:"discover",banglaStarBackGuard:true},"","#discover")}catch(e){}
+ }
+});
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-open-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.openView)));
+document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("messages");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
+async function auth(action){
+ const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
+ if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("authStatus","Enter your complete Gmail/email address.");return}
+ if(password.length<6){say("authStatus","Password must contain at least 6 characters.");return}
+ login.disabled=true;signup.disabled=true;login.textContent="Please wait…";say("authStatus",action==="signup"?"Creating your account…":"Connecting securely…");
+ try{
+  const result=action==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(action==="signup"&&!result.data.session){say("authStatus","Account created. Check your email and confirm it, then return here and press Log in.");return}
+  if(action==="login"&&!result.data.session){say("authStatus","Login was not completed. Confirm your email address, then try again.");return}
+  await refreshAuth();
+  if(currentUser)say("authStatus","Login successful. Welcome to Bangla Star!");
+  else say("authStatus","Your login was accepted, but the app could not open your account area. Reload and try again.");
+ }catch(e){
+  const raw=String(e?.message||e||"");
+  const msg=/invalid login credentials/i.test(raw)?"Email or password is incorrect. If you have not created an account, press Create account first.":/email not confirmed/i.test(raw)?"Please confirm your email using the link sent to your inbox, then log in.":/network|fetch|timeout/i.test(raw)?"Internet connection problem. Check your connection and try again.":raw||"Login failed. Please try again.";
+  say("authStatus",msg);
+ }finally{login.disabled=false;signup.disabled=false;login.textContent="Log in";}
+}
+$("loginBtn").addEventListener("click",e=>{e.preventDefault();auth("login").catch(err=>say("authStatus","Login error: "+(err?.message||err)))});$("signupBtn").addEventListener("click",e=>{e.preventDefault();auth("signup").catch(err=>say("authStatus","Sign-up error: "+(err?.message||err)))});
+$("forgotPasswordBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim(),btn=$("forgotPasswordBtn");
+ if(!db){say("authStatus","Login service did not load. Check internet and reload.");return}
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("authStatus","First enter the Gmail/email address registered with Bangla Star.");$("email").focus();return}
+ btn.disabled=true;btn.textContent="Sending reset link…";
+ try{
+  const redirectTo=window.location.origin+window.location.pathname+window.location.search;
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  say("authStatus","If this email is registered, a password-reset link has been sent. Open the email and tap the link to set a new password. Check Spam too.");
+ }catch(e){say("authStatus","Could not send reset email: "+String(e?.message||e||"Please try again."));}
+ finally{btn.disabled=false;btn.textContent="Forgot password?";}
+});
+$("saveNewPasswordBtn").addEventListener("click",async()=>{
+ const p=$("newPassword").value,q=$("confirmNewPassword").value,btn=$("saveNewPasswordBtn");
+ if(p.length<6){say("passwordRecoveryStatus","New password must contain at least 6 characters.");return}
+ if(p!==q){say("passwordRecoveryStatus","The two passwords do not match.");return}
+ btn.disabled=true;btn.textContent="Saving…";
+ try{
+  const {error}=await db.auth.updateUser({password:p});
+  if(error)throw error;
+  $("passwordRecoveryPanel").classList.add("hidden");
+  $("newPassword").value="";$("confirmNewPassword").value="";
+  say("authStatus","Your new password has been saved. You can now use it to log in.");
+  await refreshAuth();
+ }catch(e){say("passwordRecoveryStatus","Could not save the new password: "+String(e?.message||e||"Please try again."));}
+ finally{btn.disabled=false;btn.textContent="Save new password";}
+});
+async function startSocialLogin(provider,buttonId,label){const btn=$(buttonId);if(!db){say("authStatus","Sign-in service did not load. Check internet and reload.");return}btn.disabled=true;btn.textContent="Connecting…";say("authStatus","Connecting to "+label+" securely…");try{const {error}=await db.auth.signInWithOAuth({provider,options:{redirectTo:window.location.href,queryParams:provider==="google"?{prompt:"select_account"}:undefined}});if(error)throw error;}catch(e){const raw=String(e?.message||e||"");say("authStatus",/provider is not enabled|unsupported provider/i.test(raw)?label+" sign-in is not enabled yet. Use Email login for now.":raw||label+" sign-in could not start.");btn.disabled=false;btn.textContent="Continue with "+label;}}
+$("googleLoginBtn").onclick=()=>startSocialLogin("google","googleLoginBtn","Google");
+$("facebookLoginBtn").onclick=()=>startSocialLogin("facebook","facebookLoginBtn","Facebook");
+$("phoneLoginBtn").onclick=async()=>{const phone=$("phoneNumber").value.trim(),btn=$("phoneLoginBtn");if(!db){say("authStatus","Sign-in service did not load. Check internet and reload.");return}if(!/^\+[1-9]\d{7,14}$/.test(phone)){say("authStatus","Enter your full mobile number with country code, for example +9665XXXXXXXX.");return}btn.disabled=true;btn.textContent="Sending code…";try{const {error}=await db.auth.signInWithOtp({phone});if(error)throw error;say("authStatus","A verification code was requested. If SMS sign-in is enabled, enter the code sent to your phone when prompted by the sign-in service.");}catch(e){say("authStatus",String(e?.message||e||"Mobile sign-in is not available yet."));}finally{btn.disabled=false;btn.textContent="Continue with mobile number";}};
+async function loadSupport(){
+ const box=$("supportTicketList");if(!box||!currentUser||!db)return;box.innerHTML='<p class="muted">অভিযোগ লোড হচ্ছে…</p>';
+ try{
+  const {data:roleRow,error:roleError}=await db.from("app_roles").select("role").eq("user_id",currentUser.id).maybeSingle();if(roleError)throw roleError;
+  const isOwner=roleRow?.role==="owner";$("supportMemberForm").classList.toggle("hidden",isOwner);$("supportOwnerNotice").classList.toggle("hidden",!isOwner);$("supportListHeading").textContent=isOwner?"সদস্যদের অভিযোগ":"আমার অভিযোগ ও মালিকের উত্তর";
+  let q=db.from("support_tickets").select("id,user_id,subject,message,voice_path,status,owner_reply,owner_voice_path,replied_at,created_at").order("created_at",{ascending:false}).limit(100);if(!isOwner)q=q.eq("user_id",currentUser.id);
+  const {data,error}=await q;if(error)throw error;box.innerHTML="";if(!data?.length){box.innerHTML='<p class="muted">এখনো কোনো অভিযোগ জমা হয়নি।</p>';return}
+  for(const t of data){
+   const card=document.createElement("article");card.className="support-ticket";const statusText={open:"নতুন",reviewing:"দেখা হচ্ছে",resolved:"সমাধান হয়েছে"}[t.status]||t.status;
+   card.innerHTML='<h3>'+escapeHtml(t.subject)+'</h3><div class="support-meta">'+(isOwner?'সদস্য ID: '+escapeHtml(t.user_id):'')+' • '+escapeHtml(new Date(t.created_at).toLocaleString())+'</div><p>'+escapeHtml(t.message)+'</p><div class="support-status">অবস্থা: '+statusText+'</div>';
+   if(t.voice_path){const v=await db.storage.from("support-voice").createSignedUrl(t.voice_path,900);if(!v.error){const a=document.createElement("audio");a.controls=true;a.className="support-audio";a.src=v.data.signedUrl;card.appendChild(a)}}
+   if(t.owner_reply||t.owner_voice_path){const reply=document.createElement("div");reply.className="support-owner-reply";reply.innerHTML='<strong>মালিকের উত্তর</strong><p>'+escapeHtml(t.owner_reply||"")+'</p>';if(t.owner_voice_path){const v=await db.storage.from("support-voice").createSignedUrl(t.owner_voice_path,900);if(!v.error){const a=document.createElement("audio");a.controls=true;a.className="support-audio";a.src=v.data.signedUrl;reply.appendChild(a)}}card.appendChild(reply)}
+   if(isOwner){const area=document.createElement("textarea");area.maxLength=5000;area.placeholder="সদস্যকে ব্যক্তিগত উত্তর লিখুন…";area.value=t.owner_reply||"";const voice=document.createElement("input");voice.type="file";voice.accept="audio/*";voice.capture="user";const status=document.createElement("select");status.innerHTML='<option value="reviewing">দেখা হচ্ছে</option><option value="resolved">সমাধান হয়েছে</option>';status.value=t.status==="resolved"?"resolved":"reviewing";const send=document.createElement("button");send.type="button";send.className="primary";send.textContent="ব্যক্তিগত উত্তর পাঠান";const msg=document.createElement("div");msg.className="status";
+    send.onclick=async()=>{send.disabled=true;msg.textContent="পাঠানো হচ্ছে…";try{let ownerVoicePath=t.owner_voice_path||null;const file=voice.files?.[0];if(file){if(!file.type.startsWith("audio/")||file.size>15*1024*1024)throw Error("১৫ MB-এর মধ্যে অডিও ফাইল দিন।");const ext=(file.name.split(".").pop()||"webm").replace(/[^a-z0-9]/gi,"").slice(0,8)||"webm";ownerVoicePath=t.user_id+"/"+t.id+"/owner-"+Date.now()+"."+ext;const up=await db.storage.from("support-voice").upload(ownerVoicePath,file,{upsert:false,contentType:file.type});if(up.error)throw up.error}const {error}=await db.from("support_tickets").update({owner_reply:area.value.trim()||null,owner_voice_path:ownerVoicePath,status:status.value,replied_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",t.id);if(error)throw error;msg.textContent="ব্যক্তিগত উত্তর পাঠানো হয়েছে।";await loadSupport()}catch(e){msg.textContent="পাঠানো যায়নি: "+(e.message||"আবার চেষ্টা করুন");send.disabled=false}};card.appendChild(area);card.appendChild(voice);card.appendChild(status);card.appendChild(send);card.appendChild(msg)}
+   box.appendChild(card);
+  }
+ }catch(e){box.innerHTML='<p class="muted">সাপোর্ট ডেটা লোড হয়নি: '+escapeHtml(e.message||"")+'. Supabase migration চালু হয়েছে কি না পরীক্ষা করুন।</p>'}
+}
+$("supportSubmitBtn").onclick=async()=>{const btn=$("supportSubmitBtn"),subject=$("supportSubject").value.trim(),message=$("supportMessage").value.trim(),file=$("supportVoice").files?.[0];if(!currentUser||!db){say("supportSubmitStatus","প্রথমে লগইন করুন।");return}if(subject.length<3||message.length<3){say("supportSubmitStatus","বিষয় ও বিস্তারিত লিখুন।");return}if(file&&(!file.type.startsWith("audio/")||file.size>15*1024*1024)){say("supportSubmitStatus","১৫ MB-এর মধ্যে অডিও ফাইল নির্বাচন করুন।");return}btn.disabled=true;say("supportSubmitStatus","অভিযোগ পাঠানো হচ্ছে…");try{const id=crypto.randomUUID();let voicePath=null;if(file){const ext=(file.name.split(".").pop()||"webm").replace(/[^a-z0-9]/gi,"").slice(0,8)||"webm";voicePath=currentUser.id+"/"+id+"/member-"+Date.now()+"."+ext;const up=await db.storage.from("support-voice").upload(voicePath,file,{upsert:false,contentType:file.type});if(up.error)throw up.error}const {error}=await db.from("support_tickets").insert({id,user_id:currentUser.id,subject,message,voice_path:voicePath});if(error)throw error;$("supportSubject").value="";$("supportMessage").value="";$("supportVoice").value="";say("supportSubmitStatus","অভিযোগ পাঠানো হয়েছে। মালিকের উত্তর এখানে পাবেন।");await loadSupport()}catch(e){say("supportSubmitStatus","পাঠানো যায়নি: "+(e.message||"Supabase migration চালু করুন।"))}finally{btn.disabled=false}};
+function uploadDraftKey(){return "banglaStarUploadDraft:"+currentUser.id}
+function keepUploadDraft(){if(!currentUser)return;try{localStorage.setItem(uploadDraftKey(),JSON.stringify({title:$("upTitle").value,artist:$("upArtist").value,lyrics:$("lyrics").value,timedLyrics:$("timedLyrics").value,rights:$("rights").checked}))}catch(e){}}
+function restoreUploadDraft(){if(!currentUser)return;try{const d=JSON.parse(localStorage.getItem(uploadDraftKey())||"null");if(!d)return;if(d.title!==undefined)$("upTitle").value=d.title;if(d.artist!==undefined)$("upArtist").value=d.artist;if(d.lyrics!==undefined)$("lyrics").value=d.lyrics;if(d.timedLyrics!==undefined)$("timedLyrics").value=d.timedLyrics;if(d.rights!==undefined)$("rights").checked=!!d.rights}catch(e){}}
+["upTitle","upArtist","lyrics","timedLyrics","rights"].forEach(id=>$(id).addEventListener("input",keepUploadDraft));
+$("rights").addEventListener("change",keepUploadDraft);
+function suggestedArtistName(user){const meta=user?.user_metadata||{};return String(meta.full_name||meta.name||meta.display_name||user?.email?.split("@")[0]||"").trim()}
+async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;const signed=!!currentUser;$("authCard").classList.toggle("hidden",signed);$("appArea").classList.toggle("hidden",!signed);$("logoutBtn").classList.toggle("hidden",!signed);document.querySelectorAll(".auth-only").forEach(b=>b.classList.toggle("hidden",!signed));$("userLine").textContent=signed?"Welcome to Bangla Star Karaoke":"Please log in or create an account to continue.";if(signed){startOnlinePresence();restoreUploadDraft();if(!$("upArtist").value.trim())$("upArtist").value=suggestedArtistName(currentUser);loadProfile();const saved=(()=>{try{return sessionStorage.getItem("banglaStarCurrentView")}catch(e){return null}})();const route=location.hash.slice(1)||saved||"discover";try{showView(VALID_VIEWS.includes(route)?route:"discover",{replace:true})}catch(e){showView("discover",{fromHistory:true})}}else{document.querySelectorAll("#appArea .view").forEach(v=>v.classList.add("hidden"));}}
+$("logoutBtn").onclick=async()=>{await stopOnlinePresence();await db.auth.signOut();currentUser=null;await refreshAuth()};
+if(db)db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("passwordRecoveryPanel").classList.remove("hidden");say("passwordRecoveryStatus","Enter and save your new password.");$("passwordRecoveryPanel").scrollIntoView({behavior:"smooth"});}setTimeout(refreshAuth,0)});
+$("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!isImageFile(f)){say("uploadStatus","শিল্পীর ছবির জন্য একটি ছবি নির্বাচন করুন।");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
+
+document.querySelectorAll(".expand-editor").forEach(btn=>btn.addEventListener("click",()=>{const area=$(btn.dataset.editor);area.classList.add("editor-fullscreen");const close=document.createElement("button");close.type="button";close.className="primary editor-exit";close.textContent="✓ সম্পন্ন";close.addEventListener("click",()=>{area.classList.remove("editor-fullscreen");close.remove()});document.body.appendChild(close);area.focus()}));
+async function uploadAsset(file,path){const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;const {data}=db.storage.from(BUCKET).getPublicUrl(path);return data.publicUrl}
+let lyricTimingMarks=[];
+function formatLyricTime(seconds){const n=Math.max(0,Math.floor(seconds));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function getPlainLyricLines(){return String($("lyrics").value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function refreshLyricTimingText(){const lines=getPlainLyricLines();$("timedLyrics").value=lyricTimingMarks.map((time,i)=>formatLyricTime(time)+"|"+(lines[i]||"")).filter((x,i)=>lines[i]).join("\n");$("lyricTimingStatus").textContent=lyricTimingMarks.length+" / "+lines.length+" লাইন মিলানো হয়েছে।"}
+$("startLyricTiming").onclick=async()=>{const player=$("uploadAudioPreview");if(!player.src){say("lyricTimingStatus","আগে মিউজিক ফাইল যোগ করুন।");return}lyricTimingMarks=[];refreshLyricTimingText();player.currentTime=0;try{await player.play();say("lyricTimingStatus","মিউজিক চলছে। প্রতিটি লাইন গাওয়া শুরু হলেই “এই লাইন শুরু” চাপুন।")}catch(e){say("lyricTimingStatus","মিউজিক চালু করতে প্লে বোতাম চাপুন।")}};
+$("markLyricLine").onclick=()=>{const lines=getPlainLyricLines(),player=$("uploadAudioPreview");if(!lines.length){say("lyricTimingStatus","আগে গানের কথা ঘরে প্রতি লাইনে একটি করে লাইন লিখুন।");return}if(!player.src){say("lyricTimingStatus","আগে মিউজিক ফাইল যোগ করুন।");return}if(lyricTimingMarks.length>=lines.length){say("lyricTimingStatus","সব লাইন মিলানো হয়েছে। দরকার হলে আগের লাইন বাদ দিয়ে আবার মিলান।");return}const t=player.currentTime;if(lyricTimingMarks.length&&t<=lyricTimingMarks[lyricTimingMarks.length-1]){say("lyricTimingStatus","পরের লাইনের সময় আগের লাইনের চেয়ে পরে হতে হবে।");return}lyricTimingMarks.push(t);refreshLyricTimingText()};
+$("undoLyricMark").onclick=()=>{lyricTimingMarks.pop();refreshLyricTimingText()};
+$("lyrics").addEventListener("input",()=>{if(lyricTimingMarks.length){lyricTimingMarks=lyricTimingMarks.slice(0,getPlainLyricLines().length);refreshLyricTimingText()}});
+function parseTimedLyrics(raw){
+ const rows=[];const lines=String(raw||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ for(let i=0;i<lines.length;i++){
+  const p=lines[i].split("|"),m=(p[0]||"").trim().match(/^(\d{1,2}):(\d{2})$/),text=p.slice(1).join("|").trim();
+  if(p.length<2||!m||Number(m[2])>59||!text)throw Error("গানের কথার সময়ের লাইনে "+(i+1)+" সঠিক নয়। 00:05|গানের লাইন এই ফরম্যাটে লিখুন।");
+  rows.push({time:Number(m[1])*60+Number(m[2]),text});
+ }
+ for(let i=1;i<rows.length;i++){if(rows[i].time<=rows[i-1].time)throw Error("প্রতিটি লাইনের সময় আগের লাইনের চেয়ে বেশি হতে হবে।");}
+ return rows;
+}
+function isAudioFile(f){return !!f&&(String(f.type||"").startsWith("audio/")||/\.(mp3|m4a|wav|aac|ogg|opus|flac)$/i.test(f.name||""))}
+function isImageFile(f){return !!f&&(String(f.type||"").startsWith("image/")||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name||""))}
+let uploadAudioUrl=null;
+$("audioFile").addEventListener("change",()=>{
+ const f=$("audioFile").files[0],box=$("audioPreviewBox"),player=$("uploadAudioPreview");
+ if(uploadAudioUrl){URL.revokeObjectURL(uploadAudioUrl);uploadAudioUrl=null}
+ if(!f){box.classList.add("hidden");player.removeAttribute("src");return}
+ if(!isAudioFile(f)){say("uploadStatus","সঠিক অডিও ফাইল নির্বাচন করুন।");$("audioFile").value="";box.classList.add("hidden");return}
+ uploadAudioUrl=URL.createObjectURL(f);player.src=uploadAudioUrl;box.classList.remove("hidden");say("uploadStatus","মিউজিক নির্বাচন করা হয়েছে। প্রকাশের আগে প্লে করে শুনে নিন।");
+});
+async function clearUploadForm(){try{localStorage.removeItem(uploadDraftKey())}catch(e){}$("upTitle").value="";$("upArtist").value=suggestedArtistName(currentUser);$("audioFile").value="";$("artistPhoto").value="";$("lyrics").value="";$("timedLyrics").value="";$("rights").checked=false;if(uploadAudioUrl){URL.revokeObjectURL(uploadAudioUrl);uploadAudioUrl=null}$("uploadAudioPreview").pause();$("uploadAudioPreview").removeAttribute("src");$("audioPreviewBox").classList.add("hidden");$("artistPhotoPreview").classList.add("hidden");$("artistPhotoPreviewImg").removeAttribute("src")}
+$("saveUploadBtn").onclick=async()=>{const btn=$("saveUploadBtn");if(!currentUser){say("uploadStatus","Please log in before uploading.");return}if(btn.disabled)return;const title=$("upTitle").value.trim(),artist=$("upArtist").value.trim(),audio=$("audioFile").files[0],photo=$("artistPhoto").files[0],lyrics=$("lyrics").value.trim();if(!title||!artist||!audio||!lyrics){say("uploadStatus","গানের নাম, শিল্পীর নাম, অডিও ও Lyrics দিন।");return}if(!isAudioFile(audio)){say("uploadStatus","সঠিক অডিও ফাইল নির্বাচন করুন।");return}if(photo&&!isImageFile(photo)){say("uploadStatus","সঠিক শিল্পীর ছবি নির্বাচন করুন।");return}if(audio.size>200*1024*1024){say("uploadStatus","অডিও ফাইল ২০০ MB-এর মধ্যে হতে হবে।");return}if(photo&&photo.size>10*1024*1024){say("uploadStatus","শিল্পীর ছবি ১০ MB-এর মধ্যে দিন।");return}if(!$("rights").checked){say("uploadStatus","অডিওটির মালিকানা বা প্রকাশের অনুমতি নিশ্চিত করুন।");return}let timed=[];try{timed=parseTimedLyrics($("timedLyrics").value)}catch(e){say("uploadStatus",e.message);return}btn.disabled=true;let uploaded=[];try{say("uploadStatus","অডিও আপলোড হচ্ছে…");const uploadId=(()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)})();const base=currentUser.id+"/uploads/"+uploadId,audioPath=base+"-"+audio.name.replace(/[^a-zA-Z0-9._-]/g,"_");const audioUrl=await uploadAsset(audio,audioPath);uploaded.push(audioPath);let artistPhotoUrl=null,photoPath=null;if(photo){say("uploadStatus","শিল্পীর ছবি আপলোড হচ্ছে…");photoPath=base+"-artist-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");artistPhotoUrl=await uploadAsset(photo,photoPath);uploaded.push(photoPath)}const row={id:uploadId,user_id:currentUser.id,title,artist,lyrics,audio_url:audioUrl,audio_path:audioPath,timed_lyrics:timed.length?timed:null,artist_photo_url:artistPhotoUrl,artist_photo_path:photoPath,status:"draft"};const publicRow={user_id:currentUser.id,created_by:currentUser.id,title,artist,lyrics,audio_url:audioUrl,audio_path:audioPath,timed_lyrics:timed.length?timed:null,artist_photo_url:artistPhotoUrl};say("uploadStatus","গান প্রকাশ করা হচ্ছে…");const {error:publishError}=await db.from("songs").insert(publicRow);if(publishError)throw publishError;say("uploadStatus","গান সফলভাবে প্রকাশিত হয়েছে।");await clearUploadForm();await loadSongs();await loadMySongs();showView("mysongs")}catch(e){if(uploaded.length){try{await db.storage.from(BUCKET).remove(uploaded)}catch{}}say("uploadStatus","Upload Draft সংরক্ষণ হয়নি: "+(e.message||"Supabase সেটআপ পরীক্ষা করুন।"))}finally{btn.disabled=false}};
+async function loadReleaseDrafts(){const box=$("releaseDraftList");if(!box||!currentUser||!db)return;box.innerHTML='<p class="muted">আপলোডের খসড়া লোড হচ্ছে…</p>';try{const {data,error}=await db.from("song_uploads").select("id,title,artist,lyrics,audio_url,audio_path,timed_lyrics,artist_photo_url,artist_photo_path,created_at,status").eq("user_id",currentUser.id).eq("status","draft").order("created_at",{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.innerHTML='<p class="muted">কোনো আপলোডের খসড়া নেই। আগে গান আপলোড করুন।</p>';return}box.innerHTML="";data.forEach(d=>{const card=document.createElement("div");card.className="song release-preview-card";const img=d.artist_photo_url?'<img class="cover" src="'+escapeHtml(d.artist_photo_url)+'" alt="">':'<div class="cover"></div>';card.innerHTML='<div class="songhead">'+img+'<div><strong>'+escapeHtml(d.title)+'</strong><div class="songmeta">Artist: '+escapeHtml(d.artist)+' • Upload ID: '+escapeHtml(d.id)+'</div></div></div><audio controls preload="metadata" src="'+escapeHtml(d.audio_url)+'" style="width:100%;margin-top:10px"></audio><details><summary>Lyrics দেখুন</summary><div class="lyrics">'+escapeHtml(d.lyrics)+'</div></details><button type="button" class="primary" data-release>পরীক্ষা করে প্রকাশ করুন</button> <button type="button" class="danger" data-remove>Draft মুছুন</button><div class="status"></div>';const status=card.querySelector(".status"),release=card.querySelector("[data-release]"),remove=card.querySelector("[data-remove]");release.onclick=async()=>{if(!confirm("গান ও তথ্য পরীক্ষা করেছেন? এখন প্রকাশ করলে Discover-এ যাবে।"))return;release.disabled=true;remove.disabled=true;status.textContent="প্রকাশ হচ্ছে…";try{const row={user_id:currentUser.id,created_by:currentUser.id,title:d.title,artist:d.artist,lyrics:d.lyrics,audio_url:d.audio_url,audio_path:d.audio_path,timed_lyrics:d.timed_lyrics,artist_photo_url:d.artist_photo_url};const {data:alreadyReleased,error:checkError}=await db.from("songs").select("id").eq("user_id",currentUser.id).eq("audio_path",d.audio_path).maybeSingle();if(checkError)throw checkError;if(!alreadyReleased){const {error:pubError}=await db.from("songs").insert(row);if(pubError)throw pubError}const {error:delError}=await db.from("song_uploads").delete().eq("id",d.id).eq("user_id",currentUser.id);status.textContent=delError?"গান প্রকাশিত হয়েছে; Draft record মুছতে পারেনি।":"গান সফলভাবে প্রকাশিত হয়েছে।";await loadSongs();await loadMySongs();await loadReleaseDrafts()}catch(e){status.textContent="প্রকাশ হয়নি: "+(e.message||"আবার চেষ্টা করুন।");release.disabled=false;remove.disabled=false}};remove.onclick=async()=>{if(!confirm("এই Upload Draft মুছে ফেলবেন?"))return;remove.disabled=true;release.disabled=true;try{const {error}=await db.from("song_uploads").delete().eq("id",d.id).eq("user_id",currentUser.id);if(error)throw error;const paths=[d.audio_path,d.artist_photo_path].filter(Boolean);if(paths.length)await db.storage.from(BUCKET).remove(paths);await loadReleaseDrafts()}catch(e){status.textContent="Draft মোছা যায়নি: "+(e.message||"");remove.disabled=false;release.disabled=false}};box.appendChild(card)})}catch(e){box.innerHTML='<p class="muted">Draft লোড হয়নি: '+escapeHtml(e.message||"")+'. Supabase-এ song_uploads টেবিল তৈরি করতে হবে।</p>'}}
+let favoriteIds=new Set();
+function renderSongCards(data,box){
+ if(!data?.length){box.innerHTML='<div class="empty">No songs found.</div>';return}
+ box.innerHTML="";
+ data.forEach(s=>{
+  const el=document.createElement("div");el.className="song";
+  const photo=s.artist_photo_url?'<img class="cover" src="'+escapeHtml(s.artist_photo_url)+'" alt="">':"<div class='cover'></div>";
+  const saved=favoriteIds.has(s.id);
+  el.innerHTML='<div class="songhead">'+photo+'<div><div class="songtitle">'+escapeHtml(s.title)+'</div><div class="songmeta">Artist: '+escapeHtml(s.artist||"Unknown")+'</div></div></div><audio controls preload="none" src="'+escapeHtml(s.audio_url||"")+'"></audio><div><button class="primary smallbtn" data-sing>Sing this song</button> <button class="secondary smallbtn" data-favorite>'+ (saved?"♥ Saved":"♡ Favorite") +'</button> <button class="secondary smallbtn" data-follow="'+escapeHtml(s.user_id||"")+'">Follow singer</button>'+(currentUser&&s.user_id===currentUser.id?' <button class="danger smallbtn" data-delete-song>Delete song</button>':'')+'</div>';
+  el.querySelector("[data-sing]").onclick=()=>chooseSong(s);
+  const fav=el.querySelector("[data-favorite]");fav.onclick=()=>toggleFavorite(s,fav);
+  const del=el.querySelector("[data-delete-song]");
+  if(del)del.onclick=async()=>{
+   if(!confirm('এই গানটি স্থায়ীভাবে ডিলিট করবেন?'))return;
+   del.disabled=true;
+   try{
+    const {error}=await db.from("songs").delete().eq("id",s.id).eq("user_id",currentUser.id);
+    if(error)throw error;
+    if(s.audio_path)await db.storage.from(BUCKET).remove([s.audio_path]);
+    box===document.getElementById("songList")?loadSongs():loadMySongs();
+   }catch(e){alert("গান ডিলিট হয়নি: "+(e.message||"অনুমতি বা সংযোগ সমস্যা"));del.disabled=false}
+  };
+  const fb=el.querySelector("[data-follow]");
+  if(!currentUser||!s.user_id||s.user_id===currentUser.id){fb.disabled=true;fb.textContent=!currentUser?"Log in to follow":s.user_id===currentUser.id?"Your song":"Follow unavailable"}else fb.onclick=()=>followSinger(s.user_id,fb);
+  box.appendChild(el);
+ });
+}
+let onlineChannel=null,onlineChannelUserId=null,onlineDirectory=[];
+function renderOnlineMembers(){
+ const box=$("homeMemberList");if(!box)return;
+ const state=onlineChannel?onlineChannel.presenceState():{},onlineIds=new Set();
+ Object.keys(state||{}).forEach(key=>(state[key]||[]).forEach(p=>{if(p&&p.user_id)onlineIds.add(p.user_id)}));
+ const sorted=[...onlineDirectory].sort((a,b)=>Number(onlineIds.has(b.user_id))-Number(onlineIds.has(a.user_id))||String(a.display_name||"").localeCompare(String(b.display_name||"")));
+ box.innerHTML=sorted.length?sorted.map(m=>{const isOnline=onlineIds.has(m.user_id);return '<div class="home-online-member"><span class="home-avatar-wrap"><img src="'+escapeHtml(m.avatar_url||DEFAULT_AVATAR)+'" alt=""><i class="presence-dot '+(isOnline?'online':'offline')+'" aria-label="'+(isOnline?'Online':'Offline')+'"></i></span><strong>'+escapeHtml(m.display_name||"Bangla Star Singer")+'</strong></div>'}).join(""):'<span class="muted">সদস্যের তথ্য পাওয়া যায়নি।</span>';
+}
+const DEFAULT_AVATAR='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E';
+async function stopOnlinePresence(){
+ const old=onlineChannel;onlineChannel=null;onlineChannelUserId=null;
+ if(old&&db){try{await db.removeChannel(old)}catch(e){}}
+}
+async function startOnlinePresence(){
+ if(!db||!currentUser)return;
+ if(onlineChannel&&onlineChannelUserId===currentUser.id)return;
+ await stopOnlinePresence();
+ const user=currentUser;
+ onlineChannelUserId=user.id;
+ onlineChannel=db.channel("bangla-star-online",{config:{presence:{key:user.id}}});
+ onlineChannel.on("presence",{event:"sync"},renderOnlineMembers);
+ onlineChannel.subscribe(async status=>{
+  if(status!=="SUBSCRIBED"||!currentUser||currentUser.id!==user.id)return;
+  let profile={display_name:suggestedArtistName(user),avatar_url:DEFAULT_AVATAR};
+  try{const {data}=await db.from("profiles").select("display_name,avatar_url").eq("user_id",user.id).maybeSingle();if(data)profile={...profile,...data}}catch(e){}
+  if(!currentUser||currentUser.id!==user.id)return;
+  const bsId="BS-"+String(user.id).replace(/-/g,"").slice(-6).toUpperCase();
+  await onlineChannel.track({user_id:user.id,display_name:profile.display_name||suggestedArtistName(user)||"Bangla Star Singer",avatar_url:profile.avatar_url||DEFAULT_AVATAR,bs_id:bsId});
+  renderOnlineMembers();
+ });
+}
+async function loadHomeDashboard(){
+ const countBox=$("homeMemberCount"),membersBox=$("homeMemberList"),songsBox=$("homeReleasedSongs");
+ if(!db||!currentUser)return;
+ startOnlinePresence();
+ if(membersBox)membersBox.innerHTML='<span class="muted">সদস্যদের তথ্য লোড হচ্ছে…</span>';
+ try{
+  const {data:profiles,error}=await db.from("profiles").select("user_id,display_name,avatar_url").order("updated_at",{ascending:false}).limit(200);
+  if(error)throw error;
+  onlineDirectory=(profiles||[]).filter(p=>p.user_id).map(p=>({user_id:p.user_id,display_name:p.display_name||"Bangla Star Singer",avatar_url:p.avatar_url||DEFAULT_AVATAR,bs_id:"BS-"+String(p.user_id).replace(/-/g,"").slice(-6).toUpperCase()}));
+  if(countBox)countBox.textContent=String(onlineDirectory.length);
+  renderOnlineMembers();
+ }catch(e){if(countBox)countBox.textContent="—";if(membersBox)membersBox.textContent="সদস্যের তথ্য পাওয়া যাচ্ছে না।"}
+ if(songsBox)songsBox.textContent="লোড হচ্ছে…";
+ try{
+  const {data:songs,error}=await db.from("songs").select("id,title,artist").order("created_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  songsBox.innerHTML=(songs||[]).length?songs.map(x=>'<div class="home-member"><strong>'+escapeHtml(x.title||"Untitled song")+'</strong> — '+escapeHtml(x.artist||"Unknown artist")+'</div>').join(""):'';
+ }catch(e){songsBox.textContent="প্রকাশিত গানের তথ্য এখনো পাওয়া যাচ্ছে না।"}
+}
+async function loadSongs(){
+ const box=$("songList");if(!db||!box)return;box.innerHTML='<div class="empty">Loading songs…</div>';
+ try{
+  favoriteIds=new Set();
+  if(currentUser){const f=await db.from("favorites").select("song_id").eq("user_id",currentUser.id);if(!f.error)favoriteIds=new Set((f.data||[]).map(x=>x.song_id))}
+  const term=$("songSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(200);
+  if(term){const idFilter=/^[0-9a-f-]{36}$/i.test(term)?",id.eq."+term:"";query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%"+idFilter);}
+  const {data,error}=await query;if(error)throw error;renderSongCards(data,box);
+ }catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check database access")+'</div>'}
+}
+async function toggleFavorite(song,button){
+ if(!currentUser){say("authStatus","Log in to save a song to Favorites.");$("authCard").scrollIntoView({behavior:"smooth"});return}
+ button.disabled=true;
+ try{
+  if(favoriteIds.has(song.id)){const {error}=await db.from("favorites").delete().eq("user_id",currentUser.id).eq("song_id",song.id);if(error)throw error;favoriteIds.delete(song.id);button.textContent="♡ Favorite"}
+  else{const {error}=await db.from("favorites").insert({user_id:currentUser.id,song_id:song.id});if(error&&!/duplicate|unique/i.test(error.message))throw error;favoriteIds.add(song.id);button.textContent="♥ Saved"}
+ }catch(e){say("authStatus","Could not update Favorites: "+(e.message||"Please try again."))}
+ finally{button.disabled=false}
+}
+async function loadFavorites(){
+ const box=$("favoriteList");if(!box)return;if(!currentUser){box.innerHTML='<p class="muted">Log in to see your saved songs.</p>';return}
+ box.innerHTML='<div class="empty">Loading favorites…</div>';
+ try{
+  const {data,error}=await db.from("favorites").select("song_id").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(error)throw error;
+  const ids=(data||[]).map(x=>x.song_id);favoriteIds=new Set(ids);
+  if(!ids.length){box.innerHTML='<p class="muted">No favorites yet. Press ♡ Favorite on a song in Discover.</p>';return}
+  const {data:songs,error:songError}=await db.from("songs").select("id,user_id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").in("id",ids);if(songError)throw songError;
+  const order=new Map(ids.map((id,i)=>[id,i]));songs.sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));renderSongCards(songs,box);
+ }catch(e){box.innerHTML='<p class="muted">Could not load Favorites: '+escapeHtml(e.message||"")+'</p>'}
+}
+$("saveLyricsBtn").onclick=async()=>{
+ const btn=$("saveLyricsBtn"),title=$("lyTitle").value.trim(),artist=$("lyArtist").value.trim(),lyrics=$("lyText").value.trim();
+ if(!currentUser||!db){say("lyricsStatus","প্রথমে লগইন করুন।");return}
+ if(!title||!artist||!lyrics){say("lyricsStatus","গানের নাম, শিল্পীর নাম ও সম্পূর্ণ Lyrics লিখুন।");return}
+ if(!$("lyRights").checked){say("lyricsStatus","Lyrics-এর মালিকানা বা ব্যবহারের অনুমতি নিশ্চিত করুন।");return}
+ btn.disabled=true;say("lyricsStatus","Lyrics সংরক্ষণ হচ্ছে…");
+ try{
+  const {data,error}=await db.from("lyrics_uploads").insert({user_id:currentUser.id,title,artist,lyrics,status:"published"}).select("id").single();
+  if(error)throw error;
+  say("lyricsStatus","সফলভাবে আপলোড হয়েছে! আপনার Lyrics ID: "+data.id+" — My Songs-এ নাম দিয়ে খুঁজুন।");
+  $("lyTitle").value="";$("lyArtist").value="";$("lyText").value="";$("lyRights").checked=false;await loadMySongs();
+ }catch(e){say("lyricsStatus","আপলোড হয়নি: "+(e.message||"Supabase SQL সেটআপ পরীক্ষা করুন।"))}
+ finally{btn.disabled=false}
+};
+$("autoSongFile").addEventListener("change",()=>{const f=$("autoSongFile").files?.[0];$("autoSongFileInfo").textContent=f?("নির্বাচিত ফাইল: "+f.name+" • "+(f.size/1024/1024).toFixed(1)+" MB"):"ফাইল নির্বাচন করলে তার নাম এখানে দেখাবে।";if(f&&!$("autoSongTitle").value.trim())$("autoSongTitle").value=f.name.replace(/\\.[^.]+$/,"").replace(/[_-]+/g," ")});
+$("prepareAutoSongBtn").onclick=async()=>{const btn=$("prepareAutoSongBtn"),f=$("autoSongFile").files?.[0],url=$("autoSongUrl").value.trim(),title=$("autoSongTitle").value.trim();if(!currentUser){say("autoSongStatus","প্রথমে আপনার অ্যাকাউন্টে লগইন করুন।");return}if(!title){say("autoSongStatus","আগে গানের নাম লিখুন।");return}if(!f){say("autoSongStatus",url?"YouTube লিংক সরাসরি প্রসেসিং এখনো চালু নয়। অনুমোদিত অডিও ফাইল নির্বাচন করুন।":"অডিও ফাইল নির্বাচন করুন।");return}if(!f.type.startsWith("audio/")){say("autoSongStatus","এই প্রথম সংস্করণে অডিও ফাইল ব্যবহার করুন; ভিডিও প্রসেসিং এখনো চালু নয়।");return}if(f.size>25*1024*1024){say("autoSongStatus","এই সংস্করণে অডিও ফাইল ২৫ MB-এর মধ্যে রাখুন।");return}if(!db){say("autoSongStatus","সার্ভারের সঙ্গে সংযোগ নেই। পরে আবার চেষ্টা করুন।");return}btn.disabled=true;$("autoSongResult").classList.add("hidden");say("autoSongStatus","অডিও আপলোড হচ্ছে…");try{const jobId=crypto.randomUUID(),path=currentUser.id+"/"+jobId+"/"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("song-processing").upload(path,f,{upsert:false,contentType:f.type||"application/octet-stream"});if(up.error)throw up.error;const ins=await db.from("song_processing_jobs").insert({id:jobId,user_id:currentUser.id,song_title:title,source_type:"audio",source_path:path,status:"queued"});if(ins.error)throw ins.error;say("autoSongStatus","AI দিয়ে Lyrics ও Instrumental তৈরি হচ্ছে…");const result=await db.functions.invoke("prepare-song",{body:{job_id:jobId}});if(result.error)throw result.error;const data=result.data||{};if(data.status==="completed"&&data.instrumental_path){const signed=await db.storage.from("song-processing").createSignedUrl(data.instrumental_path,3600,{download:title.replace(/[^a-zA-Z0-9\\u0980-\\u09FF]+/g,"-")+"-instrumental.mp3"});if(signed.error)throw signed.error;$("autoSongLyrics").value=data.lyrics||"";$("autoSongAudio").src=signed.data.signedUrl;$("autoSongAudio").classList.remove("hidden");$("downloadAutoSongBtn").disabled=false;$("downloadAutoSongBtn").onclick=()=>{const a=document.createElement("a");a.href=signed.data.signedUrl;a.download=title+"-instrumental.mp3";a.click()};$("sendAutoSongToUpload").disabled=!(data.lyrics||"").trim();$("autoSongResult").classList.remove("hidden");say("autoSongStatus","প্রস্তুত! Lyrics ও Instrumental তৈরি হয়েছে। Instrumental ডাউনলোড করে Upload Release-এ Audio হিসেবে নির্বাচন করুন।")}else if(data.status==="partial"){ $("autoSongLyrics").value=data.lyrics||"";$("autoSongResult").classList.remove("hidden");say("autoSongStatus",data.message||"Lyrics তৈরি হয়েছে, কিন্তু Instrumental তৈরি হয়নি।")}else{throw new Error(data.message||data.error||"AI প্রসেসিং সম্পন্ন হয়নি।")}}catch(e){say("autoSongStatus","প্রসেসিং হয়নি: "+(e.message||"সার্ভার সেটিংস পরীক্ষা করুন।"))}finally{btn.disabled=false}};
+$("sendAutoSongToUpload").onclick=()=>{const title=$("autoSongTitle").value.trim(),lyrics=$("autoSongLyrics").value.trim();if(!title||!lyrics)return;$("upTitle").value=title;$("lyrics").value=lyrics;showView("upload");say("uploadStatus","প্রস্তুত Lyrics বসানো হয়েছে। Instrumental Music ফাইলটি তৈরি হলে আপলোড রিলিজে নির্বাচন করুন।")};
+$("mySongSearch").addEventListener("input",()=>loadMySongs());
+let profileSaveTimer=null,profileSaving=false;
+function profileDraftKey(){return "banglaStarProfileDraft:"+currentUser.id}
+function keepProfileDraft(){
+ if(!currentUser)return;
+ try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name:$("profileName").value,bio:$("profileBio").value}))}catch(e){}
+}
+async function saveProfile(showMessage=true){
+ if(!currentUser||!db)return false;
+ const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim(),photo=$("profilePhoto")?.files?.[0];
+ if(!display_name){if(showMessage)say("profileStatus","Enter your singer name.");return false}
+ keepProfileDraft();
+ if(profileSaving)return false;
+ profileSaving=true;
+ if(showMessage)say("profileStatus","Saving profile…");
+ try{
+  let avatar_url=$("profileAvatar").dataset.url||null;
+  if(photo){if(!isImageFile(photo))throw Error("ছবির ফাইলটি JPG, PNG বা WEBP হতে হবে।");const cropped=await makeProfileCrop(photo,Number($("profileZoom").value)||1.24);const path=currentUser.id+"/profile-"+Date.now()+".webp";avatar_url=await uploadAsset(cropped,path);$("profileAvatar").src=avatar_url;$("profileAvatar").dataset.url=avatar_url;$("profileAvatar").style.setProperty("--avatar-zoom","1")}
+  const {error}=await db.from("profiles").upsert({id:currentUser.id,user_id:currentUser.id,display_name,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:"id"});
+  if(error)throw error;
+  $("profileDisplayName").textContent=display_name;$("menuProfileName").textContent=display_name;$("menuProfileAvatar").src=avatar_url||DEFAULT_AVATAR;$("profileBioText").textContent=bio||"Your music, your identity.";if(onlineChannel&&currentUser){const bsId="BS-"+String(currentUser.id).replace(/-/g,"").slice(-6).toUpperCase();onlineChannel.track({user_id:currentUser.id,display_name,avatar_url:avatar_url||DEFAULT_AVATAR,bs_id:bsId}).then(renderOnlineMembers).catch(()=>{})}
+  try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name,bio}))}catch(e){}
+  if(showMessage)say("profileStatus","Profile saved to your account.");
+  return true;
+ }catch(e){
+  if(showMessage)say("profileStatus","Saved on this phone as a draft. Account save failed: "+(e.message||"Please try again."));
+  return false;
+ }finally{profileSaving=false}
+}
+async function loadProfile(){
+ if(!currentUser||!db)return;
+ 
+ $("profileName").value=suggestedArtistName(currentUser);
+ const privateId="BS-"+String(currentUser.id).replace(/-/g,"").slice(-6).toUpperCase();$("profilePrivateId").textContent="My Bangla Star ID: "+privateId;
+ $("profileDisplayName").textContent=suggestedArtistName(currentUser)||"My Singer Profile";$("menuProfileName").textContent=suggestedArtistName(currentUser)||"My Profile";$("profileAvatar").src=DEFAULT_AVATAR;$("profileAvatar").dataset.url="";$("menuProfileAvatar").src=DEFAULT_AVATAR;
+ $("profileBio").value="";
+ let serverLoaded=false;
+ try{
+  const {data,error}=await db.from("profiles").select("display_name,bio,avatar_url").eq("user_id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(data){$("profileName").value=data.display_name||suggestedArtistName(currentUser);$("profileBio").value=data.bio||"";$("profileDisplayName").textContent=data.display_name||suggestedArtistName(currentUser);$("menuProfileName").textContent=data.display_name||suggestedArtistName(currentUser);$("profileBioText").textContent=data.bio||"Your music, your identity.";if(data.avatar_url){$("profileAvatar").src=data.avatar_url;$("profileAvatar").dataset.url=data.avatar_url;$("menuProfileAvatar").src=data.avatar_url}else{$("menuProfileAvatar").src=DEFAULT_AVATAR}serverLoaded=true}
+  const {count,error:countError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",currentUser.id);
+  if(countError)throw countError;
+  $("profileStats").textContent="Followers: "+(count||0);
+  const {count:followingCount,error:followingError}=await db.from("follows").select("*",{count:"exact",head:true}).eq("follower_id",currentUser.id);if(followingError)throw followingError;$("profileFollowingCount").textContent="Following: "+(followingCount||0);
+  $("profileLikesCount").textContent="Likes: —";
+ }catch(e){say("profileStatus","Could not load account profile: "+(e.message||""))}
+ try{
+  const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"null");
+  if(draft&&!serverLoaded){$("profileName").value=draft.display_name||$("profileName").value;$("profileBio").value=draft.bio||""}
+ }catch(e){}
+}
+["profileName","profileBio"].forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  keepProfileDraft();
+  say("profileStatus","Draft kept on this phone. Saving to your account…");
+  clearTimeout(profileSaveTimer);
+  profileSaveTimer=setTimeout(()=>saveProfile(false).then(ok=>say("profileStatus",ok?"Profile saved to your account.":"Draft kept on this phone; account save failed. Press Save profile to retry.")),1200);
+ });
+});
+$("saveProfileBtn").onclick=()=>saveProfile(true);
+let profileCropObjectUrl=null;
+function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("profileCropPreview").style.setProperty("--avatar-zoom",String(z));$("profileZoomValue").textContent="Zoom: "+Math.round(z*100)+"%"}
+$("profileZoom").addEventListener("input",updateProfileZoom);
+$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!isImageFile(f)){say("profileStatus","ছবির JPG, PNG বা WEBP ফাইল নির্বাচন করুন।");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","Adjust the photo zoom, then press Save profile.")});
+function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/Math.max(1,zoom);const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(img,sx,sy,side,side,0,0,512,512);canvas.toBlob(blob=>blob?resolve(new File([blob],"profile.webp",{type:"image/webp"})):reject(new Error("Could not prepare the cropped photo.")),"image/webp",0.92)}catch(e){reject(e)}};img.onerror=()=>reject(new Error("Could not read the selected photo."));img.src=URL.createObjectURL(file)})}
+async function loadMySongs(){
+ const boxes=[$("mySongList"),$("uploadMySongList")].filter(Boolean);
+ if(!boxes.length||!currentUser||!db)return;
+ boxes.forEach(box=>box.innerHTML='<p class="muted">গান ও Lyrics লোড হচ্ছে…</p>');
+ try{
+  const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(200);
+  if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
+  const {data,error}=await query;if(error)throw error;
+  let lq=db.from("lyrics_uploads").select("id,user_id,title,artist,lyrics,created_at").eq("status","published").order("created_at",{ascending:false}).limit(100);
+  if(term){const idFilter=/^[0-9a-f-]{36}$/i.test(term)?",id.eq."+term:"";lq=lq.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%"+idFilter);}
+  const {data:lyricData,error:le}=await lq;if(le)throw new Error("Lyrics টেবিল সেটআপ বাকি: "+le.message);
+  boxes.forEach(box=>{
+   box.innerHTML="";
+   if(data?.length)renderSongCards(data,box);
+   (lyricData||[]).forEach(item=>{
+    const card=document.createElement("div");card.className="song";
+    card.innerHTML='<div class="songhead"><div class="cover">📝</div><div><strong>'+escapeHtml(item.title)+'</strong><div class="songmeta">Lyrics • '+escapeHtml(item.artist)+'<br>Lyrics ID: '+escapeHtml(item.id)+'<br>Uploader ID: '+escapeHtml(item.user_id)+'</div></div></div><details><summary>সম্পূর্ণ Lyrics দেখুন</summary><div class="lyrics">'+escapeHtml(item.lyrics)+'</div></details><button type="button" class="secondary smallbtn" data-use-lyrics>এই Lyrics দিয়ে গান তৈরি করুন</button>';
+    card.querySelector("[data-use-lyrics]").onclick=()=>{$("upTitle").value=item.title;$("upArtist").value=item.artist;$("lyrics").value=item.lyrics;showView("upload");say("uploadStatus","Lyrics ID "+item.id+" থেকে Lyrics বসানো হয়েছে। এখন নিজের অনুমতিপ্রাপ্ত Music/Audio নির্বাচন করুন।")};
+    box.appendChild(card);
+   });
+   if(!box.children.length)box.innerHTML='<p class="muted">এই নামে কোনো প্রকাশিত গান বা Lyrics পাওয়া যায়নি।</p>';
+  });
+ }catch(e){boxes.forEach(box=>box.innerHTML='<p class="muted">গান/Lyrics লোড হয়নি: '+escapeHtml(e.message||"")+'</p>')}
+}
+let selectedMemberId=null,memberSearchTimer=null,memberRelationMode="followers";
+async function searchMembers(){
+ const box=$("memberSearchResults"),term=$("memberSearchInput")?.value.trim().replace(/[,%()]/g," ").replace(/\\s+/g," ");
+ if(!box||!currentUser||!db)return;
+ if(!term){box.innerHTML='<p class="muted">নাম লিখলে সদস্যের প্রোফাইল দেখাবে।</p>';return}
+ box.innerHTML='<p class="muted">সদস্য খোঁজা হচ্ছে…</p>';
+ try{
+  const {data,error}=await db.from("profiles").select("user_id,display_name,avatar_url,bio").ilike("display_name","%"+term+"%").order("updated_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  const rows=(data||[]).filter(x=>x.user_id!==currentUser.id);
+  box.innerHTML="";
+  if(!rows.length){box.innerHTML='<p class="muted">এই নামে কোনো সদস্য পাওয়া যায়নি।</p>';return}
+  rows.forEach(p=>{
+   const item=document.createElement("div");item.className="home-member";item.style.display="flex";item.style.alignItems="center";item.style.gap="10px";
+   const img=document.createElement("img");img.src=p.avatar_url||DEFAULT_AVATAR;img.alt="";img.style.cssText="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #ffc45d";
+   const info=document.createElement("div");info.style.flex="1";const name=document.createElement("strong");name.textContent=p.display_name||"Singer";info.appendChild(name);
+   const open=document.createElement("button");open.type="button";open.className="secondary";open.textContent="প্রোফাইল দেখুন";open.onclick=()=>{selectedMemberId=p.user_id;showView("memberProfile")};
+   item.append(img,info,open);box.appendChild(item);
+  });
+ }catch(e){box.innerHTML='<p class="muted">সদস্য খোঁজা যাচ্ছে না: '+escapeHtml(e.message||"")+'</p>'}
+}
+$("memberSearchInput")?.addEventListener("input",()=>{clearTimeout(memberSearchTimer);memberSearchTimer=setTimeout(searchMembers,350)});
+async function loadMemberProfile(){
+ if(!currentUser||!db||!selectedMemberId)return;
+ $("memberProfileStatus").textContent="প্রোফাইল লোড হচ্ছে…";
+ try{
+  const {data:p,error}=await db.from("profiles").select("user_id,display_name,avatar_url,bio").eq("user_id",selectedMemberId).maybeSingle();
+  if(error)throw error;if(!p)throw Error("এই সদস্যের প্রোফাইল পাওয়া যায়নি।");
+  $("memberProfileName").textContent=p.display_name||"Singer";$("memberProfileAvatar").src=p.avatar_url||DEFAULT_AVATAR;$("memberProfileBio").textContent=p.bio||"";
+  const [{count:followers,error:fe},{count:following,error:ge},{data:mine,error:me}]=await Promise.all([
+   db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",selectedMemberId),
+   db.from("follows").select("*",{count:"exact",head:true}).eq("follower_id",selectedMemberId),
+   db.from("follows").select("followed_id").eq("follower_id",currentUser.id).eq("followed_id",selectedMemberId)
+  ]);
+  if(fe||ge||me)throw fe||ge||me;
+  $("memberFollowersButton").textContent="Followers: "+(followers||0);$("memberFollowingButton").textContent="Following: "+(following||0);
+  const followingMe=(mine||[]).length>0;$("memberFollowButton").textContent=followingMe?"Following":"Follow";$("memberFollowButton").disabled=followingMe;
+  $("memberProfileStatus").textContent="";
+  $("memberFollowersButton").onclick=()=>loadMemberRelations("followers");$("memberFollowingButton").onclick=()=>loadMemberRelations("following");
+  await loadMemberRelations("followers");
+ }catch(e){$("memberProfileStatus").textContent="প্রোফাইল লোড হয়নি: "+(e.message||"")}
+}
+async function loadMemberRelations(mode){
+ if(!selectedMemberId||!db)return;memberRelationMode=mode;
+ $("memberRelationHeading").textContent=mode==="followers"?"Followers":"Following";
+ $("memberRelationList").innerHTML='<p class="muted">তালিকা লোড হচ্ছে…</p>';
+ try{
+  const col=mode==="followers"?"followed_id":"follower_id",other=mode==="followers"?"follower_id":"followed_id";
+  const {data:links,error}=await db.from("follows").select(other).eq(col,selectedMemberId).limit(300);if(error)throw error;
+  const ids=[...new Set((links||[]).map(x=>x[other]).filter(Boolean))];$("memberRelationList").innerHTML="";
+  if(!ids.length){$("memberRelationList").innerHTML='<p class="muted">এখনো কেউ নেই।</p>';return}
+  const {data:profiles,error:pe}=await db.from("profiles").select("user_id,display_name,avatar_url").in("user_id",ids);if(pe)throw pe;
+  (profiles||[]).forEach(p=>{const row=document.createElement("div");row.className="home-member";row.style.display="flex";row.style.alignItems="center";row.style.gap="10px";const img=document.createElement("img");img.src=p.avatar_url||DEFAULT_AVATAR;img.style.cssText="width:40px;height:40px;border-radius:50%;object-fit:cover";const name=document.createElement("strong");name.textContent=p.display_name||"Singer";row.append(img,name);$("memberRelationList").appendChild(row)});
+ }catch(e){$("memberRelationList").innerHTML='<p class="muted">তালিকা দেখা যাচ্ছে না: '+escapeHtml(e.message||"")+'</p>'}
+}
+$("memberFollowButton")?.addEventListener("click",async()=>{if(!selectedMemberId||!currentUser)return;const b=$("memberFollowButton");b.disabled=true;try{const {error}=await db.from("follows").insert({follower_id:currentUser.id,followed_id:selectedMemberId});if(error)throw error;b.textContent="Following";$("memberProfileStatus").textContent="আপনি এই সদস্যকে Follow করেছেন।";await loadMemberProfile()}catch(e){$("memberProfileStatus").textContent="Follow করা যায়নি: "+(e.message||"");b.disabled=false}});
+async function followSinger(userId,button){
+ if(!currentUser||!userId||userId===currentUser.id)return;
+ button.disabled=true;
+ const {error}=await db.from("follows").insert({follower_id:currentUser.id,followed_id:userId});
+ if(error){say("profileStatus",/duplicate|unique/i.test(error.message)?"You already follow this singer.":"Follow is unavailable until the Follow database setup is active.");button.disabled=false;return}
+ button.textContent="Following";button.disabled=true;
+}
+
+function chooseSong(s){selectedSong=s;$("singEmpty").classList.add("hidden");$("singPanel").classList.remove("hidden");$("singTitle").textContent=s.title;$("singArtist").textContent="Artist: "+(s.artist||"Unknown");$("singAudio").pause();$("singAudio").crossOrigin="anonymous";$("singAudio").src=s.audio_url;$("recordedPlayback").classList.add("hidden");$("downloadRecord").classList.add("hidden");renderLyrics(s);showView("sing")}
+function renderLyrics(s){
+ const area=$("singLyrics");area.innerHTML="";
+ const timed=Array.isArray(s.timed_lyrics)?s.timed_lyrics:[];
+ const lines=timed.length?timed.map(l=>({text:l.text||"",time:Number(l.time)||0})):
+  String(s.lyrics||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,time:null}));
+ lines.forEach((l,i)=>{const d=document.createElement("div");d.className="lyricline";d.textContent=l.text;d.dataset.time=l.time===null?"":String(l.time);d.dataset.index=i;area.appendChild(d)});
+ let lastActive=-1;
+ $("singAudio").ontimeupdate=()=>{
+  const audio=$("singAudio"),t=audio.currentTime,duration=audio.duration||0;
+  let active=-1;
+  if(timed.length){lines.forEach((l,i)=>{if(t>=l.time)active=i})}
+  else if(duration>0&&lines.length){active=Math.min(lines.length-1,Math.floor((t/duration)*lines.length))}
+  const nodes=area.querySelectorAll(".lyricline");
+  nodes.forEach((d,i)=>{d.classList.toggle("current",i===active);if(i===active){const start=timed.length?lines[i].time:(duration/lines.length)*i;const next=i<lines.length-1?(timed.length?lines[i+1].time:(duration/lines.length)*(i+1)):duration;const span=Math.max(.5,next-start);const progress=Math.max(0,Math.min(100,((t-start)/span)*100));d.style.setProperty("--fill",progress+"%")}else d.style.removeProperty("--fill")});
+  if(active>=0&&active!==lastActive){nodes[active].scrollIntoView({block:"center",behavior:"smooth"});lastActive=active}
+ };
+}
+
+let previewUrl=null,recordingBusy=false,recordingStopping=false,recordDestination=null;
+function releaseRecordingResources(){micStream?.getTracks().forEach(t=>t.stop());micStream=null;if(micSource){try{micSource.disconnect()}catch{}micSource=null}if(micRecordGain){try{micRecordGain.disconnect()}catch{}micRecordGain=null}if(recordDestination){try{musicGain?.disconnect(recordDestination)}catch{}try{micHighPass?.disconnect()}catch{}try{micCompressor?.disconnect()}catch{}try{micRecordGain?.disconnect()}catch{}try{micRecordDelay?.disconnect()}catch{}micHighPass=null;micCompressor=null;micRecordDelay=null;recordDestination=null}recordingBusy=false;recordingStopping=false;$("playAndRecord").disabled=false;$("stopRecordBtn").classList.add("hidden")}
+function showRecording(blob){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);$("recordedPlayback").src=previewUrl;$("recordedPlayback").classList.remove("hidden");$("reviewHeading").classList.remove("hidden");$("downloadRecord").classList.remove("hidden");$("deleteRecord").classList.remove("hidden");const mime=blob.type||"audio/webm",ext=mime.includes("mp4")?"m4a":mime.includes("ogg")?"ogg":"webm";$("downloadRecord").onclick=()=>{const a=document.createElement("a");a.href=previewUrl;a.download="Bangla-Star-test-recording."+ext;a.click()};say("recordStatus","Test recording ready. Listen carefully before deciding what to do next.");}
+async function stopAutomaticRecording(message){if(recordingStopping)return;recordingStopping=true;const active=mediaRecorder;if(active&&active.state!=="inactive"){await new Promise(resolve=>{active.addEventListener("stop",resolve,{once:true});try{active.stop()}catch{resolve()}})}releaseRecordingResources();if(message)say("recordStatus",message)}
+$("playAndRecord").onclick=async()=>{try{if(recordingBusy)return;if(!selectedSong)throw Error("Choose a song first.");const audio=$("singAudio");if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("Microphone recording is not supported here. Open the HTTPS app in Chrome.");$("playAndRecord").disabled=true;say("recordStatus","Please allow microphone access to begin.");micStream=await navigator.mediaDevices.getUserMedia({audio:true});const micTrack=micStream.getAudioTracks()[0];if(!micTrack||!micTrack.enabled||micTrack.readyState!=="live")throw Error("Microphone opened, but no active microphone audio track was found. Check the phone microphone and Chrome permission.");audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});if(!musicSource){musicSource=audioContext.createMediaElementSource(audio);musicGain=audioContext.createGain();musicGain.gain.value=1.0;musicSource.connect(musicGain);musicGain.connect(audioContext.destination)}await audioContext.resume();recordDestination=audioContext.createMediaStreamDestination();musicGain.connect(recordDestination);micSource=audioContext.createMediaStreamSource(micStream);micHighPass=audioContext.createBiquadFilter();micHighPass.type="highpass";micHighPass.frequency.value=90;micHighPass.Q.value=0.707;micCompressor=audioContext.createDynamicsCompressor();micCompressor.threshold.value=-20;micCompressor.knee.value=12;micCompressor.ratio.value=3;micCompressor.attack.value=0.008;micCompressor.release.value=0.22;micRecordGain=audioContext.createGain();micRecordGain.gain.value=1.25;micRecordDelay=audioContext.createDelay(1.1);micRecordDelay.delayTime.value=0;micSource.connect(micHighPass);micHighPass.connect(micCompressor);micCompressor.connect(micRecordGain);micRecordGain.connect(micRecordDelay);micRecordDelay.connect(recordDestination);mixedStream=recordDestination.stream;recordedChunks=[];const supported=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));mediaRecorder=new MediaRecorder(mixedStream,supported?{mimeType:supported}:undefined);const recorder=mediaRecorder;recorder.ondataavailable=e=>{if(e.data?.size)recordedChunks.push(e.data)};recorder.onerror=()=>{say("recordStatus","Recording error. Please try again.");releaseRecordingResources()};recorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:recorder.mimeType||"audio/webm"});if(blob.size)showRecording(blob);else say("recordStatus","No audio was captured. Check microphone permission and try again.")};recordingBusy=true;recorder.start(250);$("stopRecordBtn").classList.remove("hidden");if("speechSynthesis" in window&&"SpeechSynthesisUtterance" in window){window.speechSynthesis.cancel();await new Promise(resolve=>{const intro=new SpeechSynthesisUtterance("বাংলা স্টার কারাওকে, জীবন খান");intro.lang="bn-BD";intro.rate=0.88;let done=false;const finish=()=>{if(done)return;done=true;resolve()};intro.onend=finish;intro.onerror=finish;window.speechSynthesis.speak(intro);setTimeout(finish,6500)});}await audio.play();say("recordStatus","Recording your voice and music together. Press Stop whenever you want.");}catch(e){if(mediaRecorder&&mediaRecorder.state!=="inactive"){try{mediaRecorder.stop()}catch{}}releaseRecordingResources();const micErrors={NotAllowedError:"Microphone permission was denied by the browser or Android app. Allow Microphone for the app that opened Bangla Star (Chrome or WebInto), then reload.",SecurityError:"Microphone is blocked because this page is not in a secure context. Open the HTTPS Bangla Star address.",NotFoundError:"No microphone was found. Check that a microphone or headset is connected.",NotReadableError:"The microphone is busy or unavailable. Close other apps using the mic, then try again.",OverconstrainedError:"This phone cannot use the requested microphone settings. Try again with the default microphone."};say("recordStatus",micErrors[e.name]||(e.message||"Could not start recording."));}};
+$("stopRecordBtn").onclick=async()=>{const audio=$("singAudio");audio.pause();await stopAutomaticRecording("Recording stopped by you. Your test recording is ready to review.");};
+$("singAudio").addEventListener("ended",()=>{stopAutomaticRecording("Song finished. Your test recording is ready to review.");});
+$("singAudio").addEventListener("pause",()=>{if(recordingBusy&&$("singAudio").currentTime>0&&!$("singAudio").ended)stopAutomaticRecording("Playback paused. Your test recording is ready to review.");});
+$("deleteRecord").onclick=()=>{if(mediaRecorder&&mediaRecorder.state!=="inactive"){try{mediaRecorder.stop()}catch{}}releaseRecordingResources();if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}recordedChunks=[];$("recordedPlayback").pause();$("recordedPlayback").removeAttribute("src");$("recordedPlayback").classList.add("hidden");$("reviewHeading").classList.add("hidden");$("downloadRecord").classList.add("hidden");$("deleteRecord").classList.add("hidden");say("recordStatus","Test recording deleted. Nothing has been released.");};
+refreshAuth();
+</script>
+</body>
 </html>
