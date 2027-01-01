@@ -649,6 +649,13 @@ button.settings-row { background:transparent!important; }
   .bottom-nav button.active { background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)!important; }
 }
 
+
+/* Bangla Star: clearer Sing section shortcuts on small Android screens */
+#singView .row:first-of-type{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;margin:14px 0 20px!important}
+#singView .row:first-of-type button{width:100%;min-height:54px;margin:0!important;padding:12px 9px!important;white-space:normal!important;line-height:1.35!important;text-align:center!important}
+#singView>h2,#singView>h3{color:#fff!important;text-shadow:0 1px 2px #080b18!important}
+#singView .muted{color:#e1e7ff!important}
+@media(max-width:360px){#singView .row:first-of-type{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
