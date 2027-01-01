@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.jibonkhan8851prog.banglastar",
+  "appName": "Bangla Star",
+  "webDir": "www",
+  "server": {
+    "url": "https://jibonkhan8851-prog.github.io/BanglaStar/BanglaStar.html",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
