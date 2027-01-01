@@ -681,6 +681,31 @@ a{color:#8edbff!important}
 .home-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .home-actions button{margin:0}
 
+
+/* Restore the original vivid Bangla Star palette on a black background */
+body{background:#050508!important;color:#fff!important;animation:none!important}
+header{background:linear-gradient(110deg,#8f159b 0%,#5430b8 52%,#087eaa 100%)!important}
+header h1{color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important}
+header .creator-name{color:#fff!important;-webkit-text-fill-color:#fff!important}
+header p:not(.creator-name){color:#e8eaff!important;-webkit-text-fill-color:#e8eaff!important}
+.card{background:linear-gradient(135deg,#30204f 0%,#24234d 100%)!important;border:1px solid #7651ad!important;color:#fff!important}
+.card h2,.card h3,.songtitle,.artist-name,.section-title{color:#ffd166!important;-webkit-text-fill-color:#ffd166!important;background:none!important;animation:none!important}
+.muted,.songmeta,.userline,label,.profile-bio,.profile-id{color:#d8d0ef!important;-webkit-text-fill-color:#d8d0ef!important;background:none!important;animation:none!important}
+input,textarea,select{background:#101020!important;color:#fff!important;border:1px solid #7651ad!important}
+input::placeholder,textarea::placeholder{color:#aaa2c4!important;opacity:1}
+button,button.primary,button.secondary,button.pink,button.danger{color:#fff!important;-webkit-text-fill-color:#fff!important;background-image:none!important;animation:none!important;text-shadow:none!important}
+button.primary{background:linear-gradient(110deg,#f02e9a,#a444d5,#287bd5)!important;border:1px solid #e7a6ff!important}
+button.secondary{background:linear-gradient(110deg,#b72db1,#6650d6,#287bd5)!important;border:1px solid #c8a5ff!important}
+button.pink{background:linear-gradient(110deg,#ed6ca5,#b72db1,#6650d6)!important}
+button.danger{background:#9c394b!important}
+.lyrics{background:#050508!important;color:#fff0c9!important}
+.lyricline{background-image:linear-gradient(100deg,#ff35a8 0%,#ff713d 14%,#ffe34f 28%,#72f05c 42%,#22e6d2 56%,#39a2ff 70%,#a45cff 84%,#ff4fc3 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:gentleNameShimmer 18s ease-in-out infinite!important}
+#singLyrics .lyricline.current{background-image:linear-gradient(90deg,#ff4fa3,#ffc247,#25c9c3,#a45bff)!important;background-size:100% 100%!important}
+a{color:#65d9ff!important}
+#singView .sing-shortcuts{position:sticky;top:0;z-index:20;background:#17102b;border:1px solid #7651ad;border-radius:14px;padding:10px;margin:10px 0 16px;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+#singView .sing-shortcuts button{width:100%;min-height:48px;margin:0!important;font-size:13px!important}
+.home-welcome{background:linear-gradient(135deg,#30204f,#171b35)!important}
+
 </style>
 </head>
 <body>
@@ -789,7 +814,7 @@ a{color:#8edbff!important}
    <details class="song"><summary><strong>8. Features still being built</strong></summary><p>Separate Solo and Duet collaboration, singer IDs and Follow, full profiles, notifications, rewards, language settings, and the secure Owner Control Center still need implementation and backend setup. Do not assume these are available until they appear and are tested in the app.</p></details>
    <div class="card"><h3>Bangla Star Karaoke • Jibon Khan</h3><p class="muted">Need help? First note the screen name and the exact error message. Never share your password, verification code, or private login link with anyone.</p></div>
   </section>
-  <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>🎤 Sing — গান বিভাগ</h2><p class="muted">গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।</p><div class="row" style="flex-wrap:wrap;gap:8px;margin:12px 0 18px"><button type="button" class="primary" data-open-view="upload">⬆️ গান আপলোড করুন</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 গান রিলিজ করুন</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button></div><h3>রেকর্ডিং স্টুডিও</h3><p class="muted">My Songs থেকে গান সার্চ করে একটি গান বেছে নিন, তারপর মিউজিক ও লিরিক্সের সঙ্গে গাইতে পারবেন।</p><div id="singEmpty" class="empty">My Songs থেকে আগে একটি গান বেছে নিন।</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
+  <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>🎤 Sing — গান বিভাগ</h2><p class="muted">গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="upload">⬆️ গান আপলোড করুন</button><button type="button" class="primary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 গান রিলিজ করুন</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button></div><h3>রেকর্ডিং স্টুডিও</h3><p class="muted">My Songs থেকে গান সার্চ করে একটি গান বেছে নিন, তারপর মিউজিক ও লিরিক্সের সঙ্গে গাইতে পারবেন।</p><div id="singEmpty" class="empty">My Songs থেকে আগে একটি গান বেছে নিন।</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
  </div>
  <div class="foot home-footer">Bangla Star Karaoke • Jibon Khan</div>
 </div>
