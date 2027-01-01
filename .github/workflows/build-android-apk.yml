@@ -10,6 +10,7 @@ on:
       - 'package-lock.json'
       - 'capacitor.config.json'
       - 'www/**'
+      - 'assets/**'
       - '.github/workflows/build-android-apk.yml'
 
 permissions:
@@ -39,6 +40,30 @@ jobs:
           fi
       - name: Sync web app
         run: npx cap sync android
+      - name: Generate golden launcher icons
+        run: |
+          npm install --no-save sharp
+          node <<'NODE'
+          const fs = require('fs');
+          const sharp = require('sharp');
+          const source = 'assets/bangla-star-golden-icon.svg';
+          const densities = { 'mipmap-mdpi':48, 'mipmap-hdpi':72, 'mipmap-xhdpi':96, 'mipmap-xxhdpi':144, 'mipmap-xxxhdpi':192 };
+          (async () => {
+            for (const [folder, size] of Object.entries(densities)) {
+              const dir = 'android/app/src/main/res/' + folder;
+              fs.mkdirSync(dir, { recursive: true });
+              await sharp(source).resize(size, size).png().toFile(dir + '/ic_launcher.png');
+              await sharp(source).resize(size, size).png().toFile(dir + '/ic_launcher_round.png');
+            }
+            const adaptive = 'android/app/src/main/res/mipmap-anydpi-v26';
+            if (fs.existsSync(adaptive)) {
+              for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
+                const file = adaptive + '/' + name;
+                if (fs.existsSync(file)) fs.unlinkSync(file);
+              }
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
       - name: Build installable debug APK
         working-directory: android
         run: |
