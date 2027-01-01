@@ -785,6 +785,21 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
  -webkit-text-fill-color:#ffffff!important;caret-color:#ffd166!important;
  -webkit-box-shadow:0 0 0 1000px #101020 inset!important;box-shadow:0 0 0 1000px #101020 inset!important;
 }
+
+/* Android login: force the email, password and phone entry boxes to remain visible */
+#authCard label{display:block!important;visibility:visible!important;opacity:1!important}
+#authCard input#email,#authCard input#password,#authCard input#phoneNumber{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:50px!important;min-height:50px!important;
+ padding:12px 14px!important;margin:6px 0 14px!important;
+ background:#101020!important;color:#ffffff!important;
+ -webkit-text-fill-color:#ffffff!important;border:2px solid #b18aff!important;
+ border-radius:10px!important;font-size:16px!important;line-height:24px!important;
+}
+#authCard input#email::placeholder,#authCard input#password::placeholder,#authCard input#phoneNumber::placeholder{
+ color:#d8cdea!important;-webkit-text-fill-color:#d8cdea!important;opacity:1!important;
+}
+
 </style>
 </head>
 <body>
