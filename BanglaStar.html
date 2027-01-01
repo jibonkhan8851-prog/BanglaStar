@@ -979,7 +979,12 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
   <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
   <section id="discoverView" class="home-welcome" aria-label="Bangla Star Karaoke Home">
     <div class="home-dashboard">
-     <div id="homeMemberList" class="home-online-list" aria-label="অনলাইন সদস্য"></div>
+     <button type="button" class="secondary" id="homeMemberSearchToggle">🔎 Search / সদস্য খুঁজুন</button>
+     <div id="homeMemberSearchPanel" class="hidden">
+      <input id="memberSearchInput" type="search" placeholder="সদস্যের নাম বা ID লিখুন" aria-label="সদস্যের নাম বা ID লিখুন">
+      <div id="memberSearchResults"></div>
+     </div>
+     <div id="homeMemberList" class="home-online-list" aria-label="আপনার Follow Back করা অনলাইন সদস্য"></div>
     </div>
    </section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
@@ -1255,16 +1260,24 @@ async function startOnlinePresence(){
  });
 }
 async function loadHomeDashboard(){
-  const membersBox=$("homeMemberList");
-  if(!db||!currentUser)return;
-  startOnlinePresence();
-  if(membersBox)membersBox.innerHTML='';
-  try{
-   const {data:profiles,error}=await db.from("profiles").select("user_id,display_name,avatar_url").order("updated_at",{ascending:false}).limit(200);
-   if(error)throw error;
-   onlineDirectory=(profiles||[]).filter(p=>p.user_id).map(p=>({user_id:p.user_id,display_name:p.display_name||"Bangla Star Singer",avatar_url:p.avatar_url||DEFAULT_AVATAR,bs_id:"BS-"+String(p.user_id).replace(/-/g,"").slice(-6).toUpperCase()}));
-   renderOnlineMembers();
-  }catch(e){if(membersBox)membersBox.innerHTML=''}
+ const membersBox=$("homeMemberList");
+ if(!db||!currentUser)return;
+ startOnlinePresence();
+ if(membersBox)membersBox.innerHTML="";
+ try{
+  const {data:following,error:fe}=await db.from("follows").select("followed_id").eq("follower_id",currentUser.id).limit(1000);
+  if(fe)throw fe;
+  const followingIds=[...new Set((following||[]).map(x=>x.followed_id).filter(Boolean))];
+  if(!followingIds.length){onlineDirectory=[];renderOnlineMembers();return}
+  const {data:followers,error:re}=await db.from("follows").select("follower_id").eq("followed_id",currentUser.id).in("follower_id",followingIds).limit(1000);
+  if(re)throw re;
+  const mutualIds=[...new Set((followers||[]).map(x=>x.follower_id).filter(Boolean))];
+  if(!mutualIds.length){onlineDirectory=[];renderOnlineMembers();return}
+  const {data:profiles,error:pe}=await db.from("profiles").select("user_id,display_name,avatar_url").in("user_id",mutualIds);
+  if(pe)throw pe;
+  onlineDirectory=(profiles||[]).filter(p=>p.user_id).map(p=>({user_id:p.user_id,display_name:p.display_name||"Bangla Star Singer",avatar_url:p.avatar_url||DEFAULT_AVATAR,bs_id:"BS-"+String(p.user_id).replace(/-/g,"").slice(-6).toUpperCase()}));
+  renderOnlineMembers();
+ }catch(e){onlineDirectory=[];if(membersBox)membersBox.innerHTML='<p class="muted">অনলাইন সদস্যের তালিকা লোড হয়নি।</p>'}
 }
 async function loadSongs(){
  const box=$("songList");if(!db||!box)return;box.innerHTML='<div class="empty">Loading songs…</div>';
@@ -1427,6 +1440,7 @@ async function searchMembers(){
  }catch(e){box.innerHTML='<p class="muted">সদস্য খোঁজা যাচ্ছে না: '+escapeHtml(e.message||"")+'</p>'}
 }
 $("memberSearchInput")?.addEventListener("input",()=>{clearTimeout(memberSearchTimer);memberSearchTimer=setTimeout(searchMembers,350)});
+$("homeMemberSearchToggle")?.addEventListener("click",()=>{const panel=$("homeMemberSearchPanel");if(!panel)return;panel.classList.toggle("hidden");if(!panel.classList.contains("hidden"))$("memberSearchInput")?.focus();else{$("memberSearchInput").value="";$("memberSearchResults").innerHTML="";}});
 async function loadMemberProfile(){
  if(!currentUser||!db||!selectedMemberId)return;
  $("memberProfileStatus").textContent="প্রোফাইল লোড হচ্ছে…";
