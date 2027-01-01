@@ -931,6 +931,7 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
     <div class="home-dashboard">
      <div class="home-stat"><strong id="homeMemberCount">—</strong><span>মোট সদস্য</span></div>
      <section class="home-section"><h2>🟢 এখন অনলাইনে আছেন</h2><div id="homeMemberList" class="home-online-list"><span class="muted">অনলাইন সদস্য লোড হচ্ছে…</span></div></section>
+     <section class="home-section"><h2>🔎 সদস্য খুঁজুন</h2><p>সদস্যের বর্তমান প্রোফাইল নাম লিখে খুঁজুন।</p><input id="memberSearchInput" type="search" maxlength="60" placeholder="সদস্যের নাম লিখুন"><div id="memberSearchResults" class="home-list"><p class="muted">নাম লিখলে সদস্যের প্রোফাইল দেখাবে।</p></div></section>
      <section class="home-section"><h2>🎵 প্রকাশিত গান</h2><div id="homeReleasedSongs" class="home-list"></div></section>
      <section class="home-section"><h2>❔ অ্যাপ ব্যবহারের গাইড</h2><p>অ্যাকাউন্ট, গান খোঁজা, আপলোড, রিলিজ ও রেকর্ডিং শেখার নির্দেশিকা।</p><button type="button" class="secondary" data-open-view="training">গাইড দেখুন</button></section>
     </div>
@@ -951,6 +952,7 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
    <button class="primary" id="saveUploadBtn">Save Upload Draft</button><div class="status" id="uploadStatus"></div><button type="button" class="secondary" data-open-view="release">🚀 Release পেজে যান</button>
   </section>
   <section id="releaseView" class="card hidden"><h2>🚀 Release — গান প্রকাশ করুন</h2><p class="muted">Upload Draft পরীক্ষা করে এখান থেকে প্রকাশ করুন। প্রকাশিত গান Discover ও My Songs-এ যাবে।</p><div id="releaseDraftList"><p class="muted">Upload Draft লোড হচ্ছে…</p></div><div class="status" id="releaseStatus"></div><button type="button" class="secondary" data-open-view="upload">⬆️ নতুন গান আপলোড</button></section>
+   <section id="memberProfileView" class="card hidden profile-page"><button type="button" class="secondary" data-open-view="discover">← ফিরে যান</button><div class="profile-hero"><div class="profile-avatar-wrap"><img id="memberProfileAvatar" class="profile-avatar" alt="Member profile picture"></div><h2 id="memberProfileName">Member profile</h2><p id="memberProfileBio" class="profile-bio"></p><div class="profile-stats"><button type="button" class="secondary" id="memberFollowersButton">Followers: 0</button><button type="button" class="secondary" id="memberFollowingButton">Following: 0</button></div><button type="button" class="primary" id="memberFollowButton">Follow</button><div class="status" id="memberProfileStatus"></div></div><div class="profile-edit"><h3 id="memberRelationHeading">Connections</h3><div id="memberRelationList" class="home-list"></div></div></section>
    <section id="profileView" class="card hidden profile-page">
    <div class="row" style="justify-content:flex-end;gap:8px;margin-bottom:10px"><button type="button" class="secondary" data-open-view="settings">⚙️ Settings / সেটিংস</button></div>
    <div class="profile-hero">
@@ -1038,8 +1040,8 @@ function applyLanguage(lang){const chosen=lang==="bn"?"bn":"en";document.documen
 $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));let initialLanguage="en";try{initialLanguage=localStorage.getItem("banglaStarLanguage")||"en"}catch(e){}applyLanguage(initialLanguage);
 
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const VALID_VIEWS=["discover","favorites","mysongs","upload","lyrics","release","sing","profile","training","settings","menu","room","messages","notice"];
-function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="lyrics")say("lyricsStatus","");if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
+const VALID_VIEWS=["discover","favorites","mysongs","upload","lyrics","release","sing","profile","memberProfile","training","settings","menu","room","messages","notice"];
+function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="lyrics")say("lyricsStatus","");if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();if(view==="memberProfile")loadMemberProfile();window.scrollTo(0,0)}
 try{history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""))}catch(e){/* Keep login usable when embedded browsers block history changes. */}
 window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
@@ -1359,6 +1361,62 @@ async function loadMySongs(){
   });
  }catch(e){boxes.forEach(box=>box.innerHTML='<p class="muted">গান/Lyrics লোড হয়নি: '+escapeHtml(e.message||"")+'</p>')}
 }
+let selectedMemberId=null,memberSearchTimer=null,memberRelationMode="followers";
+async function searchMembers(){
+ const box=$("memberSearchResults"),term=$("memberSearchInput")?.value.trim().replace(/[,%()]/g," ").replace(/\\s+/g," ");
+ if(!box||!currentUser||!db)return;
+ if(!term){box.innerHTML='<p class="muted">নাম লিখলে সদস্যের প্রোফাইল দেখাবে।</p>';return}
+ box.innerHTML='<p class="muted">সদস্য খোঁজা হচ্ছে…</p>';
+ try{
+  const {data,error}=await db.from("profiles").select("user_id,display_name,avatar_url,bio").ilike("display_name","%"+term+"%").order("updated_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  const rows=(data||[]).filter(x=>x.user_id!==currentUser.id);
+  box.innerHTML="";
+  if(!rows.length){box.innerHTML='<p class="muted">এই নামে কোনো সদস্য পাওয়া যায়নি।</p>';return}
+  rows.forEach(p=>{
+   const item=document.createElement("div");item.className="home-member";item.style.display="flex";item.style.alignItems="center";item.style.gap="10px";
+   const img=document.createElement("img");img.src=p.avatar_url||DEFAULT_AVATAR;img.alt="";img.style.cssText="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #ffc45d";
+   const info=document.createElement("div");info.style.flex="1";const name=document.createElement("strong");name.textContent=p.display_name||"Singer";info.appendChild(name);
+   const open=document.createElement("button");open.type="button";open.className="secondary";open.textContent="প্রোফাইল দেখুন";open.onclick=()=>{selectedMemberId=p.user_id;showView("memberProfile")};
+   item.append(img,info,open);box.appendChild(item);
+  });
+ }catch(e){box.innerHTML='<p class="muted">সদস্য খোঁজা যাচ্ছে না: '+escapeHtml(e.message||"")+'</p>'}
+}
+$("memberSearchInput")?.addEventListener("input",()=>{clearTimeout(memberSearchTimer);memberSearchTimer=setTimeout(searchMembers,350)});
+async function loadMemberProfile(){
+ if(!currentUser||!db||!selectedMemberId)return;
+ $("memberProfileStatus").textContent="প্রোফাইল লোড হচ্ছে…";
+ try{
+  const {data:p,error}=await db.from("profiles").select("user_id,display_name,avatar_url,bio").eq("user_id",selectedMemberId).maybeSingle();
+  if(error)throw error;if(!p)throw Error("এই সদস্যের প্রোফাইল পাওয়া যায়নি।");
+  $("memberProfileName").textContent=p.display_name||"Singer";$("memberProfileAvatar").src=p.avatar_url||DEFAULT_AVATAR;$("memberProfileBio").textContent=p.bio||"";
+  const [{count:followers,error:fe},{count:following,error:ge},{data:mine,error:me}]=await Promise.all([
+   db.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",selectedMemberId),
+   db.from("follows").select("*",{count:"exact",head:true}).eq("follower_id",selectedMemberId),
+   db.from("follows").select("followed_id").eq("follower_id",currentUser.id).eq("followed_id",selectedMemberId)
+  ]);
+  if(fe||ge||me)throw fe||ge||me;
+  $("memberFollowersButton").textContent="Followers: "+(followers||0);$("memberFollowingButton").textContent="Following: "+(following||0);
+  const followingMe=(mine||[]).length>0;$("memberFollowButton").textContent=followingMe?"Following":"Follow";$("memberFollowButton").disabled=followingMe;
+  $("memberProfileStatus").textContent="";
+  $("memberFollowersButton").onclick=()=>loadMemberRelations("followers");$("memberFollowingButton").onclick=()=>loadMemberRelations("following");
+  await loadMemberRelations("followers");
+ }catch(e){$("memberProfileStatus").textContent="প্রোফাইল লোড হয়নি: "+(e.message||"")}
+}
+async function loadMemberRelations(mode){
+ if(!selectedMemberId||!db)return;memberRelationMode=mode;
+ $("memberRelationHeading").textContent=mode==="followers"?"Followers":"Following";
+ $("memberRelationList").innerHTML='<p class="muted">তালিকা লোড হচ্ছে…</p>';
+ try{
+  const col=mode==="followers"?"followed_id":"follower_id",other=mode==="followers"?"follower_id":"followed_id";
+  const {data:links,error}=await db.from("follows").select(other).eq(col,selectedMemberId).limit(300);if(error)throw error;
+  const ids=[...new Set((links||[]).map(x=>x[other]).filter(Boolean))];$("memberRelationList").innerHTML="";
+  if(!ids.length){$("memberRelationList").innerHTML='<p class="muted">এখনো কেউ নেই।</p>';return}
+  const {data:profiles,error:pe}=await db.from("profiles").select("user_id,display_name,avatar_url").in("user_id",ids);if(pe)throw pe;
+  (profiles||[]).forEach(p=>{const row=document.createElement("div");row.className="home-member";row.style.display="flex";row.style.alignItems="center";row.style.gap="10px";const img=document.createElement("img");img.src=p.avatar_url||DEFAULT_AVATAR;img.style.cssText="width:40px;height:40px;border-radius:50%;object-fit:cover";const name=document.createElement("strong");name.textContent=p.display_name||"Singer";row.append(img,name);$("memberRelationList").appendChild(row)});
+ }catch(e){$("memberRelationList").innerHTML='<p class="muted">তালিকা দেখা যাচ্ছে না: '+escapeHtml(e.message||"")+'</p>'}
+}
+$("memberFollowButton")?.addEventListener("click",async()=>{if(!selectedMemberId||!currentUser)return;const b=$("memberFollowButton");b.disabled=true;try{const {error}=await db.from("follows").insert({follower_id:currentUser.id,followed_id:selectedMemberId});if(error)throw error;b.textContent="Following";$("memberProfileStatus").textContent="আপনি এই সদস্যকে Follow করেছেন।";await loadMemberProfile()}catch(e){$("memberProfileStatus").textContent="Follow করা যায়নি: "+(e.message||"");b.disabled=false}});
 async function followSinger(userId,button){
  if(!currentUser||!userId||userId===currentUser.id)return;
  button.disabled=true;
