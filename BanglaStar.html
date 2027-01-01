@@ -813,10 +813,19 @@ header .creator-name{
  text-shadow:0 0 9px rgba(255,175,110,.22)!important;
  animation:none!important;
 }
+
+/* Home dashboard: real account and release data only; creator footer always uses its own gradient */
+.home-dashboard{min-height:55vh;padding:10px 2px 18px}
+.home-stat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;margin:8px 0 14px;border:1px solid #7651ad;border-radius:15px;background:rgba(30,19,61,.42)}
+.home-stat strong{font-size:30px;color:#ffe08a}.home-stat span{font-size:13px;color:#e8dff7}
+.home-section{padding:14px;margin:12px 0;border:1px solid rgba(177,138,255,.34);border-radius:14px;background:rgba(17,24,44,.22)}
+.home-section h2{font-size:17px;margin:0 0 10px}.home-section p{color:#d7d0e8;font-size:13px;line-height:1.5}.home-list{color:#eee;font-size:13px;line-height:1.7}.home-list:empty:after{content:''}
+.home-member{padding:7px 0;border-bottom:1px solid rgba(177,138,255,.18)}.home-member:last-child{border-bottom:0}
+.home-footer{background-image:linear-gradient(100deg,#ff35a8 0%,#ffb347 30%,#fff078 50%,#39d6d0 72%,#a45cff 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 8px rgba(255,175,110,.25)!important}
 </style>
 </head>
 <body>
-<header><h1>🎤 Bangla Star Karaoke</h1><p class="creator-name">Jibon Khan</p><div class="language-bar"><label for="languageSelect" style="display:inline-block;margin:5px;color:#fff">Language</label><select id="languageSelect" aria-label="Choose language" style="width:auto;min-width:125px;padding:8px 12px;border-radius:9px;background:#17102b;color:#fff;border:1px solid #c8a5ff"><option value="en">English</option><option value="bn">বাংলা</option></select></div></header>
+<header><h1>🎤 Bangla Star Karaoke</h1><p class="creator-name">Jibon Khan</p></header>
 <div class="wrap">
  <div class="topline hidden"><div class="userline" id="userLine">Not signed in</div></div>
  <section class="card" id="authCard">
@@ -840,7 +849,14 @@ header .creator-name{
   <section id="roomView" class="card hidden"><h2>Room</h2><p class="muted">Room feature is being connected.</p></section>
   <section id="messagesView" class="card hidden"><h2>Messages</h2><p class="muted">Messages feature is being connected.</p></section>
   <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
-  <section id="discoverView" class="home-welcome" aria-label="Bangla Star Karaoke Home" style="min-height:58vh;background:transparent;border:0;box-shadow:none;padding:0;margin:0"></section>
+  <section id="discoverView" class="home-welcome" aria-label="Bangla Star Karaoke Home">
+    <div class="home-dashboard">
+     <div class="home-stat"><strong id="homeMemberCount">—</strong><span>মোট সদস্য</span></div>
+     <section class="home-section"><h2>👥 সদস্যদের Bangla Star ID</h2><div id="homeMemberList" class="home-list"></div></section>
+     <section class="home-section"><h2>🎵 প্রকাশিত গান</h2><div id="homeReleasedSongs" class="home-list"></div></section>
+     <section class="home-section"><h2>❔ অ্যাপ ব্যবহারের গাইড</h2><p>অ্যাকাউন্ট, গান খোঁজা, আপলোড, রিলিজ ও রেকর্ডিং শেখার নির্দেশিকা।</p><button type="button" class="secondary" data-open-view="training">গাইড দেখুন</button></section>
+    </div>
+   </section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
   <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">আপনার নিজের আপলোড ও রিলিজ করা গান এখানে পাবেন। এখানেই সার্চ করে সরাসরি Sing করতে পারবেন।</p><input id="mySongSearch" type="search" placeholder="Search your songs by title or artist"><div id="mySongList"><p class="muted">Loading your songs…</p></div></section>
   <section id="uploadView" class="card hidden">
@@ -893,7 +909,8 @@ header .creator-name{
      <button class="settings-row" type="button" data-settings-action="recharge"><span class="settings-icon">💳</span><span class="settings-copy"><strong>Recharge</strong></span><span class="settings-arrow">›</span></button>
      <button class="settings-row" type="button" data-settings-action="invite"><span class="settings-icon">🎁</span><span class="settings-copy"><strong>Friend Invitation Code</strong></span><span class="settings-arrow">›</span></button>
     </div>
-    <div class="settings-group"><h3>General</h3>
+    <div class="settings-group"><h3>Language / ভাষা</h3><div style="padding:12px 14px"><label for="languageSelect">অ্যাপের ভাষা নির্বাচন করুন</label><select id="languageSelect" aria-label="Choose language"><option value="en">English</option><option value="bn">বাংলা</option></select></div></div>
+     <div class="settings-group"><h3>General</h3>
      <button class="settings-row" type="button" data-settings-action="notifications"><span class="settings-icon">🔔</span><span class="settings-copy"><strong>Notification</strong></span><span class="settings-arrow">›</span></button>
      <button class="settings-row" type="button" data-settings-action="messages"><span class="settings-icon">✉️</span><span class="settings-copy"><strong>Messages</strong></span><span class="settings-arrow">›</span></button>
      <button class="settings-row" type="button" data-settings-action="general"><span class="settings-icon">⚙️</span><span class="settings-copy"><strong>General Settings</strong></span><span class="settings-arrow">›</span></button>
@@ -927,7 +944,7 @@ header .creator-name{
   <section id="singView" class="card hidden"><div class="foot" style="text-align:center;font-size:11px;margin-bottom:4px">Bangla Star Karaoke • Jibon Khan</div><h2>🎤 Sing — গান বিভাগ</h2><p class="muted">গান খোঁজা, নিজের গান আপলোড এবং রেকর্ডিং—সব এখানে।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="upload">⬆️ গান আপলোড করুন</button><button type="button" class="primary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 গান রিলিজ করুন</button><button type="button" class="secondary" data-open-view="favorites">♥ পছন্দের গান</button></div><h3>রেকর্ডিং স্টুডিও</h3><p class="muted">My Songs থেকে গান সার্চ করে একটি গান বেছে নিন, তারপর মিউজিক ও লিরিক্সের সঙ্গে গাইতে পারবেন।</p><div id="singEmpty" class="empty">My Songs থেকে আগে একটি গান বেছে নিন।</div><div id="singPanel" class="hidden"><h3 id="singTitle"></h3><p class="muted" id="singArtist"></p><audio id="singAudio" preload="auto" crossorigin="anonymous"></audio><div class="lyrics" id="singLyrics"></div><button class="primary" id="playAndRecord">▶ Play</button><button class="danger hidden" id="stopRecordBtn">■ Stop</button><h3 id="reviewHeading" class="hidden">Review your recording</h3><audio id="recordedPlayback" controls class="hidden"></audio><div class="row"><button class="secondary hidden" id="downloadRecord">Download recording</button><button class="danger hidden" id="deleteRecord">Delete test recording</button></div><div class="status" id="recordStatus"></div></div></section>
  </div>
  <div class="foot home-footer">Bangla Star Karaoke • Jibon Khan</div>
-<footer class="creator-name" style="text-align:center;padding:18px 10px;margin:12px auto 76px;font-weight:800">Bangla Star Karaoke — Jibon Khan</footer>
+
 </div>
 <script>
 const SUPABASE_URL = "https://wziljjpoztbdjryxksjc.supabase.co";
@@ -943,7 +960,7 @@ $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const VALID_VIEWS=["discover","favorites","mysongs","upload","release","sing","profile","training","settings","menu","room","messages","notice"];
-function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
+function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
 try{history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""))}catch(e){/* Keep login usable when embedded browsers block history changes. */}
 window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
@@ -1073,6 +1090,24 @@ function renderSongCards(data,box){
   if(!currentUser||!s.user_id||s.user_id===currentUser.id){fb.disabled=true;fb.textContent=!currentUser?"Log in to follow":s.user_id===currentUser.id?"Your song":"Follow unavailable"}else fb.onclick=()=>followSinger(s.user_id,fb);
   box.appendChild(el);
  });
+}
+async function loadHomeDashboard(){
+ const countBox=$("homeMemberCount"),membersBox=$("homeMemberList"),songsBox=$("homeReleasedSongs");
+ if(!db||!currentUser)return;
+ if(membersBox)membersBox.textContent="লোড হচ্ছে…";
+ if(songsBox)songsBox.textContent="লোড হচ্ছে…";
+ try{
+  const {data:members,error:memberError}=await db.from("profiles").select("user_id,display_name").order("updated_at",{ascending:false}).limit(100);
+  if(memberError)throw memberError;
+  const list=members||[];
+  if(countBox)countBox.textContent=String(list.length);
+  if(membersBox)membersBox.innerHTML=list.length?list.map(m=>'<div class="home-member">'+escapeHtml(m.display_name||"Bangla Star Singer")+' · BS-'+escapeHtml(String(m.user_id||"").replace(/-/g,"").slice(-6).toUpperCase())+'</div>').join(""):'';
+ }catch(e){if(countBox)countBox.textContent="—";if(membersBox)membersBox.textContent="সদস্যের তথ্য এখনো পাওয়া যাচ্ছে না।"}
+ try{
+  const {data:songs,error}=await db.from("songs").select("id,title,artist").order("created_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  songsBox.innerHTML=(songs||[]).length?songs.map(x=>'<div class="home-member"><strong>'+escapeHtml(x.title||"Untitled song")+'</strong> — '+escapeHtml(x.artist||"Unknown artist")+'</div>').join(""):'';
+ }catch(e){songsBox.textContent="প্রকাশিত গানের তথ্য এখনো পাওয়া যাচ্ছে না।"}
 }
 async function loadSongs(){
  const box=$("songList");if(!db||!box)return;box.innerHTML='<div class="empty">Loading songs…</div>';
