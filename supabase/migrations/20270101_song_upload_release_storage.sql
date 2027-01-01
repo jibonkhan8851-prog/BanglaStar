@@ -47,7 +47,7 @@ values (
   209715200,
   array[
     'audio/mpeg','audio/mp4','audio/wav','audio/aac','audio/ogg','audio/flac',
-    'image/jpeg','image/png','image/webp'
+    'image/jpeg','image/png','image/webp','image/heic','image/heif'
   ]
 )
 on conflict (id) do update
