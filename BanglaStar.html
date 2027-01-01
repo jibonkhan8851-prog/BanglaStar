@@ -906,7 +906,7 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
  </section>
  <div id="appArea" class="hidden">
   <nav class="nav bottom-nav" aria-label="Main navigation"><button class="active" data-view="discover"><span class="nav-icon">⌂</span><span data-i18n="home">Home</span></button><button data-view="sing"><span class="nav-icon">♫</span><span data-i18n="sing">Sing</span></button><button data-view="menu"><span class="nav-icon">☰</span><span data-i18n="menu">Menu</span></button><button data-view="messages"><span class="nav-icon">✉</span><span data-i18n="messages">Messages</span></button><button data-view="notice"><span class="nav-icon">♢</span><span data-i18n="notice">Notice</span></button><button data-view="profile"><span class="nav-icon">♙</span><span data-i18n="me">Me</span></button></nav>
-  <section id="menuView" class="card hidden"><h2>☰ Menu / মেনু</h2><div class="menu-profile-summary"><img id="menuProfileAvatar" alt="My profile picture" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E"><div><strong id="menuProfileName">My Profile</strong><small id="menuProfileId">Bangla Star ID</small></div></div><p class="muted">গান খোঁজা, আপলোড, রিলিজ এবং সব সেটিংস এখানে পাবেন।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="settings">⚙️ Settings / সেটিংস</button><button type="button" class="primary" data-open-view="mysongs">🔎 গান খুঁজুন / Search</button><button type="button" class="primary" data-open-view="upload">⬆️ Upload গান</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 Release</button><button type="button" class="secondary" data-open-view="favorites">♥ Favorites</button><button type="button" class="secondary" data-open-view="room">◉ Room</button><button type="button" class="secondary" data-open-view="notice">♢ Notice</button><button type="button" class="secondary" data-open-view="training">❔ Help & Training</button></div></section>
+  <section id="menuView" class="card hidden"><h2>☰ Menu / মেনু</h2><div class="menu-profile-summary"><img id="menuProfileAvatar" alt="My profile picture" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E"><div><strong id="menuProfileName">My Profile</strong><small id="menuProfileId">Bangla Star ID</small></div></div><p class="muted">গান খোঁজা, আপলোড, রিলিজ এবং সব সেটিংস এখানে পাবেন।</p><div class="sing-shortcuts"><button type="button" class="primary" data-open-view="settings">⚙️ Settings / সেটিংস</button><button type="button" class="primary" data-open-view="mysongs">🔎 গান খুঁজুন / Search</button><button type="button" class="primary" data-open-view="upload">⬆️ Upload গান</button><button type="button" class="secondary" data-open-view="lyrics">📝 Lyrics Upload</button><button type="button" class="secondary" data-open-view="mysongs">🎵 My Songs</button><button type="button" class="secondary" data-open-view="release">🚀 Release</button><button type="button" class="secondary" data-open-view="favorites">♥ Favorites</button><button type="button" class="secondary" data-open-view="room">◉ Room</button><button type="button" class="secondary" data-open-view="notice">♢ Notice</button><button type="button" class="secondary" data-open-view="training">❔ Help & Training</button></div></section>
   <section id="roomView" class="card hidden"><h2>Room</h2><p class="muted">Room feature is being connected.</p></section>
   <section id="messagesView" class="card hidden"><h2>Messages</h2><p class="muted">Messages feature is being connected.</p></section>
   <section id="noticeView" class="card hidden"><h2>Notice</h2><p class="muted">Notices and notifications will appear here.</p></section>
@@ -919,7 +919,8 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
     </div>
    </section>
   <section id="favoritesView" class="card hidden"><h2>♥ My Favorites</h2><p class="muted">Your saved songs. Open any song and sing it again.</p><div id="favoriteList"><div class="empty">Loading favorites…</div></div></section>
-  <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">আপনার নিজের আপলোড ও রিলিজ করা গান এখানে পাবেন। এখানেই সার্চ করে সরাসরি Sing করতে পারবেন।</p><input id="mySongSearch" type="search" placeholder="Search your songs by title or artist"><div id="mySongList"><p class="muted">Loading your songs…</p></div></section>
+  <section id="mySongsView" class="card hidden"><h2>My Songs</h2><p class="muted">গানের নাম, শিল্পী বা Lyrics ID দিয়ে নিজের ও অন্যদের প্রকাশিত গান/Lyrics খুঁজুন।</p><input id="mySongSearch" type="search" placeholder="গানের নাম, শিল্পী বা Lyrics ID লিখুন"><div id="mySongList"><p class="muted">গান ও Lyrics লোড হচ্ছে…</p></div><button type="button" class="secondary" data-open-view="lyrics">📝 নতুন Lyrics আপলোড</button></section>
+<section id="lyricsView" class="card hidden"><h2>📝 আলাদা Lyrics Upload</h2><p class="muted">শুধু নিজের লেখা বা অনুমতিপ্রাপ্ত Lyrics আপলোড করুন। প্রতিটি Lyrics-এর আলাদা ID হবে; আপনার Bangla Star অ্যাকাউন্টের সঙ্গেই যুক্ত থাকবে।</p><label>গানের নাম</label><input id="lyTitle" maxlength="160" placeholder="গানের নাম লিখুন"><label>শিল্পীর নাম</label><input id="lyArtist" maxlength="120" placeholder="শিল্পীর নাম লিখুন"><label>Lyrics (প্রতি লাইনে একটি লাইন)</label><textarea id="lyText" maxlength="30000" rows="10" placeholder="এখানে সম্পূর্ণ Lyrics লিখুন বা পেস্ট করুন"></textarea><label><input id="lyRights" type="checkbox" style="width:auto;margin-right:7px"> Lyrics আমার নিজের লেখা, অথবা প্রকাশ ও ব্যবহারের অনুমতি আছে।</label><button type="button" class="primary" id="saveLyricsBtn">Lyrics আপলোড করুন</button><div class="status" id="lyricsStatus"></div><p class="muted">আপলোডের পর Lyrics ID দেখাবে। My Songs-এ নাম বা ID দিয়ে খুঁজে পাবেন।</p><button type="button" class="secondary" data-open-view="mysongs">🔎 My Songs-এ খুঁজুন</button></section>
   <section id="uploadView" class="card hidden">
    <h2>⬆️ গান আপলোড করুন</h2>
    <p class="muted">এখানে গানের নাম, শিল্পীর তথ্য, অডিও ও লিরিক্স দিন। এটি শুধু Upload Draft হবে; প্রকাশ করতে আলাদা Release পেজে যান।</p>
@@ -1020,8 +1021,8 @@ function applyLanguage(lang){const chosen=lang==="bn"?"bn":"en";document.documen
 $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));let initialLanguage="en";try{initialLanguage=localStorage.getItem("banglaStarLanguage")||"en"}catch(e){}applyLanguage(initialLanguage);
 
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const VALID_VIEWS=["discover","favorites","mysongs","upload","release","sing","profile","training","settings","menu","room","messages","notice"];
-function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
+const VALID_VIEWS=["discover","favorites","mysongs","upload","lyrics","release","sing","profile","training","settings","menu","room","messages","notice"];
+function showView(view,options={}){if(!VALID_VIEWS.includes(view))view="discover";if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}VALID_VIEWS.forEach(v=>{const panel=$(v==="mysongs"?"mySongsView":v+"View");if(panel)panel.classList.toggle("hidden",v!==view)});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(e){}if(!options.fromHistory){const state={banglaStarView:view};try{if(options.replace)history.replaceState(state,"","#"+view);else history.pushState(state,"","#"+view)}catch(e){try{sessionStorage.setItem("banglaStarCurrentView",view)}catch(ignore){}}}if(view==="discover")loadHomeDashboard();if(view==="favorites")loadFavorites();if(view==="mysongs")loadMySongs();if(view==="lyrics")say("lyricsStatus","");if(view==="upload")restoreUploadDraft();if(view==="release")loadReleaseDrafts();if(view==="profile")loadProfile();window.scrollTo(0,0)}
 try{history.replaceState({banglaStarView:"discover"},"",location.pathname+location.search+(location.hash||""))}catch(e){/* Keep login usable when embedded browsers block history changes. */}
 window.addEventListener("popstate",event=>{const view=event.state?.banglaStarView||location.hash.slice(1)||"discover";if(currentUser)showView(view,{fromHistory:true});});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
@@ -1233,6 +1234,20 @@ async function loadFavorites(){
   const order=new Map(ids.map((id,i)=>[id,i]));songs.sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));renderSongCards(songs,box);
  }catch(e){box.innerHTML='<p class="muted">Could not load Favorites: '+escapeHtml(e.message||"")+'</p>'}
 }
+$("saveLyricsBtn").onclick=async()=>{
+ const btn=$("saveLyricsBtn"),title=$("lyTitle").value.trim(),artist=$("lyArtist").value.trim(),lyrics=$("lyText").value.trim();
+ if(!currentUser||!db){say("lyricsStatus","প্রথমে লগইন করুন।");return}
+ if(!title||!artist||!lyrics){say("lyricsStatus","গানের নাম, শিল্পীর নাম ও সম্পূর্ণ Lyrics লিখুন।");return}
+ if(!$("lyRights").checked){say("lyricsStatus","Lyrics-এর মালিকানা বা ব্যবহারের অনুমতি নিশ্চিত করুন।");return}
+ btn.disabled=true;say("lyricsStatus","Lyrics সংরক্ষণ হচ্ছে…");
+ try{
+  const {data,error}=await db.from("lyrics_uploads").insert({user_id:currentUser.id,title,artist,lyrics,status:"published"}).select("id").single();
+  if(error)throw error;
+  say("lyricsStatus","সফলভাবে আপলোড হয়েছে! আপনার Lyrics ID: "+data.id+" — My Songs-এ নাম দিয়ে খুঁজুন।");
+  $("lyTitle").value="";$("lyArtist").value="";$("lyText").value="";$("lyRights").checked=false;await loadMySongs();
+ }catch(e){say("lyricsStatus","আপলোড হয়নি: "+(e.message||"Supabase SQL সেটআপ পরীক্ষা করুন।"))}
+ finally{btn.disabled=false}
+};
 $("mySongSearch").addEventListener("input",()=>loadMySongs());
 let profileSaveTimer=null,profileSaving=false;
 function profileDraftKey(){return "banglaStarProfileDraft:"+currentUser.id}
@@ -1301,17 +1316,27 @@ function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const 
 async function loadMySongs(){
  const boxes=[$("mySongList"),$("uploadMySongList")].filter(Boolean);
  if(!boxes.length||!currentUser||!db)return;
- boxes.forEach(box=>box.innerHTML='<p class="muted">Loading your songs…</p>');
+ boxes.forEach(box=>box.innerHTML='<p class="muted">গান ও Lyrics লোড হচ্ছে…</p>');
  try{
   const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
   let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(200);
   if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
   const {data,error}=await query;if(error)throw error;
+  let lq=db.from("lyrics_uploads").select("id,user_id,title,artist,lyrics,created_at").eq("status","published").order("created_at",{ascending:false}).limit(100);
+  if(term)lq=lq.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
+  const {data:lyricData,error:le}=await lq;if(le)throw new Error("Lyrics টেবিল সেটআপ বাকি: "+le.message);
   boxes.forEach(box=>{
-   if(!data?.length){box.innerHTML='<p class="muted">এখনো কোনো প্রকাশিত গান নেই।</p>';return}
-   renderSongCards(data,box);
+   box.innerHTML="";
+   if(data?.length)renderSongCards(data,box);
+   (lyricData||[]).forEach(item=>{
+    const card=document.createElement("div");card.className="song";
+    card.innerHTML='<div class="songhead"><div class="cover">📝</div><div><strong>'+escapeHtml(item.title)+'</strong><div class="songmeta">Lyrics • '+escapeHtml(item.artist)+'<br>Lyrics ID: '+escapeHtml(item.id)+'<br>Uploader ID: '+escapeHtml(item.user_id)+'</div></div></div><details><summary>সম্পূর্ণ Lyrics দেখুন</summary><div class="lyrics">'+escapeHtml(item.lyrics)+'</div></details><button type="button" class="secondary smallbtn" data-use-lyrics>এই Lyrics দিয়ে গান তৈরি করুন</button>';
+    card.querySelector("[data-use-lyrics]").onclick=()=>{$("upTitle").value=item.title;$("upArtist").value=item.artist;$("lyrics").value=item.lyrics;showView("upload");say("uploadStatus","Lyrics ID "+item.id+" থেকে Lyrics বসানো হয়েছে। এখন নিজের অনুমতিপ্রাপ্ত Music/Audio নির্বাচন করুন।")};
+    box.appendChild(card);
+   });
+   if(!box.children.length)box.innerHTML='<p class="muted">এই নামে কোনো প্রকাশিত গান বা Lyrics পাওয়া যায়নি।</p>';
   });
- }catch(e){boxes.forEach(box=>box.innerHTML='<p class="muted">গান লোড হয়নি: '+escapeHtml(e.message||"")+'</p>')}
+ }catch(e){boxes.forEach(box=>box.innerHTML='<p class="muted">গান/Lyrics লোড হয়নি: '+escapeHtml(e.message||"")+'</p>')}
 }
 async function followSinger(userId,button){
  if(!currentUser||!userId||userId===currentUser.id)return;
