@@ -658,21 +658,39 @@ header > p:not(.creator-name){
    </div>
   </section>
   <section id="settingsView" class="card hidden settings-page">
-    <div class="settings-heading"><h2>Settings</h2><p class="muted">Manage your account and app preferences.</p></div>
-    <div class="settings-group"><h3>ACCOUNT</h3>
-     <button class="settings-row" type="button" data-settings-action="profile"><span class="settings-icon">👤</span><span class="settings-copy"><strong>My profile</strong><small>Profile photo, singer name and bio</small></span><span class="settings-arrow">›</span></button>
-     <button class="settings-row" type="button" data-settings-action="security"><span class="settings-icon">🔒</span><span class="settings-copy"><strong>Account & security</strong><small>Signed-in account and sign-in help</small></span><span class="settings-arrow">›</span></button>
+    <div class="settings-heading"><h2>Settings</h2></div>
+    <div class="settings-group"><h3>Personal Info</h3>
+     <button class="settings-row" type="button" data-settings-action="profile"><span class="settings-icon">👤</span><span class="settings-copy"><strong>Edit Profile</strong></span><span class="settings-arrow">›</span></button>
     </div>
-    <div class="settings-group"><h3>APP PREFERENCES</h3>
-     <button class="settings-row" type="button" data-settings-action="audio"><span class="settings-icon">🎙️</span><span class="settings-copy"><strong>Recording & microphone</strong><small>Microphone permission and recording help</small></span><span class="settings-arrow">›</span></button>
-     <button class="settings-row" type="button" data-settings-action="language"><span class="settings-icon">🌐</span><span class="settings-copy"><strong>Language</strong><small>Language options are being prepared</small></span><span class="settings-arrow">›</span></button>
-     <button class="settings-row" type="button" data-settings-action="notifications"><span class="settings-icon">🔔</span><span class="settings-copy"><strong>Notifications</strong><small>Notification controls are being prepared</small></span><span class="settings-arrow">›</span></button>
+    <div class="settings-group"><h3>Account</h3>
+     <button class="settings-row" type="button" data-settings-action="security"><span class="settings-icon">🔒</span><span class="settings-copy"><strong>Account Security</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="privacy"><span class="settings-icon">🛡️</span><span class="settings-copy"><strong>Account Privacy</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="blocked"><span class="settings-icon">🚫</span><span class="settings-copy"><strong>Blocked List</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="permissions"><span class="settings-icon">🔐</span><span class="settings-copy"><strong>Change Data Permissions</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="parental"><span class="settings-icon">👪</span><span class="settings-copy"><strong>Parental Control</strong></span><span class="settings-arrow">›</span></button>
     </div>
-    <div class="settings-group"><h3>SUPPORT</h3>
-     <button class="settings-row" type="button" data-settings-action="help"><span class="settings-icon">❔</span><span class="settings-copy"><strong>Help & training</strong><small>Guides and troubleshooting</small></span><span class="settings-arrow">›</span></button>
-     <div class="settings-row settings-static"><span class="settings-icon">🎤</span><span class="settings-copy"><strong>About Bangla Star</strong><small>Bangla Star Karaoke • Jibon Khan</small></span></div>
+    <div class="settings-group"><h3>Asset</h3>
+     <button class="settings-row" type="button" data-settings-action="noble"><span class="settings-icon">💎</span><span class="settings-copy"><strong>Noble</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="vip"><span class="settings-icon">👑</span><span class="settings-copy"><strong>VIP</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="recharge"><span class="settings-icon">💳</span><span class="settings-copy"><strong>Recharge</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="invite"><span class="settings-icon">🎁</span><span class="settings-copy"><strong>Friend Invitation Code</strong></span><span class="settings-arrow">›</span></button>
     </div>
-    <div class="settings-logout"><button class="danger" id="logoutBtn">Log out</button></div>
+    <div class="settings-group"><h3>General</h3>
+     <button class="settings-row" type="button" data-settings-action="notifications"><span class="settings-icon">🔔</span><span class="settings-copy"><strong>Notification</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="messages"><span class="settings-icon">✉️</span><span class="settings-copy"><strong>Messages</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="general"><span class="settings-icon">⚙️</span><span class="settings-copy"><strong>General Settings</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="autoplay"><span class="settings-icon">▶️</span><span class="settings-copy"><strong>Autoplay Settings</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="cache"><span class="settings-icon">🧹</span><span class="settings-copy"><strong>Clear Cache</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="network"><span class="settings-icon">📶</span><span class="settings-copy"><strong>Network Diagnosis</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-group"><h3>About</h3>
+     <button class="settings-row" type="button" data-settings-action="support"><span class="settings-icon">🎧</span><span class="settings-copy"><strong>Customer Service Center</strong></span><span class="settings-arrow">›</span></button>
+     <button class="settings-row" type="button" data-settings-action="about"><span class="settings-icon">🎤</span><span class="settings-copy"><strong>About Bangla Star</strong></span><span class="settings-arrow">›</span></button>
+    </div>
+    <div class="settings-logout">
+     <button class="secondary" type="button" data-settings-action="switch">Switch Account</button>
+     <button class="danger" id="logoutBtn">Log out</button>
+    </div>
     <div class="foot" style="text-align:center">Bangla Star Karaoke • Jibon Khan</div>
    </section>
    <section id="trainingView" class="card hidden">
@@ -703,7 +721,7 @@ function say(id,msg){$(id).textContent=msg}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showView(view){if(!currentUser){say("authStatus","Please log in or create an account to access Bangla Star.");$("authCard").scrollIntoView({behavior:"smooth"});return}["discover","favorites","upload","sing","profile","training","settings"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="discover")loadSongs();if(view==="favorites")loadFavorites();if(view==="profile")loadProfile()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="help"||a==="audio")showView("training");else if(a==="security"){alert("Your account is protected by the sign-in session. Use Log out below to sign out.");}else if(a==="language"||a==="notifications"){alert("This setting is not active yet. It will be enabled after the required app and backend setup.");}}));
+document.querySelectorAll("[data-settings-action]").forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.settingsAction;if(a==="profile")showView("profile");else if(a==="support")showView("training");else if(a==="switch"){if(confirm("Switch account? You will be signed out first.")){await db.auth.signOut();currentUser=null;await refreshAuth();}}else if(a==="about"){alert("Bangla Star Karaoke\\nCreated by Jibon Khan");}else if(a==="network"){alert(navigator.onLine?"Internet connection: Online\\nA full server diagnosis is not connected yet.":"Internet connection: Offline");}else if(a==="cache"){alert("Cache clearing is not connected yet. Your saved account and recordings have not been changed.");}else{const names={security:"Account Security",privacy:"Account Privacy",blocked:"Blocked List",permissions:"Change Data Permissions",parental:"Parental Control",noble:"Noble",vip:"VIP",recharge:"Recharge",invite:"Friend Invitation Code",notifications:"Notification",messages:"Messages",general:"General Settings",autoplay:"Autoplay Settings"};alert(names[a]+" is shown in the Settings menu, but its controls still need implementation. No account or privacy setting has been changed.");}}));
 async function auth(action){
  const status=$("authStatus"),login=$("loginBtn"),signup=$("signupBtn");
  if(!db){say("authStatus","Login service did not load. Check internet, reload this page, and try again.");return}
