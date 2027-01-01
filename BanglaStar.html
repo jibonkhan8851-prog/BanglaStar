@@ -863,7 +863,7 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
 /* Compact online member avatars and the signed-in user's menu identity */
 .home-online-list{display:flex;flex-direction:row;align-items:flex-start;gap:12px;overflow-x:auto;padding:7px 2px 12px;scrollbar-width:thin;}
 .home-online-member{flex:0 0 66px;width:66px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;}
-.home-online-member img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ffc45d;box-shadow:0 0 10px rgba(177,138,255,.35)}
+.home-online-member .home-avatar-wrap{position:relative;width:48px;height:48px;flex:0 0 48px}.home-online-member img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ffc45d;box-shadow:0 0 10px rgba(177,138,255,.35)}.home-online-member .presence-dot{position:absolute;right:-1px;bottom:0;width:11px;height:11px;border-radius:50%;border:2px solid #17112a;box-sizing:content-box}.home-online-member .presence-dot.online{background:#19d66b;box-shadow:0 0 7px rgba(25,214,107,.65)}.home-online-member .presence-dot.offline{background:#f04455;box-shadow:0 0 5px rgba(240,68,85,.45)}
 .home-online-member strong{font-size:11px;line-height:1.2;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
 .home-online-member small{font-size:9px;color:#d8c8ff;white-space:nowrap}
 .menu-profile-summary{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0 14px;border:1px solid rgba(177,138,255,.4);border-radius:14px;background:rgba(17,24,44,.35)}
@@ -1152,14 +1152,14 @@ function renderSongCards(data,box){
   box.appendChild(el);
  });
 }
+let onlineChannel=null,onlineChannelUserId=null,onlineDirectory=[];
 function renderOnlineMembers(){
- const box=$("homeMemberList");if(!box||!onlineChannel)return;
- const state=onlineChannel.presenceState(),members=[];
- Object.keys(state||{}).forEach(key=>(state[key]||[]).forEach(p=>{if(p&&p.user_id)members.push(p)}));
- const unique=Array.from(new Map(members.map(m=>[m.user_id,m])).values());
- box.innerHTML=unique.length?unique.map(m=>'<div class="home-online-member"><img src="'+escapeHtml(m.avatar_url||DEFAULT_AVATAR)+'" alt=""><strong>'+escapeHtml(m.display_name||"Bangla Star Singer")+'</strong><small>'+escapeHtml(m.bs_id||"")+'</small></div>').join(""):'<span class="muted">এখন কেউ অনলাইনে নেই।</span>';
+ const box=$("homeMemberList");if(!box)return;
+ const state=onlineChannel?onlineChannel.presenceState():{},onlineIds=new Set();
+ Object.keys(state||{}).forEach(key=>(state[key]||[]).forEach(p=>{if(p&&p.user_id)onlineIds.add(p.user_id)}));
+ const sorted=[...onlineDirectory].sort((a,b)=>Number(onlineIds.has(b.user_id))-Number(onlineIds.has(a.user_id))||String(a.display_name||"").localeCompare(String(b.display_name||"")));
+ box.innerHTML=sorted.length?sorted.map(m=>{const isOnline=onlineIds.has(m.user_id);return '<div class="home-online-member"><span class="home-avatar-wrap"><img src="'+escapeHtml(m.avatar_url||DEFAULT_AVATAR)+'" alt=""><i class="presence-dot '+(isOnline?'online':'offline')+'" aria-label="'+(isOnline?'Online':'Offline')+'"></i></span><strong>'+escapeHtml(m.display_name||"Bangla Star Singer")+'</strong><small>'+escapeHtml(m.bs_id||"")+'</small></div>'}).join(""):'<span class="muted">সদস্যের তথ্য পাওয়া যায়নি।</span>';
 }
-let onlineChannel=null,onlineChannelUserId=null;
 const DEFAULT_AVATAR='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%233b285e%27/%3E%3Ccircle cx=%2750%27 cy=%2735%27 r=%2719%27 fill=%27%23c6b6e8%27/%3E%3Cpath d=%27M10 100c3-25 18-38 40-38s37 13 40 38%27 fill=%27%23c6b6e8%27/%3E%3C/svg%3E';
 async function stopOnlinePresence(){
  const old=onlineChannel;onlineChannel=null;onlineChannelUserId=null;
@@ -1184,11 +1184,17 @@ async function startOnlinePresence(){
  });
 }
 async function loadHomeDashboard(){
- const countBox=$("homeMemberCount"),songsBox=$("homeReleasedSongs");
+ const countBox=$("homeMemberCount"),membersBox=$("homeMemberList"),songsBox=$("homeReleasedSongs");
  if(!db||!currentUser)return;
  startOnlinePresence();
- try{const {count,error}=await db.from("profiles").select("*",{count:"exact",head:true});if(error)throw error;if(countBox)countBox.textContent=String(count??0)}
- catch(e){if(countBox)countBox.textContent="—"}
+ if(membersBox)membersBox.innerHTML='<span class="muted">সদস্যদের তথ্য লোড হচ্ছে…</span>';
+ try{
+  const {data:profiles,error}=await db.from("profiles").select("user_id,display_name,avatar_url").order("updated_at",{ascending:false}).limit(200);
+  if(error)throw error;
+  onlineDirectory=(profiles||[]).filter(p=>p.user_id).map(p=>({user_id:p.user_id,display_name:p.display_name||"Bangla Star Singer",avatar_url:p.avatar_url||DEFAULT_AVATAR,bs_id:"BS-"+String(p.user_id).replace(/-/g,"").slice(-6).toUpperCase()}));
+  if(countBox)countBox.textContent=String(onlineDirectory.length);
+  renderOnlineMembers();
+ }catch(e){if(countBox)countBox.textContent="—";if(membersBox)membersBox.textContent="সদস্যের তথ্য পাওয়া যাচ্ছে না।"}
  if(songsBox)songsBox.textContent="লোড হচ্ছে…";
  try{
   const {data:songs,error}=await db.from("songs").select("id,title,artist").order("created_at",{ascending:false}).limit(30);
