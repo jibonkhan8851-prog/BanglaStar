@@ -807,7 +807,7 @@ $("publishBtn").onclick=async()=>{
   $("upTitle").value="";$("upArtist").value=suggestedArtistName(currentUser);$("audioFile").value="";$("artistPhoto").value="";$("lyrics").value="";$("timedLyrics").value="";$("rights").checked=false;
   if(uploadAudioUrl){URL.revokeObjectURL(uploadAudioUrl);uploadAudioUrl=null}
   $("uploadAudioPreview").pause();$("uploadAudioPreview").removeAttribute("src");$("audioPreviewBox").classList.add("hidden");$("artistPhotoPreview").classList.add("hidden");$("artistPhotoPreviewImg").removeAttribute("src");
-  await loadSongs();
+  await loadSongs();await loadMySongs();
  }catch(e){
   if(uploadedPaths.length){try{await db.storage.from(BUCKET).remove(uploadedPaths)}catch{}}
   say("uploadStatus","Release failed: "+(e.message||"Unknown error")+". Your song was not published. Check Supabase songs table, Storage bucket and access policies.");
@@ -931,7 +931,7 @@ async function loadMySongs(){
  const box=$("mySongList");if(!box||!currentUser||!db)return;
  box.innerHTML='<p class="muted">Loading your songs…</p>';
  try{
-  const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\\s+/g," ");
+  const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
   let query=db.from("songs").select("id,user_id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(200);
   if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
   const {data,error}=await query;if(error)throw error;
