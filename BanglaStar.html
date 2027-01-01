@@ -612,6 +612,43 @@ header > p:not(.creator-name){
  .wrap{padding-bottom:24px!important}
 }
 @media(min-width:801px){.bottom-nav{position:static!important;display:grid!important;grid-template-columns:repeat(6,1fr)!important}}
+
+/* Readability repair: keep Bangla Star colors, remove transparent rainbow text */
+body, p, label, small, summary, li, .muted, .status, .songmeta, .userline,
+.card h2, .card h3, .songtitle, .artist-name, .section-title, .foot,
+header h1, header p, .creator-name, #singTitle, #singArtist,
+.profile-page h2, .settings-heading h2, .settings-group>h3 {
+  color:#f7f4ff!important;
+  -webkit-text-fill-color:#f7f4ff!important;
+  background-image:none!important;
+  text-shadow:none!important;
+  animation:none!important;
+}
+.muted,.songmeta,.settings-group>h3 { color:#d7d0e8!important; -webkit-text-fill-color:#d7d0e8!important; }
+input,textarea,select {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#11182c!important;
+  border:1px solid #9a83c8!important;
+}
+input::placeholder,textarea::placeholder { color:#b9b0cc!important; -webkit-text-fill-color:#b9b0cc!important; opacity:1!important; }
+button,button * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:none!important;
+  animation:none!important;
+  background-clip:border-box!important;
+}
+button { background-image:var(--button-fill,linear-gradient(110deg,#7138b9,#3150a9))!important; }
+button.settings-row { background:transparent!important; }
+.card { color:#f7f4ff!important; }
+#singLyrics .lyricline { color:#f4e9c8!important; -webkit-text-fill-color:#f4e9c8!important; background-image:none!important; text-shadow:none!important; }
+#singLyrics .lyricline.current { color:#ffe36e!important; -webkit-text-fill-color:#ffe36e!important; background-image:none!important; }
+@media(max-width:800px){
+  .bottom-nav button { color:#fff!important; -webkit-text-fill-color:#fff!important; }
+  .bottom-nav button.active { background:linear-gradient(115deg,#f02e9a,#9b43d8,#e78b42)!important; }
+}
+
 </style>
 </head>
 <body>
