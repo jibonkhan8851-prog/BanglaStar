@@ -285,7 +285,24 @@ textarea.editor-fullscreen{
 
 
 .profile-page{padding:0!important;overflow:visible!important}
-.profile-hero{position:sticky;top:0;z-index:20;text-align:center;padding:58px 12px 12px;background:linear-gradient(145deg,#211638 0%,#17243a 100%);box-shadow:0 5px 16px rgba(0,0,0,.28)}.profile-settings-button{position:absolute!important;top:7px!important;right:8px!important;z-index:25!important;margin:0!important;min-height:36px;padding:7px 10px!important}.me-profile-stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:16px 10px}.profile-history{padding:14px 16px;border-top:1px solid #7651ad;overflow:visible}.profile-history p{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;max-height:none;-webkit-line-clamp:unset}.profile-history h3{margin:0 0 8px}.profile-avatar-wrap{display:block!important;visibility:visible!important;opacity:1!important}
+.profile-hero{position:sticky;top:0;z-index:20;text-align:center;padding:58px 12px 12px;background:linear-gradient(145deg,#211638 0%,#17243a 100%);box-shadow:0 5px 16px rgba(0,0,0,.28)}
+/* Compact, steady profile layout on mobile */
+#profileView{overflow-anchor:none;scroll-behavior:auto;touch-action:pan-y}
+#profileView .profile-hero{position:relative!important;top:auto!important;z-index:1!important;padding:12px 10px 8px!important;box-shadow:none!important}
+#profileView .profile-hero>.profile-avatar-wrap{width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;margin:0 auto 5px!important}
+#profileView .profile-hero h2{font-size:15px!important;line-height:1.25!important;margin:3px 0!important}
+#profileView .profile-id{font-size:11px!important;margin:2px 0!important}
+#profileView .profile-bio{font-size:12px!important;line-height:1.35!important;margin:5px auto 0!important;padding:0 6px!important}
+#profileView .me-profile-stats{gap:8px!important;padding:8px 5px!important;font-size:12px!important}
+#profileView .profile-history{padding:8px 10px!important}
+#profileView .profile-history h3{font-size:14px!important;margin:0 0 4px!important}
+#profileView .profile-history p{font-size:12px!important;line-height:1.35!important;margin:3px 0!important}
+#profileView .profile-edit{padding:10px!important;margin-top:8px!important}
+#profileView .profile-edit h3{font-size:15px!important;margin:0 0 7px!important}
+#profileView input,#profileView textarea,#profileView button{scroll-margin:10px;touch-action:pan-y}
+#profileView .avatar-adjust{padding:8px!important;margin:8px 0!important}
+#profileView #profileCropTouchArea{width:150px!important;height:150px!important;max-width:150px!important;max-height:150px!important}
+.profile-settings-button{position:absolute!important;top:7px!important;right:8px!important;z-index:25!important;margin:0!important;min-height:36px;padding:7px 10px!important}.me-profile-stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:16px 10px}.profile-history{padding:14px 16px;border-top:1px solid #7651ad;overflow:visible}.profile-history p{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;max-height:none;-webkit-line-clamp:unset}.profile-history h3{margin:0 0 8px}.profile-avatar-wrap{display:block!important;visibility:visible!important;opacity:1!important}
 .profile-hero>.profile-avatar-wrap{width:94px;height:94px;max-width:28vw;max-height:28vw;margin:0 auto 6px}.profile-avatar-wrap{display:block;width:116px;height:116px;max-width:36vw;max-height:36vw;margin:0 auto 7px;border-radius:50%;overflow:hidden;background:#17182b;border:4px solid #ff8fc8;box-shadow:0 0 0 4px rgba(155,131,255,.18),0 5px 18px rgba(0,0,0,.28)}.profile-avatar{display:block;width:100%;height:100%;border:0;border-radius:50%;object-fit:cover;object-position:50% 50%;transform:scale(var(--avatar-zoom,1));transform-origin:center center}
  .avatar-adjust{max-width:360px;margin:12px auto 16px;padding:12px;border:1px solid #7651ad;border-radius:14px;background:rgba(20,15,42,.45);text-align:center}.avatar-adjust .profile-avatar-wrap{width:210px;height:210px;margin:8px auto 12px;touch-action:none;overflow:hidden}.avatar-adjust .profile-avatar-wrap img{touch-action:none;user-select:none;-webkit-user-drag:none}.avatar-adjust input[type=range]{width:100%;accent-color:#ff8fc8}.avatar-adjust p{margin:5px 0;color:#ddd;font-size:13px}
 .profile-hero h2{margin:4px 0!important;font-size:16px!important;line-height:1.3!important}
