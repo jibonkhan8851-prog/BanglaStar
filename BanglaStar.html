@@ -1345,6 +1345,7 @@ async function saveProfile(showMessage=true){
   if(error)throw error;
   $("profileDisplayName").textContent=display_name;$("menuProfileName").textContent=display_name;$("menuProfileAvatar").src=avatar_url||DEFAULT_AVATAR;$("profileBioText").textContent=bio||"Your music, your identity.";if(onlineChannel&&currentUser){const bsId="BS-"+String(currentUser.id).replace(/-/g,"").slice(-6).toUpperCase();onlineChannel.track({user_id:currentUser.id,display_name,avatar_url:avatar_url||DEFAULT_AVATAR,bs_id:bsId}).then(renderOnlineMembers).catch(()=>{})}
   try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name,bio}))}catch(e){}
+  if(photo){$("avatarAdjustPanel").classList.add("hidden");$("profilePhoto").value="";if(profileCropObjectUrl){URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=null;}}
   if(showMessage)say("profileStatus","Profile saved to your account.");
   return true;
  }catch(e){
