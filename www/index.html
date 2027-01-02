@@ -1256,17 +1256,23 @@ if(db)db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("pas
 $("artistPhoto").addEventListener("change",()=>{const f=$("artistPhoto").files[0],box=$("artistPhotoPreview"),img=$("artistPhotoPreviewImg");if(!f){box.classList.add("hidden");img.removeAttribute("src");return}if(!isImageFile(f)){say("uploadStatus","শিল্পীর ছবির জন্য একটি ছবি নির্বাচন করুন।");$("artistPhoto").value="";box.classList.add("hidden");return}img.src=URL.createObjectURL(f);box.classList.remove("hidden")});
 
 document.querySelectorAll(".expand-editor").forEach(btn=>btn.addEventListener("click",()=>{const area=$(btn.dataset.editor);area.classList.add("editor-fullscreen");const close=document.createElement("button");close.type="button";close.className="primary editor-exit";close.textContent="✓ সম্পন্ন";close.addEventListener("click",()=>{area.classList.remove("editor-fullscreen");close.remove()});document.body.appendChild(close);area.focus()}));
-async function uploadAsset(file,path){const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;const {data}=db.storage.from(BUCKET).getPublicUrl(path);return data.publicUrl}
+async function uploadAsset(file,path){
+ const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type||undefined});
+ if(error)throw error;
+ const {data:signed,error:signedError}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
+ if(signedError)throw signedError;
+ return signed.signedUrl;
+}
 function storagePathFromValue(value){
  if(!value)return null;
  const raw=String(value);
- if(!/^https?:\\/\\//i.test(raw))return raw.replace(/^\\/+/, "");
+ if(!raw.startsWith("http://")&&!raw.startsWith("https://"))return raw.replace(/^\\/+/, "");
  try{
-  const u=new URL(raw), marker="/storage/v1/object/";
+  const u=new URL(raw),marker="/storage/v1/object/";
   const i=u.pathname.indexOf(marker);if(i<0)return null;
-  const rest=u.pathname.slice(i+marker.length);
-  const m=rest.match(/^(?:public|sign)\\/songs\\/(.+)$/);
-  return m?decodeURIComponent(m[1]):null;
+  const parts=u.pathname.slice(i+marker.length).split("/");
+  if(!["public","sign","authenticated"].includes(parts[0])||parts[1]!=="songs")return null;
+  return decodeURIComponent(parts.slice(2).join("/"));
  }catch(e){return null}
 }
 async function privateAssetUrl(value){
@@ -1401,7 +1407,7 @@ async function loadSongs(){
   favoriteIds=new Set();
   if(currentUser){const f=await db.from("favorites").select("song_id").eq("user_id",currentUser.id);if(!f.error)favoriteIds=new Set((f.data||[]).map(x=>x.song_id))}
   const term=$("songSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
-  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(200);
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,artist_photo_path,created_at").order("created_at",{ascending:false}).limit(200);
   if(term){const idFilter=/^[0-9a-f-]{36}$/i.test(term)?",id.eq."+term:"";query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%"+idFilter);}
   const {data,error}=await query;if(error)throw error;renderSongCards(await signSongAssets(data),box);
  }catch(e){box.innerHTML='<div class="empty">Could not load songs: '+escapeHtml(e.message||"Check database access")+'</div>'}
@@ -1422,7 +1428,7 @@ async function loadFavorites(){
   const {data,error}=await db.from("favorites").select("song_id").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(error)throw error;
   const ids=(data||[]).map(x=>x.song_id);favoriteIds=new Set(ids);
   if(!ids.length){box.innerHTML='<p class="muted">No favorites yet. Press ♡ Favorite on a song in Discover.</p>';return}
-  const {data:songs,error:songError}=await db.from("songs").select("id,user_id,title,artist,audio_url,lyrics,timed_lyrics,artist_photo_url,created_at").in("id",ids);if(songError)throw songError;
+  const {data:songs,error:songError}=await db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,artist_photo_path,created_at").in("id",ids);if(songError)throw songError;
   const order=new Map(ids.map((id,i)=>[id,i]));songs.sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));renderSongCards(await signSongAssets(songs),box);
  }catch(e){box.innerHTML='<p class="muted">Could not load Favorites: '+escapeHtml(e.message||"")+'</p>'}
 }
@@ -1527,7 +1533,7 @@ async function loadMySongs(){
  boxes.forEach(box=>box.innerHTML='<p class="muted">গান ও Lyrics লোড হচ্ছে…</p>');
  try{
   const term=$("mySongSearch")?.value.trim().replace(/[,%()]/g," ").replace(/\s+/g," ");
-  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,created_at").order("created_at",{ascending:false}).limit(200);
+  let query=db.from("songs").select("id,user_id,title,artist,audio_url,audio_path,lyrics,timed_lyrics,artist_photo_url,artist_photo_path,created_at").order("created_at",{ascending:false}).limit(200);
   if(term)query=query.or("title.ilike.%"+term+"%,artist.ilike.%"+term+"%");
   const {data,error}=await query;if(error)throw error;const signedSongs=await signSongAssets(data);
   let lq=db.from("lyrics_uploads").select("id,user_id,title,artist,lyrics,created_at").eq("status","published").order("created_at",{ascending:false}).limit(100);
