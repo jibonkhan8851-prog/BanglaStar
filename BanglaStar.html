@@ -296,10 +296,11 @@ textarea.editor-fullscreen{
 .singer-name-editor{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:7px auto;max-width:360px}
 .singer-name-editor input{width:min(190px,55vw);padding:8px;font-size:13px}
 .singer-name-editor button{padding:8px 10px!important;margin:0!important;font-size:11px!important}
-#profileView .avatar-adjust{max-width:320px;margin:10px auto 0!important}
-#profileView #profileCropTouchArea{width:145px!important;height:145px!important}
-#profileView #profileZoom{display:block!important;max-width:230px;margin:8px auto}
-#profileView #profileZoomValue{display:block!important}
+#profileView .avatar-adjust{max-width:190px;margin:7px auto 0!important;padding:5px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#profileView #profileCropTouchArea{width:112px!important;height:112px!important;margin:4px auto!important;border:3px solid #ffca68!important;box-shadow:0 0 10px rgba(255,202,104,.2)!important;touch-action:none!important}
+#profileView .photo-crop-help{font-size:10px!important;margin:4px 0!important;color:#ffdc91!important}
+#profileView #profileZoom,#profileView #profileZoomValue{display:none!important}
+#profileView #savePhotoBtn{margin:4px auto!important;padding:7px 12px!important;font-size:11px!important}
 #profileView #profileStatus{font-size:11px}
 /* Compact, steady profile layout on mobile */
 #profileView{overflow-anchor:none;scroll-behavior:auto;touch-action:pan-y}
@@ -1042,12 +1043,12 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
    <div class="profile-hero">
     <button type="button" class="profile-photo-trigger" id="profilePhotoTrigger" aria-label="Change profile photo"><span class="profile-avatar-wrap"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233b285e'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%23c6b6e8'/%3E%3Cpath d='M25 200c4-48 32-75 75-75s71 27 75 75' fill='%23c6b6e8'/%3E%3C/svg%3E"></span><span class="photo-edit-hint">ছবি পরিবর্তন</span></button>
     <input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" aria-label="Choose profile photo">
-    <div class="profile-name-line"><h2 id="profileDisplayName">My Singer Profile</h2><button type="button" class="secondary profile-inline-edit" id="editSingerNameBtn">Edit নাম</button></div>
-    <div id="singerNameEditor" class="singer-name-editor hidden"><input id="profileName" maxlength="60" placeholder="নতুন Singer name"><button type="button" class="primary" id="saveProfileBtn">নাম Save</button><button type="button" class="secondary" id="cancelSingerNameBtn">Cancel</button></div>
+    <div class="profile-name-line"><h2 id="profileDisplayName">My Singer Profile</h2><button type="button" class="secondary profile-inline-edit" id="editSingerNameBtn">Edit Name</button></div>
+    <div id="singerNameEditor" class="singer-name-editor hidden"><input id="profileName" maxlength="60" placeholder="নতুন Singer name"><button type="button" class="primary" id="saveProfileBtn">Save Name</button><button type="button" class="secondary" id="cancelSingerNameBtn">Cancel</button></div>
     <p id="profilePrivateId" class="profile-id" aria-label="Your private Bangla Star ID"></p>
     <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
     <textarea id="profileBio" class="hidden" maxlength="500" aria-hidden="true"></textarea>
-    <div class="avatar-adjust hidden" id="avatarAdjustPanel"><strong>ছবি ঠিক করুন</strong><div class="profile-avatar-wrap" id="profileCropTouchArea"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>দুই আঙুল দিয়ে জুম ছোট-বড় করুন, তারপর ছবি Save করুন।</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo"><p id="profileZoomValue">Zoom: 124%</p><button type="button" class="primary" id="savePhotoBtn">ছবি Save করুন</button><div class="status" id="profileStatus" aria-live="polite"></div></div>
+    <div class="avatar-adjust hidden" id="avatarAdjustPanel"><div class="profile-photo-crop" id="profileCropTouchArea"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p class="photo-crop-help">ছবির ওপর দুই আঙুল দিয়ে ছোট-বড় করুন</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo" class="hidden"><p id="profileZoomValue" class="hidden">Zoom: 124%</p><button type="button" class="primary" id="savePhotoBtn">Save Photo</button><div class="status" id="profileStatus" aria-live="polite"></div></div>
    </div>
    <div class="profile-stats me-profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div>
    <div class="profile-history"><h3>History</h3><p id="profileHistoryPreview" class="muted">Your recent activity will appear here.</p><label for="profileHistoryInput">Write your History</label><textarea id="profileHistoryInput" maxlength="5000" rows="5" placeholder="এখানে আপনার History লিখুন। পুরো লেখা দেখে তারপর Save করুন।"></textarea><button type="button" class="secondary" id="saveHistoryBtn">Save History</button><div class="status" id="historyStatus" aria-live="polite"></div></div>
@@ -1422,7 +1423,7 @@ $("profilePhotoTrigger").addEventListener("click",()=> $("profilePhoto").click()
 $("editSingerNameBtn").addEventListener("click",()=>{$("profileName").value=$("profileDisplayName").textContent.trim();$("singerNameEditor").classList.remove("hidden");$("profileName").focus();});
 $("cancelSingerNameBtn").addEventListener("click",()=>{$("singerNameEditor").classList.add("hidden");});
 $("saveProfileBtn").onclick=async()=>{const ok=await saveProfile(true);if(ok)$("singerNameEditor").classList.add("hidden");};
-$("savePhotoBtn").onclick=async()=>{if(!$("profilePhoto").files?.[0]){say("profileStatus","আগে গ্যালারি থেকে ছবি নির্বাচন করুন।");return}const ok=await saveProfile(true);if(ok){$("avatarAdjustPanel").classList.add("hidden");say("profileStatus","প্রোফাইল ছবি সেভ হয়েছে।")} };
+$("savePhotoBtn").onclick=async()=>{if(!$("profilePhoto").files?.[0]){say("profileStatus","আগে গ্যালারি থেকে ছবি নির্বাচন করুন।");return}const ok=await saveProfile(true);if(ok){$("avatarAdjustPanel").classList.add("hidden");say("profileStatus","Profile photo saved.")} };
 $("saveHistoryBtn").onclick=()=>{const value=$("profileHistoryInput").value;try{const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"{}");draft.history=value;localStorage.setItem(profileDraftKey(),JSON.stringify(draft));$("profileHistoryPreview").textContent=value.trim()||"Your recent activity will appear here.";$("historyStatus").textContent="History saved on this phone."}catch(e){$("historyStatus").textContent="History save failed. Please try again."}};
 let profileCropObjectUrl=null;
 function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("profileCropPreview").style.setProperty("--avatar-zoom",String(z));$("profileZoomValue").textContent="Zoom: "+Math.round(z*100)+"%"}
@@ -1434,7 +1435,7 @@ cropTouchArea.addEventListener("touchmove",e=>{if(e.touches.length===2&&cropPinc
 cropTouchArea.addEventListener("touchend",e=>{if(e.touches.length<2)cropPinchStart=0;},{passive:true});
 let profilePickerScrollY=0;
 $("profilePhoto").addEventListener("click",()=>{profilePickerScrollY=window.scrollY||window.pageYOffset||0;});
-$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!isImageFile(f)){say("profileStatus","ছবির JPG, PNG বা WEBP ফাইল নির্বাচন করুন।");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("avatarAdjustPanel").classList.remove("hidden");$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","ছবির ওপর দুই আঙুল দিয়ে জুম ঠিক করুন, তারপর Save profile চাপুন।");requestAnimationFrame(()=>window.scrollTo({top:profilePickerScrollY,behavior:"instant"}));});
+$("profilePhoto").addEventListener("change",()=>{const f=$("profilePhoto").files[0];if(!f)return;if(!isImageFile(f)){say("profileStatus","ছবির JPG, PNG বা WEBP ফাইল নির্বাচন করুন।");$("profilePhoto").value="";return}if(profileCropObjectUrl)URL.revokeObjectURL(profileCropObjectUrl);profileCropObjectUrl=URL.createObjectURL(f);$("avatarAdjustPanel").classList.remove("hidden");$("profileCropPreview").src=profileCropObjectUrl;$("profileAvatar").src=profileCropObjectUrl;$("profileZoom").value="1.24";updateProfileZoom();say("profileStatus","দুই আঙুল দিয়ে ছবির আকার ঠিক করে Save Photo চাপুন।");requestAnimationFrame(()=>window.scrollTo({top:profilePickerScrollY,behavior:"instant"}));});
 function makeProfileCrop(file,zoom){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const side=Math.min(img.naturalWidth,img.naturalHeight)/Math.max(1,zoom);const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(img,sx,sy,side,side,0,0,512,512);canvas.toBlob(blob=>blob?resolve(new File([blob],"profile.webp",{type:"image/webp"})):reject(new Error("Could not prepare the cropped photo.")),"image/webp",0.92)}catch(e){reject(e)}};img.onerror=()=>reject(new Error("Could not read the selected photo."));img.src=URL.createObjectURL(file)})}
 async function loadMySongs(){
  const boxes=[$("mySongList"),$("uploadMySongList")].filter(Boolean);
