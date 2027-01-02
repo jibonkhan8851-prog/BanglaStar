@@ -21,7 +21,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Check hosted version on launch; use a unique URL to bypass stale WebView page caches. */
-(()=>{const localBuild="20270102.15";try{fetch(new URL("app-version.json",location.href),{cache:"no-store",credentials:"omit"}).then(r=>{if(!r.ok)throw new Error("version check unavailable");return r.json()}).then(data=>{const remoteBuild=String(data.version||"");const page=new URL(location.href);if(remoteBuild&&remoteBuild!==localBuild&&page.searchParams.get("_bs_update")!==remoteBuild){page.searchParams.set("_bs_update",remoteBuild);page.searchParams.set("_bs_cache",String(Date.now()));location.replace(page.toString())}}).catch(()=>{})}catch(e){}})();
+(()=>{const localBuild="20270102.16";try{fetch(new URL("app-version.json",location.href),{cache:"no-store",credentials:"omit"}).then(r=>{if(!r.ok)throw new Error("version check unavailable");return r.json()}).then(data=>{const remoteBuild=String(data.version||"");const page=new URL(location.href);if(remoteBuild&&remoteBuild!==localBuild&&page.searchParams.get("_bs_update")!==remoteBuild){page.searchParams.set("_bs_update",remoteBuild);page.searchParams.set("_bs_cache",String(Date.now()));location.replace(page.toString())}}).catch(()=>{})}catch(e){}})();
 </script>
 
 <style>
