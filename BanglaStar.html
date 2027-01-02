@@ -286,6 +286,21 @@ textarea.editor-fullscreen{
 
 .profile-page{padding:0!important;overflow:visible!important}
 .profile-hero{position:sticky;top:0;z-index:20;text-align:center;padding:58px 12px 12px;background:linear-gradient(145deg,#211638 0%,#17243a 100%);box-shadow:0 5px 16px rgba(0,0,0,.28)}
+/* Tap-to-edit profile photo and inline singer name */
+.profile-photo-trigger{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;margin:0 auto 5px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.profile-photo-trigger .profile-avatar-wrap{margin:0!important}
+.photo-edit-hint{font-size:10px;color:#ffdc91}
+.profile-name-line{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.profile-name-line h2{margin:2px 0!important}
+.profile-inline-edit{font-size:11px!important;padding:5px 8px!important;margin:0!important}
+.singer-name-editor{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:7px auto;max-width:360px}
+.singer-name-editor input{width:min(190px,55vw);padding:8px;font-size:13px}
+.singer-name-editor button{padding:8px 10px!important;margin:0!important;font-size:11px!important}
+#profileView .avatar-adjust{max-width:320px;margin:10px auto 0!important}
+#profileView #profileCropTouchArea{width:145px!important;height:145px!important}
+#profileView #profileZoom{display:block!important;max-width:230px;margin:8px auto}
+#profileView #profileZoomValue{display:block!important}
+#profileView #profileStatus{font-size:11px}
 /* Compact, steady profile layout on mobile */
 #profileView{overflow-anchor:none;scroll-behavior:auto;touch-action:pan-y}
 #profileView .profile-history h3{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;max-width:100%!important;line-height:1.35!important}
@@ -1025,23 +1040,18 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
    <section id="memberProfileView" class="card hidden profile-page"><button type="button" class="secondary" data-open-view="discover">← ফিরে যান</button><div class="profile-hero"><div class="profile-avatar-wrap"><img id="memberProfileAvatar" class="profile-avatar" alt="Member profile picture"></div><h2 id="memberProfileName">Member profile</h2><p id="memberProfileBio" class="profile-bio"></p><div class="profile-stats"><button type="button" class="secondary" id="memberFollowersButton">Followers: 0</button><button type="button" class="secondary" id="memberFollowingButton">Following: 0</button></div><button type="button" class="primary" id="memberFollowButton">Follow</button><div class="status" id="memberProfileStatus"></div></div><div class="profile-edit"><h3 id="memberRelationHeading">Connections</h3><div id="memberRelationList" class="home-list"></div></div></section>
    <section id="profileView" class="card hidden profile-page">
    <div class="profile-hero">
-    
-    <div class="profile-avatar-wrap"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233b285e'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%23c6b6e8'/%3E%3Cpath d='M25 200c4-48 32-75 75-75s71 27 75 75' fill='%23c6b6e8'/%3E%3C/svg%3E"></div>
-    <h2 id="profileDisplayName">My Singer Profile</h2>
+    <button type="button" class="profile-photo-trigger" id="profilePhotoTrigger" aria-label="Change profile photo"><span class="profile-avatar-wrap"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233b285e'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%23c6b6e8'/%3E%3Cpath d='M25 200c4-48 32-75 75-75s71 27 75 75' fill='%23c6b6e8'/%3E%3C/svg%3E"></span><span class="photo-edit-hint">ছবি পরিবর্তন</span></button>
+    <input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" aria-label="Choose profile photo">
+    <div class="profile-name-line"><h2 id="profileDisplayName">My Singer Profile</h2><button type="button" class="secondary profile-inline-edit" id="editSingerNameBtn">Edit নাম</button></div>
+    <div id="singerNameEditor" class="singer-name-editor hidden"><input id="profileName" maxlength="60" placeholder="নতুন Singer name"><button type="button" class="primary" id="saveProfileBtn">নাম Save</button><button type="button" class="secondary" id="cancelSingerNameBtn">Cancel</button></div>
     <p id="profilePrivateId" class="profile-id" aria-label="Your private Bangla Star ID"></p>
-    
     <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
+    <textarea id="profileBio" class="hidden" maxlength="500" aria-hidden="true"></textarea>
+    <div class="avatar-adjust hidden" id="avatarAdjustPanel"><strong>ছবি ঠিক করুন</strong><div class="profile-avatar-wrap" id="profileCropTouchArea"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>দুই আঙুল দিয়ে জুম ছোট-বড় করুন, তারপর ছবি Save করুন।</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo"><p id="profileZoomValue">Zoom: 124%</p><button type="button" class="primary" id="savePhotoBtn">ছবি Save করুন</button><div class="status" id="profileStatus" aria-live="polite"></div></div>
    </div>
    <div class="profile-stats me-profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div>
    <div class="profile-history"><h3>History</h3><p id="profileHistoryPreview" class="muted">Your recent activity will appear here.</p><label for="profileHistoryInput">Write your History</label><textarea id="profileHistoryInput" maxlength="5000" rows="5" placeholder="এখানে আপনার History লিখুন। পুরো লেখা দেখে তারপর Save করুন।"></textarea><button type="button" class="secondary" id="saveHistoryBtn">Save History</button><div class="status" id="historyStatus" aria-live="polite"></div></div>
-  <div class="profile-edit" id="profileEditorInSettings">
-    <h3>Edit profile</h3>
-    <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
-    <div class="avatar-adjust hidden" id="avatarAdjustPanel"><strong>Adjust your photo</strong><div class="profile-avatar-wrap" id="profileCropTouchArea"><img id="profileCropPreview" class="profile-avatar" alt="Photo crop preview" src=""></div><p>ছবির ওপর দুই আঙুল দিয়ে ছড়িয়ে বড় করুন, কাছে আনলে ছোট হবে। তারপর Save profile চাপুন।</p><input id="profileZoom" type="range" min="1" max="3" step="0.01" value="1.24" aria-label="Zoom profile photo" class="hidden"><p id="profileZoomValue" class="hidden">Zoom: 124%</p></div>
-    <label>Singer name</label><input id="profileName" maxlength="60" placeholder="Your singer name">
-    <label>About me</label><textarea id="profileBio" maxlength="500" placeholder="Tell listeners about your music"></textarea>
-    <button class="primary" id="saveProfileBtn">Save profile</button>
-    <div class="status" id="profileStatus"></div></section>
+   </section>
 
    <section id="trainingView" class="card hidden">
    <h2>Bangla Star Help & Training</h2>
@@ -1408,7 +1418,12 @@ async function loadProfile(){
   profileSaveTimer=setTimeout(()=>saveProfile(false).then(ok=>say("profileStatus",ok?"Profile saved to your account.":"Draft kept on this phone; account save failed. Press Save profile to retry.")),1200);
  });
 });
-$("saveProfileBtn").onclick=()=>saveProfile(true);$("saveHistoryBtn").onclick=()=>{const value=$("profileHistoryInput").value;try{const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"{}");draft.history=value;localStorage.setItem(profileDraftKey(),JSON.stringify(draft));$("profileHistoryPreview").textContent=value.trim()||"Your recent activity will appear here.";$("historyStatus").textContent="History saved on this phone."}catch(e){$("historyStatus").textContent="History save failed. Please try again."}};
+$("profilePhotoTrigger").addEventListener("click",()=> $("profilePhoto").click());
+$("editSingerNameBtn").addEventListener("click",()=>{$("profileName").value=$("profileDisplayName").textContent.trim();$("singerNameEditor").classList.remove("hidden");$("profileName").focus();});
+$("cancelSingerNameBtn").addEventListener("click",()=>{$("singerNameEditor").classList.add("hidden");});
+$("saveProfileBtn").onclick=async()=>{const ok=await saveProfile(true);if(ok)$("singerNameEditor").classList.add("hidden");};
+$("savePhotoBtn").onclick=async()=>{if(!$("profilePhoto").files?.[0]){say("profileStatus","আগে গ্যালারি থেকে ছবি নির্বাচন করুন।");return}const ok=await saveProfile(true);if(ok){$("avatarAdjustPanel").classList.add("hidden");say("profileStatus","প্রোফাইল ছবি সেভ হয়েছে।")} };
+$("saveHistoryBtn").onclick=()=>{const value=$("profileHistoryInput").value;try{const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"{}");draft.history=value;localStorage.setItem(profileDraftKey(),JSON.stringify(draft));$("profileHistoryPreview").textContent=value.trim()||"Your recent activity will appear here.";$("historyStatus").textContent="History saved on this phone."}catch(e){$("historyStatus").textContent="History save failed. Please try again."}};
 let profileCropObjectUrl=null;
 function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("profileCropPreview").style.setProperty("--avatar-zoom",String(z));$("profileZoomValue").textContent="Zoom: "+Math.round(z*100)+"%"}
 $("profileZoom").addEventListener("input",updateProfileZoom);
