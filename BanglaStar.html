@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101321">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>বাংলা স্টার কারাওকে</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Check the hosted build on every app launch; refresh web assets without reinstalling the APK. */
-(()=>{const localBuild="20270102.2";const marker="banglaStarAutoUpdateTarget";try{fetch(new URL("app-version.json",location.href),{cache:"no-store",credentials:"omit"}).then(r=>{if(!r.ok)throw new Error("version check unavailable");return r.json()}).then(data=>{const remoteBuild=String(data.version||"");if(remoteBuild&&remoteBuild!==localBuild){if(sessionStorage.getItem(marker)===remoteBuild)return;sessionStorage.setItem(marker,remoteBuild);const next=new URL(location.href);next.searchParams.set("_bs_update",remoteBuild);location.replace(next.toString())}else{sessionStorage.removeItem(marker)}}).catch(()=>{})}catch(e){}})();
+/* Check hosted version on launch; use a unique URL to bypass stale WebView page caches. */
+(()=>{const localBuild="20270102.3";try{fetch(new URL("app-version.json",location.href),{cache:"no-store",credentials:"omit"}).then(r=>{if(!r.ok)throw new Error("version check unavailable");return r.json()}).then(data=>{const remoteBuild=String(data.version||"");const page=new URL(location.href);if(remoteBuild&&remoteBuild!==localBuild&&page.searchParams.get("_bs_update")!==remoteBuild){page.searchParams.set("_bs_update",remoteBuild);page.searchParams.set("_bs_cache",String(Date.now()));location.replace(page.toString())}}).catch(()=>{})}catch(e){}})();
 </script>
 
 <style>
