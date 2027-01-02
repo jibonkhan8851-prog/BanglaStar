@@ -294,14 +294,14 @@ textarea.editor-fullscreen{
 #profileView input,#profileView textarea{scroll-margin-top:8px!important}
 
 #profileView .profile-hero{position:relative!important;top:auto!important;z-index:1!important;padding:12px 10px 8px!important;box-shadow:none!important}
-#profileView .profile-hero>.profile-avatar-wrap{width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;margin:0 auto 5px!important}
+#profileView .profile-hero>.profile-avatar-wrap{width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;margin:0 auto 5px!important}
 #profileView .profile-hero h2{font-size:15px!important;line-height:1.25!important;margin:3px 0!important}
 #profileView .profile-id{font-size:11px!important;margin:2px 0!important}
 #profileView .profile-bio{font-size:12px!important;line-height:1.35!important;margin:5px auto 0!important;padding:0 6px!important}
 #profileView .me-profile-stats{gap:8px!important;padding:8px 5px!important;font-size:12px!important}
 #profileView .profile-history{padding:8px 10px!important}
 #profileView .profile-history h3{font-size:14px!important;margin:0 0 4px!important}
-#profileView .profile-history p{font-size:12px!important;line-height:1.35!important;margin:3px 0!important}
+#profileView .profile-history p{font-size:12px!important;line-height:1.4!important;margin:3px 0!important}#profileView #profileHistoryInput{display:block;width:100%;min-height:120px;max-height:45vh;overflow-y:auto;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;box-sizing:border-box}#profileView #profileHistoryPreview{white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-height:none!important}#profileView .profile-history label{display:block;margin-top:9px;font-size:12px}
 #profileView .profile-edit{padding:10px!important;margin-top:8px!important}
 #profileView .profile-edit h3{font-size:15px!important;margin:0 0 7px!important}
 #profileView input,#profileView textarea,#profileView button{scroll-margin:10px;touch-action:pan-y}
@@ -1033,7 +1033,7 @@ button{ text-shadow:0 0 7px rgba(255,190,100,.22)!important }
     <p id="profileBioText" class="profile-bio">Your music, your identity.</p>
    </div>
    <div class="profile-stats me-profile-stats"><span id="profileStats">Followers: —</span><span id="profileFollowingCount">Following: —</span><span id="profileLikesCount">Likes: —</span></div>
-   <div class="profile-history"><h3>History</h3><p class="muted">Your recent activity will appear here.</p></div>
+   <div class="profile-history"><h3>History</h3><p id="profileHistoryPreview" class="muted">Your recent activity will appear here.</p><label for="profileHistoryInput">Write your History</label><textarea id="profileHistoryInput" maxlength="5000" rows="5" placeholder="এখানে আপনার History লিখুন। পুরো লেখা দেখে তারপর Save করুন।"></textarea><button type="button" class="secondary" id="saveHistoryBtn">Save History</button><div class="status" id="historyStatus" aria-live="polite"></div></div>
   <div class="profile-edit" id="profileEditorInSettings">
     <h3>Edit profile</h3>
     <label>Profile picture</label><input id="profilePhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
@@ -1352,11 +1352,11 @@ let profileSaveTimer=null,profileSaving=false;
 function profileDraftKey(){return "banglaStarProfileDraft:"+currentUser.id}
 function keepProfileDraft(){
  if(!currentUser)return;
- try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name:$("profileName").value,bio:$("profileBio").value}))}catch(e){}
+ try{localStorage.setItem(profileDraftKey(),JSON.stringify({display_name:$("profileName").value,bio:$("profileBio").value,history:$("profileHistoryInput")?.value||""}))}catch(e){}
 }
 async function saveProfile(showMessage=true){
  if(!currentUser||!db)return false;
- const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim(),photo=$("profilePhoto")?.files?.[0];
+ const display_name=$("profileName").value.trim(),bio=$("profileBio").value.trim(),historyText=$("profileHistoryInput")?.value||"",photo=$("profilePhoto")?.files?.[0];
  if(!display_name){if(showMessage)say("profileStatus","Enter your singer name.");return false}
  keepProfileDraft();
  if(profileSaving)return false;
@@ -1397,10 +1397,10 @@ async function loadProfile(){
  }catch(e){say("profileStatus","Could not load account profile: "+(e.message||""))}
  try{
   const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"null");
-  if(draft&&!serverLoaded){$("profileName").value=draft.display_name||$("profileName").value;$("profileBio").value=draft.bio||""}
+  if(draft&&!serverLoaded){$("profileName").value=draft.display_name||$("profileName").value;$("profileBio").value=draft.bio||""}if(draft&&typeof draft.history==="string"){$("profileHistoryInput").value=draft.history;$("profileHistoryPreview").textContent=draft.history.trim()||"Your recent activity will appear here."}
  }catch(e){}
 }
-["profileName","profileBio"].forEach(id=>{
+["profileName","profileBio","profileHistoryInput"].forEach(id=>{
  $(id).addEventListener("input",()=>{
   keepProfileDraft();
   say("profileStatus","Draft kept on this phone. Saving to your account…");
@@ -1408,7 +1408,7 @@ async function loadProfile(){
   profileSaveTimer=setTimeout(()=>saveProfile(false).then(ok=>say("profileStatus",ok?"Profile saved to your account.":"Draft kept on this phone; account save failed. Press Save profile to retry.")),1200);
  });
 });
-$("saveProfileBtn").onclick=()=>saveProfile(true);
+$("saveProfileBtn").onclick=()=>saveProfile(true);$("saveHistoryBtn").onclick=()=>{const value=$("profileHistoryInput").value;try{const draft=JSON.parse(localStorage.getItem(profileDraftKey())||"{}");draft.history=value;localStorage.setItem(profileDraftKey(),JSON.stringify(draft));$("profileHistoryPreview").textContent=value.trim()||"Your recent activity will appear here.";$("historyStatus").textContent="History saved on this phone."}catch(e){$("historyStatus").textContent="History save failed. Please try again."}};
 let profileCropObjectUrl=null;
 function updateProfileZoom(){const z=Number($("profileZoom").value)||1.24;$("profileCropPreview").style.setProperty("--avatar-zoom",String(z));$("profileZoomValue").textContent="Zoom: "+Math.round(z*100)+"%"}
 $("profileZoom").addEventListener("input",updateProfileZoom);
